@@ -20,7 +20,16 @@ const MARQUES = [
   ["actions", "div > .main-actionBar-ActionBarContainer", parent],
   ["colonne", ".Root__cinema-view .lyrics-lyricsContent-text", e => parent(parent(parent(e)))],
   ["nouveautes", "#main-view section.contentSpacing > div .search-searchCategory-contentArea", e => History.location.pathname === "/content-feed" ? e.closest("section") : null],
-  ["jam", '#Desktop_PanelContainer_Id li > div > div > [data-encore-id="buttonPrimary"]', e => parent(parent(e))],
+  ["jam", '#Desktop_PanelContainer_Id div > div > [data-encore-id="buttonPrimary"]', e => /\bJam\b/.test(e.textContent) ? parent(parent(e)) : null],
+  // Vignettes carrées des résultats : le premier lien de la ligne écarte les artistes et les profils, qui restent ronds
+  ["vignette", '#searchPage [data-encore-id="listRow"] .x-entityImage-xsmall', e => /\/(artist|user)\//.test(e.closest('[data-encore-id="listRow"]').querySelector("a")?.getAttribute("href")) ? null : e],
+  ["aplat", "#main-view .main-actionBarBackground-background", parent],
+  ["entete-nu", "#main-view .main-entityHeader-contentWrapper", e => e.querySelector(".main-entityHeader-imageContainer, #gl-portrait") || e.closest('[data-testid="artist-page"]') ? null : e],
+  ["episode", '#main-view [data-encore-id="listRow"] > :is([id^="onClickHintepisode-"], [id^="onClickHint"][id*="spotify:episode:"])', e => e.closest('[data-gl~="nouveautes"]') || !e.parentElement.querySelector('[class*="list-row__bottom"]') ? null : parent(e)],
+  ["vos-episodes", '.main-yourLibraryX-listItem [id$="spotify:collection:your-episodes"]', e => e.closest(".main-yourLibraryX-listItem").querySelector(".x-entityImage-imageContainer")],
+  ["date-concert", "#main-view .main-entityHeader-detailsText time", e => e.closest(".main-entityHeader-detailsText")],
+  ["billet", '#main-view a > div > [data-encore-id="buttonPrimary"]', e => e.closest("a")],
+  ["affiche", '#main-view :is([data-testid="component-shelf"], [data-testid="concert-recommendations"]) a > div > h3[class*="title"]', e => e.closest("a")],
   ["ouvert", ".Root__right-sidebar > .Root__right-sidebar-expanded", parent],
 ];
 

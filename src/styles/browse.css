@@ -1,0 +1,36 @@
+/* ---------- Genres, concerts, Premium ---------- */
+/* Aplat posé par Spotify sous ces pages */
+[data-gl~="aplat"] { background: none !important; }
+/* En-tête sans pochette : pas de grand vide au-dessus du titre */
+.main-entityHeader-contentWrapper[data-gl~="entete-nu"] { min-height: 0; padding-block: 8px 12px !important; }
+.main-entityHeader-divider:not(:empty)::before { content: none !important; }   /* sinon deux points de suite */
+.main-entityHeader-metaData > *::before { color: var(--gl-texte-2) !important; }   /* point blanc, invisible en thème clair */
+.main-entityHeader-headerText > span[data-encore-id="text"]:first-child { font-size: 12px !important; line-height: 22px !important; font-weight: 700 !important; text-transform: uppercase; color: var(--gl-accent) !important; }
+
+/* Tuiles de « Tout parcourir » : fond de couleur vive, donc texte toujours blanc */
+#searchPage .main-shelf-shelfGrid a [data-encore-id="text"] { color: #fff !important; }
+
+/* Concerts */
+[data-testid="concert-card"] { border-radius: 26px !important; corner-shape: var(--gl-coins); }
+[data-testid="concert-card"] > div > div:first-child, [data-testid="concert-card"] > div > div:first-child > div { border-radius: 17% !important; corner-shape: var(--gl-coins); }
+[data-testid="concert-card"] time { border-radius: 13px !important; corner-shape: var(--gl-coins); }
+:is([data-testid="concert-card"] time, .main-entityHeader-detailsText time), [data-testid="concert-card"] time * { color: #fff !important; }
+.main-entityHeader-detailsText[data-gl~="date-concert"] > div { border-radius: 16px !important; corner-shape: var(--gl-coins); }
+[data-testid="concert-card"] h3 { font-weight: 600 !important; }
+[data-gl~="billet"] { background: var(--gl-surface) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.105); border-radius: 22px !important; corner-shape: var(--gl-coins); overflow: hidden; }
+[data-gl~="affiche"] { border-radius: 26px !important; corner-shape: var(--gl-coins); overflow: hidden; }
+[data-gl~="affiche"] h3 { color: #fff !important; }
+
+/* Discographie */
+.artist-artistDiscography-headerContainer { background: none !important; }
+.artist-artistDiscography-headerImage, .artist-artistDiscography-headerImage img { border-radius: 24px !important; corner-shape: var(--gl-coins); }
+
+/* Playlist vide : champ d'ajout, et image flottante de Spotify placée de travers sur la pochette */
+.playlist-playlist-playlistInlineCurationSection input { background: rgb(var(--gl-lumiere) / 0.08) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.13) !important; border-radius: 20px !important; color: var(--gl-texte) !important; }
+[data-testid="playlist-image"] ~ img { display: none !important; }
+
+/* Premium : le bandeau est foncé dans tous les thèmes */
+[data-testid="premium-hero"], [data-testid="premium-hero"] :is(h1, p, span, a, button) { color: #fff !important; }
+
+/* Résultats de recherche */
+[data-gl~="vignette"] { border-radius: 17%; corner-shape: var(--gl-coins); overflow: hidden; }

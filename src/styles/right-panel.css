@@ -33,6 +33,5 @@
 
 /* Activité d'écoute : invitation au Jam, en carte et avec un bouton lisible */
 #Desktop_PanelContainer_Id [data-gl~="jam"] { background: var(--gl-surface) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.105); border-radius: 22px; corner-shape: var(--gl-coins); }
-#Desktop_PanelContainer_Id [data-gl~="jam"] [data-encore-id="buttonPrimary"] > span { background: var(--gl-lecture) !important; color: var(--gl-encre) !important; }
 /* L'ombre du panneau était coupée au carré derrière ses coins arrondis */
 .Root__right-sidebar .main-nowPlayingView-container > div { overflow: visible !important; }

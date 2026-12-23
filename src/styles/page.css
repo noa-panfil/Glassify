@@ -5,7 +5,7 @@
 .main-view-container { --content-spacing: 24px !important; mask-image: var(--gl-fondu-page); }
 .main-view-container .contentSpacing { max-width: none; margin-inline: 0; padding-inline: 24px 26px; }
 .main-view-container__scroll-node-child { padding-top: 26px; padding-bottom: 24px; }
-.main-view-container__scroll-node-child > main > * { padding-bottom: 84px !important; }   /* la fin de page reste lisible au-dessus du fondu */
+.main-view-container__scroll-node-child > main > :last-child { padding-bottom: 84px !important; }   /* la fin de page reste lisible au-dessus du fondu */
 .main-topBar-container { display: none !important; }
 .before-scroll-node > *, .main-home-homeHeader, .main-home-filterChipsSection,
 .main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background, .playlist-playlist-actionBarBackground-background { display: none !important; }
