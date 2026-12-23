@@ -81,9 +81,9 @@ html.gl-agrandie .x-filterBox-filterInput { border-radius: 16px; }
 html.gl-agrandie .main-cardImage-imageWrapper.main-cardImage-circular { background: none !important; }
 html.gl-agrandie .main-yourLibraryX-libraryFilter { padding-inline: 0 !important; }
 html.gl-agrandie .main-yourLibraryX-header h1 { font-size: 33px; font-weight: 700; line-height: 48px; }
-html.gl-agrandie .main-yourLibraryX-libraryItemContainer { mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 36px), transparent); }
+html.gl-agrandie .main-yourLibraryX-libraryItemContainer { mask-image: var(--gl-fondu-page); }
 /* Marge intérieure et clip-margin : la place de l'ombre des pochettes */
-html.gl-agrandie .main-yourLibraryX-libraryRootlist { padding-inline: var(--gl-marge) !important; }
+html.gl-agrandie .main-yourLibraryX-libraryRootlist { padding-inline: var(--gl-marge) !important; padding-bottom: 96px !important; }
 html.gl-agrandie .main-yourLibraryX-libraryRootlist [data-encore-id="card"] { overflow-clip-margin: 24px; }
 #gl-copie { position: absolute; left: 11px; right: 11px; top: 403px; bottom: 57px; overflow: hidden; display: none; mask-image: linear-gradient(transparent, #000 7px, #000 calc(100% - 20px), transparent); }
 html.gl-agrandie #gl-copie { display: block; }

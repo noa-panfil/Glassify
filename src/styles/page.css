@@ -1,9 +1,12 @@
 /* ---------- Page ---------- */
 #main-view { background: transparent !important; border-radius: 0 !important; overflow: hidden; }
-.main-view-container { --content-spacing: 24px !important; mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 36px), transparent); }
+/* Fondu au-dessus du lecteur : une courbe douce, car un dégradé droit et court se voit comme une démarcation */
+:root { --gl-fondu-page: linear-gradient(transparent, #000 14px, #000 calc(100% - 130px), rgb(0 0 0 / 0.98) calc(100% - 119px), rgb(0 0 0 / 0.926) calc(100% - 108px), rgb(0 0 0 / 0.844) calc(100% - 98px), rgb(0 0 0 / 0.741) calc(100% - 87px), rgb(0 0 0 / 0.624) calc(100% - 76px), rgb(0 0 0 / 0.5) calc(100% - 65px), rgb(0 0 0 / 0.376) calc(100% - 54px), rgb(0 0 0 / 0.259) calc(100% - 43px), rgb(0 0 0 / 0.156) calc(100% - 33px), rgb(0 0 0 / 0.074) calc(100% - 22px), rgb(0 0 0 / 0.02) calc(100% - 11px), transparent); }
+.main-view-container { --content-spacing: 24px !important; mask-image: var(--gl-fondu-page); }
 .main-view-container .contentSpacing { max-width: none; margin-inline: 0; padding-inline: 24px 26px; }
 .main-view-container__scroll-node-child { padding-top: 26px; padding-bottom: 24px; }
-.main-topBar-container { display: none; }
+.main-view-container__scroll-node-child > main > * { padding-bottom: 84px !important; }   /* la fin de page reste lisible au-dessus du fondu */
+.main-topBar-container { display: none !important; }
 .before-scroll-node > *, .main-home-homeHeader, .main-home-filterChipsSection,
 .main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background, .playlist-playlist-actionBarBackground-background { display: none !important; }
 .os-theme-spotify.os-scrollbar { --os-handle-bg: rgb(var(--gl-lumiere) / 0.18); --os-handle-bg-hover: rgb(var(--gl-lumiere) / 0.30); --os-handle-bg-active: rgb(var(--gl-lumiere) / 0.40); --os-size: 6px; }
