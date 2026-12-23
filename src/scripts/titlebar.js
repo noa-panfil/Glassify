@@ -17,4 +17,13 @@ if (fenetre?.setWindowState && fenetre?.closeWindow && NativeAPI?.setWindowButto
   NativeAPI.setWindowButtonsVisibility = masquer;
   masquer(); addEventListener("resize", masquer);
   menage.push(() => { removeEventListener("resize", masquer); delete NativeAPI.setWindowButtonsVisibility; NativeAPI.setWindowButtonsVisibility(true); });
+  // Masqués, ces boutons restent cliquables sur 64 px de haut, donc jusque sur la photo de profil : on réduit leur zone à 1 px (0 est ignoré).
+  // Spotify redonne sa hauteur à chaque changement de zoom : on la remplace aussi à ce moment-là.
+  if (ControlMessageAPI?.setTitlebarHeight) {
+    const regler = ControlMessageAPI.setTitlebarHeight;
+    let demandee = 64;
+    ControlMessageAPI.setTitlebarHeight = h => { demandee = h; return regler.call(ControlMessageAPI, 1); };
+    ControlMessageAPI.setTitlebarHeight(demandee);
+    menage.push(() => { delete ControlMessageAPI.setTitlebarHeight; ControlMessageAPI.setTitlebarHeight(demandee); });
+  }
 }

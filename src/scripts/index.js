@@ -22,7 +22,7 @@
 
   function demarrer() {
     const t = TEXTES[(Spicetify.Locale?.getLocale?.() || "en").slice(0, 2)] || TEXTES.en;
-    const { History, NativeAPI, FocusMainWindowAPI } = Spicetify.Platform;
+    const { History, NativeAPI, FocusMainWindowAPI, ControlMessageAPI } = Spicetify.Platform;
     const racine = document.documentElement;
     const $ = s => document.querySelector(s);
     const menage = [];
