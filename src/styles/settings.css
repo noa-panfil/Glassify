@@ -22,6 +22,10 @@
 
   --gl-survol: 80ms;                           /* durée des effets de survol */
 
+  /* Facteurs communs, changés par le panneau de réglages (0 = aucun effet) */
+  --gl-courbe: 1;                              /* tous les arrondis */
+  --gl-duree: 1;                               /* toutes les durées d'animation */
+
   /* Boutons de Spotify absents de rustify : "none" = caché, "flex" = affiché */
   --gl-voir-mini-lecteur: none;
   --gl-voir-apercu-artiste: none;

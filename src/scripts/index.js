@@ -10,6 +10,8 @@
 
   // @include translations.js
 
+  // @include settings-store.js
+
   const pret = () => window.Spicetify?.Platform?.History && Spicetify.Player && Spicetify.showNotification &&
     document.querySelector("#global-nav-bar") && document.querySelector("#main-view") && document.querySelector("#Desktop_LeftSidebar_Id");
 
@@ -38,6 +40,8 @@
     // @include titlebar.js
 
     // @include sidebar.js
+
+    // @include settings-panel.js
 
     // @include now-playing-panel.js
 

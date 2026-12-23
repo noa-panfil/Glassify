@@ -1,7 +1,7 @@
 // ---- Bandeau du haut : nom et pastilles de fenêtre
 const grille = $("#global-nav-bar").parentElement;
 const fenetre = FocusMainWindowAPI?._windowStateClient;
-const titre = ajouter(grille, creer("div", { id: "gl-titre" }, creer("b", { textContent: "Glassify" })));
+const titre = ajouter(grille, creer("div", { id: "gl-titre" }, creer("button", { textContent: "Glassify" })));
 if (fenetre?.setWindowState && fenetre?.closeWindow && NativeAPI?.setWindowButtonsVisibility) {
   const NORMALE = 1, AGRANDIE = 2, REDUITE = 3;
   const pastille = (couleur, nom, texte, action) => { const b = creer("button", { title: texte, onclick: action }); b.setAttribute("aria-label", texte); b.style.setProperty("--c", couleur); b.style.setProperty("--i", `var(--gl-i-${nom})`); return b; };

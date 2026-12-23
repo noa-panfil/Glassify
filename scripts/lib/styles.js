@@ -19,6 +19,15 @@ function scaleCorners(css) {
   });
 }
 
-const buildStyles = (entry) => scaleCorners(inlineImports(entry));
+// Panneau de réglages : tous les arrondis suivent --gl-courbe et toutes les durées --gl-duree.
+const FIXED_RADIUS = /^(0|50%|99px|inherit)$/;
+const adjustable = (css) =>
+  css
+    .replace(/border-radius: ([^;]+?)( !important)?;/g, (declaration, value, important = "") =>
+      FIXED_RADIUS.test(value) ? declaration : `border-radius: calc(${value} * var(--gl-courbe))${important};`)
+    .replace(/(transition|animation|--gl-survol): [^;]+;/g, (declaration) =>
+      declaration.replace(/\b(\d+)ms\b/g, "calc($1ms * var(--gl-duree))"));
+
+const buildStyles = (entry) => adjustable(scaleCorners(inlineImports(entry)));
 
 module.exports = { buildStyles };

@@ -9,9 +9,44 @@
   window.__glassify?.arreter();
 
   const TEXTES = {
-    fr: { matin: "Bonjour", jour: "Bonjour", soir: "Bonsoir", biblio: "Bibliothèque", accueil: "Accueil", recherche: "Rechercher", votre: "Votre bibliothèque", likes: "Titres likés", recents: "Récents", locaux: "Fichiers locaux", epingles: "Enregistrés", reglages: "Préférences", plier: "Réduire la barre", deplier: "Ouvrir la barre", details: "En cours de lecture", artiste: "Artiste", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Réduire la fenêtre", agrandir: "Agrandir la fenêtre", fermer: "Fermer la fenêtre", pret: "Thème chargé" },
-    en: { matin: "Good morning", jour: "Good afternoon", soir: "Good evening", biblio: "Library", accueil: "Home", recherche: "Search", votre: "Your Library", likes: "Liked Songs", recents: "Recents", locaux: "Local Files", epingles: "Saved", reglages: "Settings", plier: "Collapse sidebar", deplier: "Expand sidebar", details: "Now Playing", artiste: "Artist", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Minimize window", agrandir: "Maximize window", fermer: "Close window", pret: "Theme loaded" },
+    fr: { matin: "Bonjour", jour: "Bonjour", soir: "Bonsoir", biblio: "Bibliothèque", accueil: "Accueil", recherche: "Rechercher", votre: "Votre bibliothèque", likes: "Titres likés", recents: "Récents", locaux: "Fichiers locaux", epingles: "Enregistrés", reglages: "Préférences", plier: "Réduire la barre", deplier: "Ouvrir la barre", details: "En cours de lecture", artiste: "Artiste", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Réduire la fenêtre", agrandir: "Agrandir la fenêtre", fermer: "Fermer la fenêtre", pret: "Thème chargé", apparence: "Apparence de Glassify", theme: "Thème", themes: { violet: "Violet", nuit: "Bleu nuit", noir: "Noir pur", clair: "Clair" }, couleur: "Couleur", couleurTheme: "Couleur du thème", autreCouleur: "Autre couleur", verre: "Verre", flou: "Flou", opacite: "Opacité", arrondis: "Arrondis", animations: "Animations", vitesses: { aucune: "Aucune", lente: "Lentes", normale: "Normales", rapide: "Rapides" }, origine: "Rétablir les réglages d'origine", fermerPanneau: "Fermer" },
+    en: { matin: "Good morning", jour: "Good afternoon", soir: "Good evening", biblio: "Library", accueil: "Home", recherche: "Search", votre: "Your Library", likes: "Liked Songs", recents: "Recents", locaux: "Local Files", epingles: "Saved", reglages: "Settings", plier: "Collapse sidebar", deplier: "Expand sidebar", details: "Now Playing", artiste: "Artist", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Minimize window", agrandir: "Maximize window", fermer: "Close window", pret: "Theme loaded", apparence: "Glassify appearance", theme: "Theme", themes: { violet: "Violet", nuit: "Midnight", noir: "Black", clair: "Light" }, couleur: "Color", couleurTheme: "Theme color", autreCouleur: "Custom color", verre: "Glass", flou: "Blur", opacite: "Opacity", arrondis: "Corner radius", animations: "Animations", vitesses: { aucune: "Off", lente: "Slow", normale: "Normal", rapide: "Fast" }, origine: "Restore defaults", fermerPanneau: "Close" },
   };
+
+  // ---- Réglages choisis dans le panneau, gardés par Spotify et appliqués avant même que l'interface soit prête
+  const CLE_REGLAGES = "glassify:reglages";
+  const THEMES = ["violet", "nuit", "noir", "clair"];
+  const VITESSES = { aucune: 0, lente: 1.6, normale: 1, rapide: 0.5 };
+  // null = valeur du thème
+  const PAR_DEFAUT = { theme: "violet", accent: null, flou: null, opacite: null, arrondis: null, vitesse: "normale" };
+  const borne = (v, min, max) => typeof v === "number" && v >= min && v <= max ? v : null;
+  function lireReglages() {
+    let r = {};
+    try { r = JSON.parse(localStorage.getItem(CLE_REGLAGES)) || {}; } catch {}
+    return {
+      theme: THEMES.includes(r.theme) ? r.theme : PAR_DEFAUT.theme,
+      accent: /^#[0-9a-f]{6}$/i.test(r.accent) ? r.accent : null,
+      flou: borne(r.flou, 0, 60), opacite: borne(r.opacite, 0, 100), arrondis: borne(r.arrondis, 0, 130),
+      vitesse: Object.hasOwn(VITESSES, r.vitesse) ? r.vitesse : PAR_DEFAUT.vitesse,
+    };
+  }
+  let choix = lireReglages();
+  function appliquerReglages() {
+    const racine = document.documentElement;
+    const poser = (nom, valeur) => valeur === null ? racine.style.removeProperty(nom) : racine.style.setProperty(nom, valeur);
+    if (choix.theme === "violet") racine.removeAttribute("data-gl-theme"); else racine.setAttribute("data-gl-theme", choix.theme);
+    poser("--gl-accent-choisi", choix.accent);
+    poser("--gl-flou", choix.flou === null ? null : choix.flou + "px");
+    poser("--gl-opacite", choix.opacite === null ? null : String(choix.opacite / 100));
+    poser("--gl-courbe", choix.arrondis === null ? null : String(choix.arrondis / 100));
+    poser("--gl-duree", choix.vitesse === "normale" ? null : String(VITESSES[choix.vitesse]));
+  }
+  function changerReglages(changements) {
+    choix = { ...choix, ...changements };
+    try { localStorage.setItem(CLE_REGLAGES, JSON.stringify(choix)); } catch (e) { console.warn("[Glassify] Réglages non enregistrés.", e); }
+    appliquerReglages();
+  }
+  appliquerReglages();
 
   const pret = () => window.Spicetify?.Platform?.History && Spicetify.Player && Spicetify.showNotification &&
     document.querySelector("#global-nav-bar") && document.querySelector("#main-view") && document.querySelector("#Desktop_LeftSidebar_Id");
@@ -71,7 +106,7 @@
         const couche = creer("div"); couche.style.backgroundImage = `url(${image})`; couche.dataset.image = image;
         const anciennes = [...fond.children];
         fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); anciennes.forEach(e => e.classList.add("gl-partie")); fond.classList.add("gl-image");
-        setTimeout(() => anciennes.forEach(e => { URL.revokeObjectURL(e.dataset.image); e.remove(); }), 1400);
+        setTimeout(() => anciennes.forEach(e => { URL.revokeObjectURL(e.dataset.image); e.remove(); }), 1400 * Math.max(1, VITESSES[choix.vitesse]));
       } catch (e) { console.warn("[Glassify] Pochette illisible, nouvel essai dans 5 s.", e); setTimeout(() => { if (url === pochette) pochette = ""; }, 5000); }
     }
     Spicetify.Player.addEventListener("songchange", peindre);
@@ -80,10 +115,10 @@
 
     // ---- Pochette du lecteur : l'ancienne glisse vers la gauche pendant que la nouvelle arrive
     const calme = matchMedia("(prefers-reduced-motion: reduce)");
-    const animer = (e, etapes, ms) => calme.matches ? null : e.animate(etapes, { duration: ms, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+    const animer = (e, etapes, ms) => e.animate(etapes, { duration: ms * VITESSES[choix.vitesse], easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
     function glisser(image, ancienne) {
       const cadre = image.closest(".main-nowPlayingWidget-coverArt");
-      if (!cadre || calme.matches) return;
+      if (!cadre || calme.matches || choix.vitesse === "aucune") return;
       cadre.querySelectorAll(".gl-ancienne").forEach(e => e.remove());
       const trace = creer("div", { className: "gl-ancienne" }); trace.style.backgroundImage = `url("${ancienne}")`; cadre.append(trace);
       animer(trace, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-45%) scale(0.86)" }], 620).onfinish = () => trace.remove();
@@ -106,7 +141,7 @@
     // ---- Bandeau du haut : nom et pastilles de fenêtre
     const grille = $("#global-nav-bar").parentElement;
     const fenetre = FocusMainWindowAPI?._windowStateClient;
-    const titre = ajouter(grille, creer("div", { id: "gl-titre" }, creer("b", { textContent: "Glassify" })));
+    const titre = ajouter(grille, creer("div", { id: "gl-titre" }, creer("button", { textContent: "Glassify" })));
     if (fenetre?.setWindowState && fenetre?.closeWindow && NativeAPI?.setWindowButtonsVisibility) {
       const NORMALE = 1, AGRANDIE = 2, REDUITE = 3;
       const pastille = (couleur, nom, texte, action) => { const b = creer("button", { title: texte, onclick: action }); b.setAttribute("aria-label", texte); b.style.setProperty("--c", couleur); b.style.setProperty("--i", `var(--gl-i-${nom})`); return b; };
@@ -161,6 +196,69 @@
         return creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone("Folder"), creer("span", { textContent: nom }));
       }));
     }
+
+    // ---- Panneau de réglages Glassify : ouvert depuis la barre latérale ou le nom « Glassify » en haut à gauche
+    const ACCENTS = ["#c0adff", "#86b6ff", "#6fe0c8", "#8fe388", "#ffd166", "#ff9f6e", "#ff83ac", "#f08bff"];
+    const parametres = ajouter(document.body, creer("dialog", { id: "gl-parametres" }));
+    parametres.setAttribute("aria-labelledby", "gl-parametres-titre");
+    const mesureTheme = nom => parseFloat(getComputedStyle(racine).getPropertyValue(nom));
+    const rafraichir = [];
+    const actualiserParametres = () => rafraichir.forEach(f => f());
+    const regler = changements => { changerReglages(changements); actualiserParametres(); };
+    const groupe = (texte, ...contenu) => { const g = creer("div", { className: "gl-groupe" }, creer("h3", { textContent: texte }), ...contenu); g.setAttribute("role", "group"); g.setAttribute("aria-label", texte); return g; };
+    const option = (classe, texte, action, active) => {
+      const b = creer("button", { type: "button", className: classe, title: texte, onclick: action });
+      b.setAttribute("aria-label", texte);
+      rafraichir.push(() => b.setAttribute("aria-pressed", String(active())));
+      return b;
+    };
+
+    const cartes = THEMES.map(nom => {
+      const b = option("gl-theme", t.themes[nom], () => regler({ theme: nom, accent: null, opacite: null }), () => choix.theme === nom);
+      b.dataset.apercu = nom; b.append(creer("i"), creer("span", { textContent: t.themes[nom] }));
+      return b;
+    });
+    const palette = [
+      option("gl-couleur gl-auto", t.couleurTheme, () => regler({ accent: null }), () => !choix.accent),
+      ...ACCENTS.map(c => { const b = option("gl-couleur", c, () => regler({ accent: c }), () => choix.accent === c); b.style.setProperty("--c", c); return b; }),
+    ];
+    const libre = creer("input", { type: "color", title: t.autreCouleur, oninput: () => regler({ accent: libre.value }) });
+    libre.setAttribute("aria-label", t.autreCouleur);
+    rafraichir.push(() => { libre.value = choix.accent || "#c0adff"; libre.classList.toggle("gl-choisie", !!choix.accent && !ACCENTS.includes(choix.accent)); });
+
+    const curseur = (texte, cle, max, unite, defaut) => {
+      const champ = creer("input", { type: "range", min: 0, max, step: 1 });
+      const valeur = creer("output");
+      // Une seule mise à jour par image affichée : le curseur reste fluide
+      let attente = 0;
+      champ.oninput = () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(() => regler({ [cle]: +champ.value })); };
+      champ.setAttribute("aria-label", texte);
+      rafraichir.push(() => { const v = Math.round(choix[cle] ?? defaut()); champ.value = v; champ.style.setProperty("--p", v / max); valeur.textContent = v + unite; });
+      return creer("label", { className: "gl-curseur" }, creer("span", { textContent: texte }), valeur, champ);
+    };
+    const segments = Object.keys(VITESSES).map(v => { const b = option("gl-segment", t.vitesses[v], () => regler({ vitesse: v }), () => choix.vitesse === v); b.textContent = t.vitesses[v]; return b; });
+
+    const fermerParametres = () => parametres.close();
+    const croix = creer("button", { type: "button", className: "gl-croix", title: t.fermerPanneau, onclick: fermerParametres }, icone("Close"));
+    croix.setAttribute("aria-label", t.fermerPanneau);
+    parametres.append(creer("div", { className: "gl-feuille" },
+      creer("header", {}, creer("h2", { id: "gl-parametres-titre", textContent: t.apparence }), croix),
+      groupe(t.theme, creer("div", { className: "gl-themes" }, ...cartes)),
+      groupe(t.couleur, creer("div", { className: "gl-palette" }, ...palette, libre)),
+      groupe(t.verre,
+        curseur(t.flou, "flou", 60, " px", () => mesureTheme("--gl-flou")),
+        curseur(t.opacite, "opacite", 100, " %", () => mesureTheme("--gl-opacite") * 100),
+        curseur(t.arrondis, "arrondis", 130, " %", () => 100)),
+      groupe(t.animations, creer("div", { className: "gl-segments" }, ...segments)),
+      creer("button", { type: "button", className: "gl-origine", textContent: t.origine, onclick: () => regler(PAR_DEFAUT) })));
+    parametres.addEventListener("click", e => { if (e.target === parametres) fermerParametres(); });
+    const ouvrirParametres = () => { actualiserParametres(); if (!parametres.open) parametres.showModal(); };
+
+    const raccourciParametres = creer("button", { id: "gl-apparence", title: t.apparence, onclick: ouvrirParametres }, icone("Sliders"));
+    raccourciParametres.setAttribute("aria-label", t.apparence);
+    panneau.append(raccourciParametres);
+    const nomTheme = $("#gl-titre > button");
+    nomTheme.onclick = ouvrirParametres; nomTheme.title = t.apparence;
 
     // ---- Bouton "En cours de lecture" du lecteur (ouvre le panneau officiel, comme un clic sur la pochette)
     const details = creer("button", { id: "gl-details", title: t.details, onclick: () => $('[data-testid="cover-art-button"]')?.click() }, icone("Info"));
