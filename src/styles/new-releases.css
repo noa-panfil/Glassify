@@ -1,0 +1,34 @@
+/* ---------- Nouveautés (la cloche) ---------- */
+/* Une carte de verre par sortie, sur autant de colonnes que la fenêtre le permet */
+[data-gl~="nouveautes"] > div:first-child, [data-gl~="nouveautes"] > div:first-child > h1 { margin-top: 0 !important; padding-top: 0 !important; }
+[data-gl~="nouveautes"] { margin-top: 8px !important; }
+[data-gl~="nouveautes"] > ul { margin: 22px 0 0 !important; padding: 0 !important; }
+[data-gl~="nouveautes"] > ul > div { width: 100%; margin: 0 !important; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 12px; }
+[data-gl~="nouveautes"] > ul > div > div:not(:last-child), [data-gl~="nouveautes"] li { display: contents; }
+[data-gl~="nouveautes"] li > hr { display: none; }
+[data-gl~="nouveautes"] li > h2 { grid-column: 1 / -1; margin: 6px 0 0; padding: 0; }   /* « Nouveau », « Plus anciens » */
+/* Repère invisible qui charge la suite : remonté, pour qu'elle arrive avant le bas de la page */
+[data-gl~="nouveautes"] > ul > div > div:last-child { grid-column: 1 / -1; margin-top: -300px; visibility: hidden; pointer-events: none; }
+
+[data-gl~="nouveautes"] [data-encore-id="listRow"] { box-sizing: border-box; min-height: 104px; padding: 11px 16px 11px 11px !important; display: grid; grid-template: none; grid-template-columns: 80px minmax(0, 1fr) auto; column-gap: 16px; row-gap: 0; align-content: center; align-items: center; background: var(--gl-surface) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.105); border-radius: 24px; corner-shape: var(--gl-coins); transition: translate 280ms var(--gl-ressort); }
+[data-gl~="nouveautes"] [data-encore-id="listRow"]:hover { background: var(--gl-surface-survol) !important; translate: 0 -2px; }
+[data-gl~="nouveautes"] [data-encore-id="listRow"]::after, [data-gl~="nouveautes"] [data-encore-id="listRow"]::before { display: none; }
+[data-gl~="nouveautes"] [class*="list-row__header-side"] { grid-area: 1 / 1 / span 3 / auto; width: 80px; height: 80px; margin: 0; padding: 0; }
+[data-gl~="nouveautes"] [class*="list-row__header-side"] div { width: 80px !important; min-width: 0 !important; max-width: 80px !important; height: 80px !important; min-height: 0 !important; max-height: 80px !important; margin: 0; padding: 0; }
+[data-gl~="nouveautes"] .x-entityImage-imageContainer { background: none !important; border-radius: 17%; corner-shape: var(--gl-coins); overflow: hidden; }
+[data-gl~="nouveautes"] .x-entityImage-imageContainer img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: inherit; }
+
+[data-gl~="nouveautes"] [class*="list-row__header"]:not([class*="header-side"]) { grid-column: 2; min-width: 0; margin: 0; padding: 0; }
+[data-gl~="nouveautes"] [class*="list-row__column"] { min-width: 0; }
+[data-gl~="nouveautes"] [data-encore-id="listRowTitle"] { font-size: 15px !important; font-weight: 600 !important; color: var(--gl-texte); }
+[data-gl~="nouveautes"] [data-encore-id="listRowSubtitle"] { font-size: 13px !important; color: var(--gl-texte-2) !important; }
+[data-gl~="nouveautes"] :is([data-encore-id="listRowTitle"], [data-encore-id="listRowSubtitle"]) > span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-gl~="nouveautes"] [class*="list-row__bottom"] { grid-column: 2; min-width: 0; margin: 3px 0 0; padding: 0; }
+[data-gl~="nouveautes"] [class*="list-row__bottom"] [data-encore-id="text"] { font-size: 12px !important; color: var(--gl-texte-2) !important; }
+
+/* Lecture toujours visible ; enregistrer, télécharger et « plus » arrivent au survol */
+[data-gl~="nouveautes"] [class*="list-row__bottom"]:last-child { grid-area: 1 / 3 / span 3 / auto; margin: 0; }
+[data-gl~="nouveautes"] [class*="list-row__bottom"]:last-child > div { gap: 14px; align-items: center; }
+[data-gl~="nouveautes"] [class*="list-row__bottom"]:last-child > div > div:first-child { gap: 12px; opacity: 0; transition: opacity var(--gl-survol); }
+[data-gl~="nouveautes"] [data-encore-id="listRow"]:is(:hover, :focus-within) [class*="list-row__bottom"]:last-child > div > div:first-child { opacity: 1; }
+[data-gl~="nouveautes"] [class*="list-row__bottom"] [data-encore-id="buttonTertiary"] svg { width: 18px; height: 18px; }

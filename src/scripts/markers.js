@@ -19,6 +19,7 @@ const MARQUES = [
   ["badge", '.main-entityHeader-headerText span > [data-encore-id="verifiedBadge"]', parent],
   ["actions", "div > .main-actionBar-ActionBarContainer", parent],
   ["colonne", ".Root__cinema-view .lyrics-lyricsContent-text", e => parent(parent(parent(e)))],
+  ["nouveautes", "#main-view section.contentSpacing > div .search-searchCategory-contentArea", e => History.location.pathname === "/content-feed" ? e.closest("section") : null],
   ["ouvert", ".Root__right-sidebar > .Root__right-sidebar-expanded", parent],
 ];
 

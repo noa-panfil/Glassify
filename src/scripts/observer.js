@@ -21,7 +21,7 @@ function actualiser() {
     const meme = a ? a.getAttribute("href").includes(uri.split(":").pop()) : l.querySelector(".main-trackList-rowMainContentTitle")?.textContent === nomEnCours;
     poser(l, "gl-en-cours", !!meme);
   });
-  surveillerPanneau(); portrait(); actualiserCinema(); marquer(); mesurer();
+  surveillerPanneau(); portrait(); actualiserCinema(); marquer(); completerNouveautes(); mesurer();
   peindre();   // au démarrage, le titre en cours arrive après l'interface ; sans effet si la pochette n'a pas changé
 }
 let prevu = false, arrete = false;
