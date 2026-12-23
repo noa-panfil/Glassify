@@ -4,7 +4,7 @@ details.setAttribute("aria-label", t.details); menage.push(() => details.remove(
 
 // Spotify ouvre ce panneau tout seul au lancement d'un titre ; dans rustify il ne s'ouvre qu'à la demande.
 // On ne le referme que s'il s'est ouvert sans clic sur un de ses boutons, et jamais pendant une publicité.
-const OUVREURS = '.main-nowPlayingBar-extraControls, .main-nowPlayingBar-left, .Root__right-sidebar, [data-testid="cover-art-button"]';
+const OUVREURS = '.main-actionButtons, .main-nowPlayingBar-extraControls, .main-nowPlayingBar-left, .Root__right-sidebar, [data-testid="cover-art-button"]';
 let demande = 0, etaitOuvert = false;
 const noter = e => { if (e.isTrusted && e.target.closest?.(OUVREURS)) demande = Date.now(); };
 document.addEventListener("click", noter, true); menage.push(() => document.removeEventListener("click", noter, true));
