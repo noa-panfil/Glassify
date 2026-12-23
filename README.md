@@ -4,9 +4,20 @@ Un thème [Spicetify](https://spicetify.app) qui habille le client Spotify offic
 
 Glassify ne change que l'apparence : la lecture, le compte et les fonctions restent ceux de Spotify.
 
+![Page d'un artiste avec le thème violet](docs/artiste.webp)
+
+| Panneau de réglages, thème bleu nuit | Thème clair | Paroles en grand |
+| --- | --- | --- |
+| ![Panneau de réglages de Glassify](docs/reglages.webp) | ![Page d'un artiste avec le thème clair](docs/clair.webp) | ![Paroles à côté de la pochette, avec un texte d'exemple](docs/paroles.webp) |
+
 ## Ce qui change
 
-- **Fond vivant** : la pochette du titre en cours, floutée et ravivée, colore toute la fenêtre.
+- **Fond vivant** : la pochette du titre en cours, floutée et ravivée, colore toute la fenêtre et glisse vers la suivante à chaque changement de titre.
+- **Quatre thèmes** : violet, bleu nuit, noir pur et clair.
+- **Panneau de réglages** dans Spotify : thème, couleur, flou, opacité, arrondis et vitesse des animations.
+- **Paroles en grand** : la ligne chantée est nette, les autres se floutent, avec la pochette à côté.
+- **Plein écran** : grande pochette, et des commandes qui s'effacent quand la souris ne bouge plus.
+- **Mini-lecteur** assorti au thème.
 - **Panneaux en verre** : barre latérale, recherche, lecteur et panneau de droite.
 - **Barre latérale** : accueil, recherche, bibliothèque, titres likés, récents et fichiers locaux à portée de clic.
 - **Lecteur pleine largeur**, avec un jeu d'icônes cohérent.
@@ -28,11 +39,17 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 Le script copie le thème, l'active et redémarre Spotify. Si Spicetify n'a encore jamais été appliqué sur ce PC, lance d'abord `spicetify backup apply`.
 
-Développé avec Spotify 1.3.14 et Spicetify 2.46.7. Une mise à jour de Spotify peut retirer le thème ; pour le remettre :
+Développé avec Spotify 1.3.14 et Spicetify 2.46.7.
+
+## Mise à jour
+
+Une mise à jour de Spotify peut retirer ou casser le thème. Une seule commande remet tout en place :
 
 ```powershell
-spicetify backup apply
+powershell -ExecutionPolicy Bypass -File .\update.ps1
 ```
+
+Elle récupère la dernière version de Glassify, met à jour Spicetify et refait sa sauvegarde si Spotify a changé, puis applique le thème. Ajoute `-Check` pour savoir ce qui serait fait, sans rien modifier.
 
 Pour revenir au Spotify d'origine :
 
@@ -42,18 +59,20 @@ spicetify restore
 
 ## Réglages
 
-Tout se trouve dans [`src/styles/settings.css`](src/styles/settings.css). Les plus utiles :
+Le plus simple : clique sur **Glassify**, en haut à gauche de Spotify, ou sur le bouton à côté de « Préférences ». Les choix sont gardés d'une session à l'autre.
+
+Pour changer les valeurs d'origine, modifie [`src/styles/settings.css`](src/styles/settings.css) et, pour les couleurs, [`src/styles/themes.css`](src/styles/themes.css). Les plus utiles :
 
 | Variable | Rôle | Défaut |
 | --- | --- | --- |
-| `--gl-accent` | Couleur des éléments actifs | `#c0adff` |
+| `--gl-accent-choisi` | Couleur des éléments actifs | `#c0adff` |
 | `--gl-flou` | Force du flou des panneaux | `32px` |
-| `--gl-teinte` | Couleur et opacité du verre | `rgb(37 37 38 / 0.57)` |
+| `--gl-opacite` | Opacité du verre | `0.57` |
 | `--gl-voile-haut`, `--gl-voile-bas` | Assombrissement du fond | `0.48`, `0.75` |
 | `--gl-largeur` | Largeur de la barre latérale | `clamp(216px, 18.4vw, 284px)` |
 | `--gl-survol` | Durée des effets de survol | `80ms` |
 | `--gl-lecteur-max` | Largeur maximale du lecteur | `100%` |
-| `--gl-voir-mini-lecteur` | Bouton du mini-lecteur (`flex` pour l'afficher) | `none` |
+| `--gl-voir-mini-lecteur` | Bouton du mini-lecteur (`none` pour le masquer) | `grid` |
 
 Après une modification, lance `npm run build`, puis de nouveau `install.ps1`.
 
@@ -66,7 +85,8 @@ src/
   icons/      tracés des icônes et boutons de Spotify qu'elles remplacent
   color.ini   palette transmise à Spicetify
 scripts/      construction du thème, sans dépendance
-test/         vérifications du résultat
+test/         vérifications du thème et du script de mise à jour
+docs/         images de cette page
 dist/         thème construit, prêt à installer
 ```
 
@@ -79,12 +99,16 @@ npm test
 - Les fichiers de `src/scripts/` partagent la même portée. Leur ordre dans `index.js` compte.
 - `dist/` est versionné pour permettre l'installation sans Node.js. Les tests échouent s'il n'est plus à jour.
 - Pas de `:has()` ni d'unités `cqw` : ils font recalculer toute la page au moindre survol. Utilise un marqueur de `markers.js` ou `var(--gl-page)`. Les tests le vérifient.
+- Pas de couleur en dur : utilise les variables de `themes.css`, sinon le thème clair ne suivra pas.
+- La construction multiplie les arrondis par `--gl-courbe` et les durées par `--gl-duree`, pour que le panneau de réglages agisse partout.
+- GitHub lance les tests à chaque push, sous Windows et Linux.
 - Préfère les sélecteurs stables de Spotify (`id`, `data-testid`) et les noms de classes connus de Spicetify.
 
 ## Limites connues
 
 - Le verre est un flou : il ne déforme pas l'image comme une vraie lentille.
 - Le menu « … » de Spotify, en haut à gauche, est masqué.
+- En paroles et en plein écran, les encarts placés plus bas par Spotify sont masqués. Ils restent dans le panneau « En cours de lecture ».
 - Les notifications et l'activité des amis apparaissent au survol du coin supérieur droit.
 
 ## Crédits et licence
