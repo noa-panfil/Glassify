@@ -49,6 +49,7 @@
   --gl-encre: oklch(from var(--gl-accent) 0.21 min(c, 0.07) h);
 
   --gl-lumiere: 255 255 255;          /* surfaces et bordures translucides */
+  --gl-logo: 255 255 255;             /* verre du logo */
   --gl-badge: #c5f0c9;                /* artiste vérifié */
   --gl-opacite: 0.57;                 /* verre : 0 = transparent, 1 = opaque */
   --gl-teinte: rgb(37 37 38 / var(--gl-opacite));
@@ -113,6 +114,7 @@ html[data-gl-theme="clair"] {
   --gl-encre: #fff;
   --gl-rose: #e5366f;
   --gl-lumiere: 38 26 84;
+  --gl-logo: 84 58 176;
   --gl-badge: #2f9e58;
   --gl-opacite: 0.58;
   --gl-teinte: rgb(255 255 255 / var(--gl-opacite));
@@ -221,6 +223,23 @@ html.gl-repliee { --gl-largeur: 68px; }
 #gl-titre { grid-area: top-banner; position: relative; z-index: 8; -webkit-app-region: drag; }
 #gl-titre > button { position: absolute; left: 24px; top: 0; line-height: 42px; font-size: 13px; font-weight: 700; color: var(--gl-texte);  padding: 0; border: 0; background: none; cursor: pointer; -webkit-app-region: no-drag; }
 #gl-titre > button:hover { color: var(--gl-accent); }
+/* Logo en verre clair : un corps translucide, un reflet en haut et un liseré qui prend la lumière */
+#gl-titre > #gl-logo { left: 22px; top: 7px; width: 30px; height: 30px; line-height: 0; transition: scale calc(200ms * var(--gl-duree)) var(--gl-ressort); }
+#gl-titre > #gl-logo:hover { scale: 1.1; }
+#gl-titre > #gl-logo:active { scale: 0.95; }
+#gl-logo svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.3)); }
+#gl-logo stop { stop-color: rgb(var(--gl-logo)); }
+#gl-logo-corps stop:nth-child(1) { stop-opacity: 0.34; }
+#gl-logo-corps stop:nth-child(2) { stop-opacity: 0.13; }
+#gl-logo-corps stop:nth-child(3) { stop-opacity: 0.3; }
+#gl-logo-bord stop:nth-child(1) { stop-opacity: 0.95; }
+#gl-logo-bord stop:nth-child(2) { stop-opacity: 0.12; }
+#gl-logo-bord stop:nth-child(3) { stop-opacity: 0.7; }
+.gl-logo-corps { fill: url(#gl-logo-corps); }
+.gl-logo-bord { fill: none; stroke: url(#gl-logo-bord); stroke-width: 0.45; }
+.gl-logo-reflet { fill: rgb(255 255 255 / 0.2); filter: blur(0.7px); }
+.gl-logo-ondes { fill: rgb(var(--gl-logo)); }
+
 #gl-pastilles { position: absolute; right: 16px; top: 7px; display: flex; gap: 3px; -webkit-app-region: no-drag; }
 #gl-pastilles button { width: 26px; height: 26px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
 #gl-pastilles button::before { content: ""; grid-area: 1/1; width: 13px; height: 13px; border-radius: 50%; background: var(--c); transition: scale calc(160ms * var(--gl-duree)) var(--gl-ressort); }

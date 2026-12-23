@@ -59,7 +59,7 @@ spicetify restore
 
 ## Réglages
 
-Le plus simple : clique sur **Glassify**, en haut à gauche de Spotify, ou sur le bouton à côté de « Préférences ». Les choix sont gardés d'une session à l'autre.
+Le plus simple : clique sur le logo en verre, en haut à gauche de Spotify, ou sur le bouton à côté de « Préférences ». Les choix sont gardés d'une session à l'autre.
 
 Pour changer les valeurs d'origine, modifie [`src/styles/settings.css`](src/styles/settings.css) et, pour les couleurs, [`src/styles/themes.css`](src/styles/themes.css). Les plus utiles :
 
@@ -115,4 +115,6 @@ npm test
 
 Le design reproduit celui de [rustify](https://github.com/Davidonchik/rustify), adapté ici au client officiel. Les icônes viennent de [rust-glass](https://github.com/MasterKPG/rust-glass). Ces deux projets sont sous licence MIT, reproduite dans [`licenses/`](licenses).
 
-Glassify est distribué sous [licence MIT](LICENSE). Ce projet n'est pas affilié à Spotify AB.
+Glassify est distribué sous [licence MIT](LICENSE). Ce projet n'est pas affilié à Spotify AB, ni approuvé par Spotify.
+
+Spotify et son logo sont des marques de Spotify AB. Glassify ne contient aucune copie du logo : le thème affiche celui que l'application contient déjà. La licence MIT ne couvre pas ces marques.

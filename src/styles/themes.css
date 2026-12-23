@@ -13,6 +13,7 @@
   --gl-encre: oklch(from var(--gl-accent) 0.21 min(c, 0.07) h);
 
   --gl-lumiere: 255 255 255;          /* surfaces et bordures translucides */
+  --gl-logo: 255 255 255;             /* verre du logo */
   --gl-badge: #c5f0c9;                /* artiste vérifié */
   --gl-opacite: 0.57;                 /* verre : 0 = transparent, 1 = opaque */
   --gl-teinte: rgb(37 37 38 / var(--gl-opacite));
@@ -77,6 +78,7 @@ html[data-gl-theme="clair"] {
   --gl-encre: #fff;
   --gl-rose: #e5366f;
   --gl-lumiere: 38 26 84;
+  --gl-logo: 84 58 176;
   --gl-badge: #2f9e58;
   --gl-opacite: 0.58;
   --gl-teinte: rgb(255 255 255 / var(--gl-opacite));

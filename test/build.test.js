@@ -55,3 +55,10 @@ test("chaque icône des menus du clic droit existe", () => {
   assert.ok(names.length > 10);
   for (const name of [...names, "Info"]) assert.ok(icons[name], name);
 });
+
+test("le logo de Spotify n'est pas copié dans le thème", () => {
+  // Débuts des tracés du logo dans Spicetify et dans Spotify (16 et 24 px)
+  for (const trace of ["M8 0a8 8 0 100 16A8 8 0 008 0zm3.669", "M8.319.006A8.003", "M12.438 1.009C6.368"]) {
+    for (const [name, content] of Object.entries(files)) assert.ok(!String(content).includes(trace), `logo trouvé dans ${name}`);
+  }
+});

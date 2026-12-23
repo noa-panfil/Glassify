@@ -1,4 +1,4 @@
-// ---- Panneau de réglages Glassify : ouvert depuis la barre latérale ou le nom « Glassify » en haut à gauche
+// ---- Panneau de réglages Glassify : ouvert depuis la barre latérale ou le logo en haut à gauche
 const ACCENTS = ["#c0adff", "#86b6ff", "#6fe0c8", "#8fe388", "#ffd166", "#ff9f6e", "#ff83ac", "#f08bff"];
 const parametres = ajouter(document.body, creer("dialog", { id: "gl-parametres" }));
 parametres.setAttribute("aria-labelledby", "gl-parametres-titre");
@@ -59,4 +59,4 @@ const raccourciParametres = creer("button", { id: "gl-apparence", title: t.appar
 raccourciParametres.setAttribute("aria-label", t.apparence);
 panneau.append(raccourciParametres);
 const nomTheme = $("#gl-titre > button");
-nomTheme.onclick = ouvrirParametres; nomTheme.title = t.apparence;
+nomTheme.onclick = ouvrirParametres; nomTheme.title = t.apparence; nomTheme.setAttribute("aria-label", t.apparence);
