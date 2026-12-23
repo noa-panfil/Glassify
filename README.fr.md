@@ -8,6 +8,8 @@ Glassify ne change que l'apparence : la lecture, le compte et les fonctions rest
 
 ![Page d'un artiste avec le thème violet](docs/artiste.webp)
 
+Les noms, les pochettes et les paroles de ces images sont inventés.
+
 | Panneau de réglages, thème bleu nuit | Thème clair | Paroles en grand |
 | --- | --- | --- |
 | ![Panneau de réglages de Glassify](docs/reglages.webp) | ![Page d'un artiste avec le thème clair](docs/clair.webp) | ![Paroles à côté de la pochette, avec un texte d'exemple](docs/paroles.webp) |

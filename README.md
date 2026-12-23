@@ -8,6 +8,8 @@ Glassify only changes how Spotify looks: playback, your account and all features
 
 ![Artist page with the violet theme](docs/artiste.webp)
 
+The names, covers and lyrics in these images are made up.
+
 | Settings panel, midnight theme | Light theme | Large lyrics |
 | --- | --- | --- |
 | ![Glassify settings panel](docs/reglages.webp) | ![Artist page with the light theme](docs/clair.webp) | ![Lyrics next to the cover, with sample text](docs/paroles.webp) |
