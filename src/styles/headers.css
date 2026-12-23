@@ -1,11 +1,10 @@
 /* ---------- En-têtes : artiste, album, playlist ---------- */
 .main-entityHeader-container { height: auto !important; min-height: 0 !important; max-height: none !important; margin: 0 !important; background: none !important; }
 .main-entityHeader-contentWrapper { display: flex; align-items: center; gap: 27px; padding-block: 6px 10px !important; height: auto !important; min-height: 229px; }
-.main-entityHeader-imageContainer, #gl-portrait { --gl-cote: clamp(136px, 22cqw, 213px); width: var(--gl-cote) !important; height: var(--gl-cote) !important; min-width: var(--gl-cote); flex: none; margin: 0 0 0 3px !important; align-self: center; position: relative; }
-.main-view-container__scroll-node-child { container-type: inline-size; }
+.main-entityHeader-imageContainer, #gl-portrait { --gl-cote: clamp(136px, var(--gl-page) * 0.22, 213px); width: var(--gl-cote) !important; height: var(--gl-cote) !important; min-width: var(--gl-cote); flex: none; margin: 0 0 0 3px !important; align-self: center; position: relative; }
 .main-entityHeader-imageContainer :is(div, img, button) { width: 100% !important; height: 100% !important; }
 .main-entityHeader-imageContainer img, .main-entityHeader-imageContainer .main-entityHeader-image { border-radius: 36px; corner-shape: var(--gl-coins); box-shadow: 0 0 22px rgb(0 0 0 / 0.38); }
-[data-testid="artist-page"] .main-entityHeader-contentWrapper { height: calc(clamp(136px, 22cqw, 213px) + 16px) !important; min-height: 0; }
+[data-testid="artist-page"] .main-entityHeader-contentWrapper { height: calc(clamp(136px, var(--gl-page) * 0.22, 213px) + 16px) !important; min-height: 0; }
 #gl-portrait { border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 22px rgb(0 0 0 / 0.38), inset 0 0 0 1px rgb(255 255 255 / 0.12); }
 .main-entityHeader-topbarSentinel { position: absolute; }
 .main-entityHeader-container { padding: 0 !important; }
@@ -14,26 +13,26 @@
 .main-entityHeader-pretitle, [data-testid="artist-page"] .main-entityHeader-headerText::before { font-size: 12px !important; line-height: 22px !important; font-weight: 700 !important; text-transform: uppercase; color: var(--gl-accent) !important; }
 [data-testid="artist-page"] .main-entityHeader-headerText::before { content: var(--gl-l-artiste, ""); }
 .main-entityHeader-title { margin: 0 !important; padding: 0 !important; width: auto; }
-.main-entityHeader-title :is(h1, span), .main-entityHeader-title { font-size: clamp(26px, 5cqw, 50px) !important; line-height: 68px !important; font-weight: 700 !important; letter-spacing: -0.3px !important; color: var(--gl-texte); }
+.main-entityHeader-title :is(h1, span), .main-entityHeader-title { font-size: clamp(26px, var(--gl-page) * 0.05, 50px) !important; line-height: 68px !important; font-weight: 700 !important; letter-spacing: -0.3px !important; color: var(--gl-texte); }
 .main-entityHeader-title h1, .main-entityHeader-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; padding: 0 !important; margin: 0 !important; }
 .main-entityHeader-metaData, .main-entityHeader-detailsText, .main-entityHeader-metaData :is(a, span), .main-entityHeader-detailsText span { font-size: 15px !important; font-weight: 500 !important; color: var(--gl-texte-2) !important; margin-top: 0; }
 .main-entityHeader-metaData .main-image-image { display: none; }
-.main-entityHeader-metaData:has([data-testid="release-date"]) > span::before { content: none !important; }
+.main-entityHeader-metaData[data-gl~="date"] > span::before { content: none !important; }
 /* Badge vérifié : à droite du nom, vert clair */
-.main-entityHeader-headerText span:has(> [data-encore-id="verifiedBadge"]) { position: absolute; width: 36px; height: 36px; margin: 0; padding: 0; left: var(--gl-badge-x, 0); top: var(--gl-badge-y, 0); }
-.main-entityHeader-headerText span:has(> [data-encore-id="verifiedBadge"]) > span { display: none; }
+.main-entityHeader-headerText span[data-gl~="badge"] { position: absolute; width: 36px; height: 36px; margin: 0; padding: 0; left: var(--gl-badge-x, 0); top: var(--gl-badge-y, 0); }
+.main-entityHeader-headerText span[data-gl~="badge"] > span { display: none; }
 .main-entityHeader-headerText { position: relative; }
 .main-entityHeader-headerText [data-encore-id="verifiedBadge"] { width: 36px; height: 36px; display: block; background: #c5f0c9; mask: var(--gl-i-VerifiedBadge) center / contain no-repeat; }
 .main-entityHeader-headerText [data-encore-id="verifiedBadge"] * { display: none; }
 
 /* Aucun aplat sous les titres : le fond reste visible */
-div:has(> .main-actionBar-ActionBarContainer), .main-actionBar-ActionBarContainer { background: none !important; }
+[data-gl~="actions"], .main-actionBar-ActionBarContainer { background: none !important; }
 
 /* Barre d'actions */
 .main-actionBar-ActionBarContainer .main-actionBar-ActionBar { padding-block: 14px 4px !important; background: none; }
 .main-actionBar-ActionBarRow { min-height: 50px; height: 50px; gap: 12px; margin: 0; }
 .main-actionBar-ActionBarRow > .main-playButton-PlayButton, .main-actionBar-ActionBarRow .main-actionBar-ActionBarPlayButtonContainer { width: 50px; height: 50px; margin: 0; }
-.main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"] { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0 !important; margin: 0; display: grid; place-items: center; border-radius: 50%; transition: background-color 180ms; }
+.main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"] { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0 !important; margin: 0; display: grid; place-items: center; border-radius: 50%; transition: background-color var(--gl-survol); }
 .main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"]:hover { background: rgb(255 255 255 / 0.115); transform: none; }
 .main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"] svg { width: 26px; height: 26px; }
 .main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"] > span { width: auto; height: auto; display: grid; place-items: center; }

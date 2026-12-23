@@ -31,6 +31,11 @@ test("chaque variable --gl- utilisée sans valeur de repli est définie", () => 
   assert.deepEqual(missing, []);
 });
 
+test("rien de ce qui relance le calcul de toute la page", () => {
+  assert.doesNotMatch(css, /:has\(/, "utilise un marqueur data-gl (src/scripts/markers.js)");
+  assert.doesNotMatch(css, /container-type|\dcqw/, "utilise var(--gl-page)");
+});
+
 test("dist/ correspond aux sources", () => {
   for (const [name, content] of Object.entries(files)) {
     const built = fs.readFileSync(path.join(__dirname, "../dist/Glassify", name), "utf8");

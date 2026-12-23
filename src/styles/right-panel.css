@@ -2,7 +2,7 @@
 /* Par-dessus la page, comme rustify : la page garde toute sa largeur */
 .Root__right-sidebar { grid-area: main-view !important; justify-self: end; z-index: 4; margin: 0 !important; width: auto !important; min-width: 0 !important; }
 .Root__right-sidebar-expanded { transition: opacity 240ms, translate 320ms var(--gl-ressort); @starting-style { opacity: 0; translate: 44px 0; } }
-.Root__right-sidebar:has(> .Root__right-sidebar-expanded) { width: var(--gl-tiroir) !important; margin-inline-end: 16px !important; }
+.Root__right-sidebar[data-gl~="ouvert"] { width: var(--gl-tiroir) !important; margin-inline-end: 16px !important; }
 .Root__right-sidebar-expanded.Root__right-sidebar-peek { width: 100%; background: none; }
 .Root__right-sidebar-collapsed { display: none !important; }
 .Root__right-sidebar :is(.main-nowPlayingView-container, .Root__right-sidebar-overlayWrapper, .Root__right-sidebar-peekContent) { width: 100% !important; border-radius: 0; overflow: visible; background: none; }
@@ -21,7 +21,7 @@
 #Desktop_PanelContainer_Id { --spice-main-elevated: rgb(255 255 255 / 0.075); --spice-card: rgb(255 255 255 / 0.075); --background-elevated-base: rgb(255 255 255 / 0.075); --background-elevated-highlight: rgb(255 255 255 / 0.115); }
 /* Onglets de la file d'attente : capsule à segments de rustify */
 #Desktop_PanelContainer_Id [data-encore-id="tabList"] { box-sizing: border-box; height: 36px; margin: 10px 0 10px 12px; padding: 3px; overflow: hidden !important; display: flex; align-items: center; border-radius: 18px; background: rgb(255 255 255 / 0.09) !important; }
-#Desktop_PanelContainer_Id [data-encore-id="tabItem"] { box-sizing: border-box; flex: 1 1 0; min-width: 0; min-height: 0 !important; height: 30px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 15px; display: grid; place-items: center; font-size: 14px !important; font-weight: 500 !important; color: rgb(250 249 255 / 0.62) !important; transition: background-color 200ms, color 200ms; }
+#Desktop_PanelContainer_Id [data-encore-id="tabItem"] { box-sizing: border-box; flex: 1 1 0; min-width: 0; min-height: 0 !important; height: 30px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 15px; display: grid; place-items: center; font-size: 14px !important; font-weight: 500 !important; color: rgb(250 249 255 / 0.62) !important; transition: background-color var(--gl-survol), color var(--gl-survol); }
 #Desktop_PanelContainer_Id [data-encore-id="tabItem"][aria-selected="true"] { background: rgb(255 255 255 / 0.24) !important; color: var(--gl-texte) !important; font-weight: 600 !important; box-shadow: 0 1px 6px rgb(0 0 0 / 0.22); }
 #Desktop_PanelContainer_Id [data-encore-id="tabItem"]::before, #Desktop_PanelContainer_Id [data-encore-id="tabItem"]::after, #Desktop_PanelContainer_Id [data-encore-id="tabList"]::after { display: none !important; }
 

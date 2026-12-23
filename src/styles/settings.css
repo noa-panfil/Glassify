@@ -31,6 +31,8 @@
   --gl-arrondi-lecteur: 33px;
   --gl-arrondi-tiroir: 28px;
 
+  --gl-survol: 80ms;                           /* durée des effets de survol */
+
   /* Boutons de Spotify absents de rustify : "none" = caché, "flex" = affiché */
   --gl-voir-mini-lecteur: none;
   --gl-voir-apercu-artiste: none;

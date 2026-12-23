@@ -39,13 +39,17 @@
 
     // @include now-playing-panel.js
 
+    // @include profile-menu.js
+
     // @include artist-portrait.js
 
-    // @include verified-badge.js
+    // @include measures.js
+
+    // @include markers.js
 
     // @include observer.js
 
-    window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee"); delete window.__glassify; } };
+    window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee", "gl-paroles"); delete window.__glassify; } };
     Spicetify.showNotification(t.pret);
   }
 })();

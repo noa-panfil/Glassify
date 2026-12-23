@@ -1,5 +1,7 @@
 /* ---------- Base ---------- */
 :root {
+  /* Largeur de la page. Pas d'unités cqw : elles relançaient un calcul des styles à chaque image. */
+  --gl-page: calc(100vw - var(--gl-largeur) - 16px);
   --gl-coins: superellipse(1.5);
   --gl-lecture: linear-gradient(166deg, var(--gl-texte), #dacfff);
   --gl-surface: linear-gradient(158deg, rgb(255 255 255 / 0.105), rgb(255 255 255 / 0.05));
@@ -17,7 +19,7 @@
   --encore-title-font-stack: var(--gl-police);
   --encore-variable-font-stack: var(--gl-police);
 }
-html body, html body :is(h1, h2, h3, h4, p, a, span, div, button, input, kbd, label) { font-family: var(--gl-police); }
+html body, button, input, kbd { font-family: var(--gl-police); }
 html { background: #090911; }
 body, #main, .Root, .Root__top-container { background: transparent !important; }
 

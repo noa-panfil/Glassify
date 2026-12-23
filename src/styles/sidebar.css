@@ -4,10 +4,10 @@
 #gl-panneau button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 #gl-panneau h1 { position: absolute; left: 23px; top: 15px; margin: 0; line-height: 40px; font-size: 22px; font-weight: 700; color: var(--gl-texte); }
 #gl-panneau .gl-icone { display: block; background: currentColor; mask: var(--i) center / contain no-repeat; }
-#gl-plier { position: absolute; right: 14px; top: 20px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--gl-texte-2) !important; transition: background-color 180ms, color 180ms; }
+#gl-plier { position: absolute; right: 14px; top: 20px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--gl-texte-2) !important; transition: background-color var(--gl-survol), color var(--gl-survol); }
 #gl-plier:hover { background: rgb(255 255 255 / 0.115); color: var(--gl-texte) !important; }
 #gl-plier .gl-icone { width: 18px; height: 18px; --i: var(--gl-i-ChevronLeft); }
-.gl-lien { --gl-pas: 44px; position: absolute; left: 11px; right: 11px; height: 41px; display: flex; align-items: center; border-radius: 16px; corner-shape: var(--gl-coins); font-size: 15.5px !important; font-weight: 600 !important; color: var(--gl-texte-2) !important; text-align: start; border: 1px solid transparent !important; transition: background-color 180ms, color 180ms, scale 160ms; }
+.gl-lien { --gl-pas: 44px; position: absolute; left: 11px; right: 11px; height: 41px; display: flex; align-items: center; border-radius: 16px; corner-shape: var(--gl-coins); font-size: 15.5px !important; font-weight: 600 !important; color: var(--gl-texte-2) !important; text-align: start; border: 1px solid transparent !important; transition: background-color var(--gl-survol), color var(--gl-survol), scale 160ms; }
 .gl-lien .gl-icone { width: 21px; height: 21px; margin: 0 12px 0 11.5px; flex: none; }
 .gl-lien:hover { background: rgb(255 255 255 / 0.08) !important; color: var(--gl-texte) !important; }
 .gl-lien:active { scale: 0.985; }
@@ -29,7 +29,7 @@ html:not(.gl-agrandie) .main-yourLibraryX-headerContent span,
 html:not(.gl-agrandie) .main-yourLibraryX-filterArea,
 html:not(.gl-agrandie) .main-yourLibraryX-rootListHeader { display: none !important; }
 html:not(.gl-agrandie) .main-yourLibraryX-headerContent > div:last-child { margin: 0; padding: 0; }
-html:not(.gl-agrandie) .main-yourLibraryX-headerContent > div:last-child > button:first-child { width: 36px; height: 36px; min-width: 0; padding: 0; margin: 0; display: grid; place-items: center; background: none; border-radius: 50%; color: var(--gl-texte-2); transition: background-color 180ms; }
+html:not(.gl-agrandie) .main-yourLibraryX-headerContent > div:last-child > button:first-child { width: 36px; height: 36px; min-width: 0; padding: 0; margin: 0; display: grid; place-items: center; background: none; border-radius: 50%; color: var(--gl-texte-2); transition: background-color var(--gl-survol); }
 html:not(.gl-agrandie) .main-yourLibraryX-headerContent > div:last-child > button:first-child:hover { background: rgb(255 255 255 / 0.115); }
 html:not(.gl-agrandie) .main-yourLibraryX-headerContent > div:last-child > button:first-child svg { width: 20px; height: 20px; }
 
@@ -38,14 +38,14 @@ html:not(.gl-agrandie) :is(.main-yourLibraryX-library, .main-yourLibraryX-librar
 /* Lignes de 48 px : Spotify calcule ses lignes à 64 px, on réduit donc la liste entière à 75 % */
 html:not(.gl-agrandie) .main-yourLibraryX-libraryItemContainer { zoom: 0.75; mask-image: linear-gradient(transparent, #000 9px, #000 calc(100% - 27px), transparent); }
 html:not(.gl-agrandie) .main-yourLibraryX-libraryRootlist { padding: 0 !important; }
-html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRow"] { padding: 0 8px !important; border-radius: 17.3px; corner-shape: var(--gl-coins); min-height: 61.3px; height: 61.3px; margin-bottom: 2.7px; column-gap: 13.3px; align-items: center; align-content: center; background: none; transition: background-color 180ms; }
+html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRow"] { padding: 0 8px !important; border-radius: 17.3px; corner-shape: var(--gl-coins); min-height: 61.3px; height: 61.3px; margin-bottom: 2.7px; column-gap: 13.3px; align-items: center; align-content: center; background: none; transition: background-color var(--gl-survol); }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRow"]::after { display: none; }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRow"]:hover { background: rgb(255 255 255 / 0.08); }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem[aria-selected="true"] [data-encore-id="listRow"] { background: rgb(255 255 255 / 0.14); }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem .x-entityImage-imageContainer,
 html:not(.gl-agrandie) .main-yourLibraryX-listItem .x-entityImage-imageContainer img { width: 45.3px !important; height: 45.3px !important; }
 .main-yourLibraryX-listItem .x-entityImage-imageContainer { border-radius: 17%; corner-shape: var(--gl-coins); overflow: hidden; box-shadow: none; }
-.main-yourLibraryX-listItem:has([id*="spotify:artist:"]) .x-entityImage-imageContainer { border-radius: 50%; corner-shape: round; }
+.main-yourLibraryX-listItem[data-gl~="artiste"] .x-entityImage-imageContainer { border-radius: 50%; corner-shape: round; }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRowTitle"] { font-size: 18.7px; font-weight: 500; line-height: 26px; color: var(--gl-texte-2) !important; }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem[aria-selected="true"] [data-encore-id="listRowTitle"] { color: var(--gl-texte) !important; }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRowTitle"] ~ div { display: none; }
@@ -86,9 +86,10 @@ html.gl-agrandie #gl-copie { display: block; }
 .gl-ligne span, .gl-lien span:not(.gl-icone) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 html.gl-agrandie .main-yourLibraryX-listItem .x-entityImage-imageContainer, html.gl-agrandie .main-yourLibraryX-listItem .x-entityImage-imageContainer img { border-radius: 26px !important; corner-shape: var(--gl-coins); }
-html.gl-agrandie .main-yourLibraryX-listItem:has([id*="spotify:artist:"]) :is(.x-entityImage-imageContainer, .x-entityImage-imageContainer img) { border-radius: 50% !important; corner-shape: round; }
+html.gl-agrandie .main-yourLibraryX-listItem[data-gl~="artiste"] :is(.x-entityImage-imageContainer, .x-entityImage-imageContainer img) { border-radius: 50% !important; corner-shape: round; }
 
 html.gl-agrandie .main-yourLibraryX-libraryRootlist :is(.main-cardImage-imageWrapper, .main-cardImage-image):not(.main-cardImage-circular) { border-radius: 25px !important; corner-shape: var(--gl-coins); }
 html.gl-agrandie .main-yourLibraryX-libraryRootlist .main-gridContainer-gridContainer { margin-inline: -12px; }
 html.gl-agrandie .main-yourLibraryX-libraryRootlist [data-encore-id="card"], html.gl-agrandie .main-yourLibraryX-libraryRootlist [data-encore-id="card"]::before, html.gl-agrandie .main-yourLibraryX-libraryRootlist [data-encore-id="card"]::after { background: none !important; }
 html.gl-agrandie .main-yourLibraryX-libraryRootlist .main-playButton-PlayButton { width: 42px; height: 42px; }
+html.gl-agrandie .main-yourLibraryX-libraryRootlist .main-cardImage-imageWrapper.main-cardImage-circular { border-radius: 50% !important; corner-shape: round !important; }

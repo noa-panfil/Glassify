@@ -1,6 +1,6 @@
 /* ---------- Paroles ---------- */
 /* Le fond de la pochette remplace l'aplat de couleur ; la page dessous s'efface pendant ce temps */
-.Root__top-container:has(> .Root__cinema-view) > :is(#global-nav-bar, #Desktop_LeftSidebar_Id, .Root__main-view, .Root__right-sidebar) { opacity: 0; pointer-events: none; }
+html.gl-paroles .Root__top-container > :is(#global-nav-bar, #Desktop_LeftSidebar_Id, .Root__main-view, .Root__right-sidebar) { opacity: 0; pointer-events: none; }
 .Root__cinema-view { background: none !important; }
 .Root__cinema-view [style*="--cinema-mode-bg-color"] { --cinema-mode-bg-color-from: transparent !important; --cinema-mode-bg-color-to: transparent !important; }
 [style*="--lyrics-color-background"] { --lyrics-color-background: transparent !important; --lyrics-color-active: var(--gl-texte) !important; --lyrics-color-inactive: rgb(250 249 255 / 0.42) !important; --lyrics-color-passed: rgb(250 249 255 / 0.62) !important; --lyrics-color-messaging: var(--gl-texte-2) !important; }

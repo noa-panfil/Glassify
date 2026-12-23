@@ -25,7 +25,10 @@ async function peindre() {
       d[i + 3] = 255;
     }
     f.filter = "none"; f.putImageData(pixels, 0, 0);
-    const image = URL.createObjectURL(await fin.convertToBlob());
+    // Agrandissement adouci une fois pour toutes : un filtre CSS plein écran coûterait à chaque image affichée
+    const G = 320, grand = new OffscreenCanvas(G, G), g = grand.getContext("2d");
+    g.imageSmoothingQuality = "high"; g.filter = "blur(3px)"; g.drawImage(fin, -8, -8, G + 16, G + 16);
+    const image = URL.createObjectURL(await grand.convertToBlob());
     const couche = creer("div"); couche.style.backgroundImage = `url(${image})`; couche.dataset.image = image;
     fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); fond.classList.add("gl-image");
     setTimeout(() => [...fond.children].forEach(e => { if (e !== fond.lastElementChild) { URL.revokeObjectURL(e.dataset.image); e.remove(); } }), 700);

@@ -64,7 +64,10 @@
           d[i + 3] = 255;
         }
         f.filter = "none"; f.putImageData(pixels, 0, 0);
-        const image = URL.createObjectURL(await fin.convertToBlob());
+        // Agrandissement adouci une fois pour toutes : un filtre CSS plein écran coûterait à chaque image affichée
+        const G = 320, grand = new OffscreenCanvas(G, G), g = grand.getContext("2d");
+        g.imageSmoothingQuality = "high"; g.filter = "blur(3px)"; g.drawImage(fin, -8, -8, G + 16, G + 16);
+        const image = URL.createObjectURL(await grand.convertToBlob());
         const couche = creer("div"); couche.style.backgroundImage = `url(${image})`; couche.dataset.image = image;
         fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); fond.classList.add("gl-image");
         setTimeout(() => [...fond.children].forEach(e => { if (e !== fond.lastElementChild) { URL.revokeObjectURL(e.dataset.image); e.remove(); } }), 700);
@@ -150,6 +153,18 @@
       etaitOuvert = ouvert;
     }
 
+    // ---- Menu du profil : signalé dès le clic, avant son affichage, pour que le CSS masque le fil d'actualités sans saut
+    const signalerProfil = e => {
+      if (e.target.closest?.(".main-userWidget-box")) racine.setAttribute("data-gl-menu", "profil");
+      else if (!e.target.closest?.("#context-menu")) racine.removeAttribute("data-gl-menu");
+    };
+    // Un attribut : Spotify réécrit parfois les classes de <html> pendant que le menu est ouvert
+    menage.push(() => racine.removeAttribute("data-gl-menu"));
+    for (const type of ["click", "contextmenu"]) {
+      document.addEventListener(type, signalerProfil, true);
+      menage.push(() => document.removeEventListener(type, signalerProfil, true));
+    }
+
     // ---- Portrait de l'artiste : rustify montre sa photo ronde au lieu du grand bandeau
     const portraits = new Map();
     async function photo(id) {
@@ -176,16 +191,78 @@
     }
     menage.push(() => $("#gl-portrait")?.remove());
 
+    // ---- Mesures : refaites seulement quand la taille ou le contenu change, jamais pendant un survol ou un défilement
+    let nomMesure = "", texteSuivi = null, zoneSuivie = null;
+
     // Badge vérifié placé juste après le nom
-    function badge() {
-      const texte = $(".main-entityHeader-headerText"), nom = texte?.querySelector(".main-entityHeader-title :is(h1, span)");
-      if (!texte || !nom || !texte.querySelector('[data-encore-id="verifiedBadge"]')) return;
+    function placerBadge() {
+      const nom = texteSuivi?.querySelector(".main-entityHeader-title :is(h1, span)");
+      if (!nom || !texteSuivi.querySelector('[data-encore-id="verifiedBadge"]')) return;
       const plage = document.createRange(); plage.selectNodeContents(nom);
-      const n = plage.getBoundingClientRect(), z = texte.getBoundingClientRect();
+      const n = plage.getBoundingClientRect(), z = texteSuivi.getBoundingClientRect();
       if (!n.width) return;
-      texte.style.setProperty("--gl-badge-x", Math.min(n.right - z.left + 9, z.width - 36) + "px");
-      texte.style.setProperty("--gl-badge-y", n.top - z.top + n.height / 2 - 20 + "px");
+      texteSuivi.style.setProperty("--gl-badge-x", Math.min(n.right - z.left + 9, z.width - 36) + "px");
+      texteSuivi.style.setProperty("--gl-badge-y", n.top - z.top + n.height / 2 - 20 + "px");
     }
+    // Raccourcis de l'accueil : 2 à 4 colonnes selon la largeur
+    function compterColonnes(largeur) {
+      if (largeur) zoneSuivie.style.setProperty("--gl-colonnes", Math.max(2, Math.min(4, Math.floor(largeur / 285))));
+    }
+    const tailles = new ResizeObserver(entrees => entrees.forEach(({ target, contentRect }) => target === zoneSuivie ? compterColonnes(contentRect.width) : placerBadge()));
+    menage.push(() => tailles.disconnect());
+    const suivre = (ancien, e) => { if (ancien !== e) { if (ancien) tailles.unobserve(ancien); if (e) tailles.observe(e); } return e; };
+    function mesurer() {
+      zoneSuivie = suivre(zoneSuivie, $(".view-homeShortcutsGrid-grid"));
+      texteSuivi = suivre(texteSuivi, $(".main-entityHeader-headerText"));
+      const nom = texteSuivi ? texteSuivi.textContent + !!texteSuivi.querySelector('[data-encore-id="verifiedBadge"]') : "";
+      if (nom !== nomMesure) { nomMesure = nom; placerBadge(); }
+    }
+
+    // ---- Marqueurs « data-gl » : remplacent les sélecteurs :has(), qui font recalculer toute la page au moindre survol
+    // Un attribut plutôt qu'une classe : React réécrit les classes, pas les attributs qu'il ne connaît pas.
+    const CARTE = ".main-card-cardContainer";
+    const parent = e => e.parentElement;
+    const lie = (type, zone) => [zone + ` [id*="spotify:${type}:"]`, e => e.closest(zone)];
+    const raccourci = type => [`.view-homeShortcutsGrid-shortcut a[href*="/${type}/"]`, e => e.closest(".view-homeShortcutsGrid-shortcut")];
+    const enfantDe = zone => e => { while (e && !e.parentElement?.matches(zone)) e = e.parentElement; return e; };
+    const MARQUES = [
+      ["raccourcis", ".view-homeShortcutsGrid-grid", enfantDe(".main-gridContainer-homepageContent")],
+      ["artiste", ...raccourci("artist")], ["album", ...raccourci("album")], ["podcast", ...raccourci("show")], ["podcast", ...raccourci("episode")],
+      ["artiste", ...lie("artist", CARTE)], ["artiste", ...lie("user", CARTE)], ["artiste", ...lie("artist", ".main-yourLibraryX-listItem")],
+      ["porte-carte", `[data-testid="component-shelf"] div > ${CARTE}`, parent],
+      ["prefixe", '[data-testid="component-shelf"] > div:first-child p.gl-prefixe', parent],
+      ["fleches", ".search-searchCategory-carouselButton", e => e.closest('[data-testid="component-shelf"]')],
+      ["grille-cartes", `.main-shelf-shelfGrid > ${CARTE}, .main-shelf-shelfGrid > * ${CARTE}`, e => e.closest(".main-shelf-shelfGrid")],
+      ["liste", '[data-testid="artist-page"] .main-trackList-trackList', enfantDe(".main-gridContainer-gridContainer")],
+      ["filtres", '#main-view .contentSpacing > .search-searchCategory-contentArea [data-encore-id="chip"]', e => e.closest(".search-searchCategory-contentArea").parentElement.parentElement],
+      ["date", '.main-entityHeader-metaData [data-testid="release-date"]', e => e.closest(".main-entityHeader-metaData")],
+      ["badge", '.main-entityHeader-headerText span > [data-encore-id="verifiedBadge"]', parent],
+      ["actions", "div > .main-actionBar-ActionBarContainer", parent],
+      ["ouvert", ".Root__right-sidebar > .Root__right-sidebar-expanded", parent],
+    ];
+
+    // Icônes qui changent dans un même bouton : on les reconnaît au début de leur tracé.
+    const DESSINS = [["play", "M3 1.713"], ["play", "m7.05 3.606"], ["pause", "M2.7 1a"], ["pause", "M5.7 3a"], ["volume", "M11.5 13.614"], ["muted", "M13.86 5.47"], ["added", "M0 8a8"], ["added", "M1 12C1"]];
+    const BOUTONS_ICONES = '[data-testid="control-button-playpause"] svg, .main-playButton-PlayButton > [data-encore-id="buttonPrimary"] svg, .main-trackList-rowImagePlayButton svg, #volume-icon, ' +
+      '.main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child button svg, .main-trackList-rowSectionEnd > button:first-child svg';
+
+    let marques = new Map();
+    function marquer() {
+      const suivantes = new Map();
+      for (const [nom, selecteur, cible] of MARQUES) for (const e of document.querySelectorAll(selecteur)) {
+        const c = cible(e);
+        if (c) suivantes.set(c, (suivantes.get(c) || new Set()).add(nom));
+      }
+      for (const svg of document.querySelectorAll(BOUTONS_ICONES)) {
+        const traces = [...svg.querySelectorAll("path")].map(p => p.getAttribute("d") || "");
+        const nom = DESSINS.find(([, debut]) => traces.some(d => d.startsWith(debut)))?.[0];
+        if (nom) suivantes.set(svg, new Set([nom]));
+      }
+      for (const e of marques.keys()) if (!suivantes.has(e)) e.removeAttribute("data-gl");
+      for (const [e, noms] of suivantes) { const v = [...noms].join(" "); if (e.getAttribute("data-gl") !== v) e.setAttribute("data-gl", v); }
+      marques = suivantes;
+    }
+    menage.push(() => marques.forEach((_, e) => e.removeAttribute("data-gl")));
 
     // ---- Suivi léger de l'interface : une mise à jour par image affichée, au plus
     const poser = (e, classe, etat) => { if (e && e.classList.contains(classe) !== etat) e.classList.toggle(classe, etat); };
@@ -195,15 +272,11 @@
       poser(racine, "gl-agrandie", ouverte);
       poser(racine, "gl-repliee", !ouverte && parseFloat(barre.style.getPropertyValue("--left-sidebar-width")) <= 80);
       boutons.forEach((b, i) => poser(b, "gl-actif", ouverte ? i === 2 : LIENS[i][3](chemin)));
+      poser(racine, "gl-paroles", !!$(".Root__top-container > .Root__cinema-view"));
       poser(reglages, "gl-actif", !ouverte && chemin === "/preferences");
       const controles = $(".main-nowPlayingBar-extraControls");
       if (controles && details.parentElement !== controles) controles.append(details);
       poser(details, "gl-ouvert", !!$(".Root__right-sidebar-expanded .main-nowPlayingView-panel"));
-      const zone = $(".view-homeShortcutsGrid-grid");
-      if (zone) {
-        const n = Math.max(2, Math.min(4, Math.floor(zone.clientWidth / 285))) + "";
-        if (zone.style.getPropertyValue("--gl-colonnes") !== n) zone.style.setProperty("--gl-colonnes", n);
-      }
       // "Conçu pour " + "Prénom" : Spotify coupe ces titres en deux, rustify les affiche d'un seul tenant
       document.querySelectorAll('[data-testid="component-shelf"] > div:first-child p[data-encore-id="listRowTitle"]').forEach(p => poser(p, "gl-prefixe", /\s$/.test(p.textContent)));
       const uri = Spicetify.Player.data?.item?.uri;
@@ -213,21 +286,23 @@
         const meme = a ? a.getAttribute("href").includes(uri.split(":").pop()) : l.querySelector(".main-trackList-rowMainContentTitle")?.textContent === nomEnCours;
         poser(l, "gl-en-cours", !!meme);
       });
-      surveillerPanneau(); portrait(); badge();
+      surveillerPanneau(); portrait(); marquer(); mesurer();
       peindre();   // au démarrage, le titre en cours arrive après l'interface ; sans effet si la pochette n'a pas changé
     }
     let prevu = false, arrete = false;
     menage.push(() => { arrete = true; });
     const planifier = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => { prevu = false; if (!arrete) actualiser(); }); } };
     const guetteur = new MutationObserver(planifier);
-    guetteur.observe(grille, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+    // "style" n'est suivi que sur la barre latérale : la barre de progression le change en permanence
+    guetteur.observe(grille, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "d", "id", "href"] });
+    guetteur.observe(barre, { attributes: true, attributeFilter: ["style"] });
     menage.push(() => guetteur.disconnect(), History.listen(planifier));
     Spicetify.Player.addEventListener("songchange", planifier);
     menage.push(() => Spicetify.Player.removeEventListener("songchange", planifier));
     addEventListener("resize", planifier); menage.push(() => removeEventListener("resize", planifier));
     actualiser();
 
-    window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee"); delete window.__glassify; } };
+    window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee", "gl-paroles"); delete window.__glassify; } };
     Spicetify.showNotification(t.pret);
   }
 })();

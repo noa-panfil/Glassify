@@ -2,7 +2,7 @@
 .main-trackList-trackListHeader { background: none !important; box-shadow: none !important; border: 0 !important; height: 28px; margin: 0 0 9px !important; padding: 0 !important; position: relative; top: 0 !important; }
 .main-trackList-trackListHeaderRow { height: 28px; border-bottom: 1px solid rgb(255 255 255 / 0.10) !important; font-size: 14px; font-weight: 500; color: var(--gl-texte-3); padding: 0 14px; }
 .main-trackList-trackListHeaderRow * { font-size: 14px !important; font-weight: 500 !important; color: var(--gl-texte-3); }
-.main-trackList-trackListRow { border: 0 !important; border-radius: 13px; corner-shape: var(--gl-coins); background: none; transition: background-color 200ms; padding: 0 14px; background-clip: content-box; }
+.main-trackList-trackListRow { border: 0 !important; border-radius: 13px; corner-shape: var(--gl-coins); background: none; transition: background-color var(--gl-survol); padding: 0 14px; background-clip: content-box; }
 .main-trackList-trackListRow { background-clip: border-box !important; box-shadow: none; }
 .main-trackList-trackListRow:hover, .main-trackList-trackListRow:focus-within { background: rgb(255 255 255 / 0.075) !important; }
 .main-trackList-trackListRow.gl-en-cours, .main-trackList-trackListRow.gl-en-cours:hover { background: rgb(192 173 255 / 0.115) !important; }
@@ -17,9 +17,9 @@
 [data-encore-id="tagIcon"] { border-radius: 5.5px !important; background: rgb(255 255 255 / 0.26) !important; color: var(--gl-texte) !important; }
 
 /* Page artiste : la liste prend toute la largeur, même sur grand écran */
-[data-testid="artist-page"] .main-gridContainer-gridContainer > :has(.main-trackList-trackList) { grid-column: 1 / -1 !important; }
+[data-testid="artist-page"] .main-gridContainer-gridContainer > [data-gl~="liste"] { grid-column: 1 / -1 !important; }
 /* Étagères sans flèches (artiste, album) : même nombre de cartes et même écart que sur l'accueil */
-.main-view-container .main-shelf-shelfGrid:has(> * .main-card-cardContainer, > .main-card-cardContainer) { margin-inline: -9px !important; grid-template-columns: repeat(auto-fill, minmax(calc(100% / clamp(3, round(down, (100cqw - 50px) / 166px), 10) - 0.5px), 1fr)) !important; }
+.main-view-container .main-shelf-shelfGrid[data-gl~="grille-cartes"] { margin-inline: -9px !important; grid-template-columns: repeat(auto-fill, minmax(calc(100% / clamp(3, round(down, (var(--gl-page) - 50px) / 166px), 10) - 0.5px), 1fr)) !important; }
 
 /* Coeur et menu toujours visibles en bout de ligne */
 .main-trackList-rowSectionEnd > button { opacity: 1 !important; color: var(--gl-texte-2) !important; }

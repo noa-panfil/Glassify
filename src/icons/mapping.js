@@ -1,8 +1,6 @@
 // Quelle icône remplace quel SVG de Spotify.
-// Lecture/pause, volume et « ajouté » partagent le même bouton : on les distingue par le début de leur tracé.
-const paths = require("./spotify-paths.json");
-
-const drawn = (names) => `:has(${paths[names].map((d) => `path[d^="${d}"]`).join(", ")})`;
+// Lecture/pause, volume et « ajouté » partagent le même bouton : src/scripts/markers.js marque l'icône affichée.
+const drawn = (name) => `[data-gl="${name}"]`;
 
 const history = ".main-globalNav-historyButtons > button";
 const carousel = '[data-testid="component-shelf"] .search-searchCategory-carouselButton';
@@ -37,7 +35,7 @@ const icons = [
   [rowPlay + drawn("play"), "Play"],
   [rowPlay + drawn("pause"), "Pause"],
   ["#volume-icon", "VolumeLow"],
-  ["#volume-icon" + drawn("volumeHigh"), "Volume"],
+  ["#volume-icon" + drawn("volume"), "Volume"],
   ["#volume-icon" + drawn("muted"), "VolumeX"],
   ['[data-testid="lyrics-button"] svg', "Mic"],
   ['[data-testid="control-button-queue"] svg', "Queue"],

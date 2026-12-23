@@ -1,7 +1,7 @@
 /* ---------- Lecteur ---------- */
 .Root__now-playing-bar { padding: 14px 16px !important; margin: 0 !important; background: none !important; }
-[data-testid="now-playing-bar"] { width: min(100%, var(--gl-lecteur-max)); margin-inline: auto; border-radius: var(--gl-arrondi-lecteur); overflow: hidden; min-width: 0 !important; container-type: inline-size; }
-.main-nowPlayingBar-nowPlayingBar { --gl-centre: clamp(267px, 37cqw, 960px); height: 94px !important; align-items: stretch; background: none; }
+[data-testid="now-playing-bar"] { width: min(100%, var(--gl-lecteur-max)); margin-inline: auto; border-radius: var(--gl-arrondi-lecteur); overflow: hidden; min-width: 0 !important; }
+.main-nowPlayingBar-nowPlayingBar { --gl-centre: clamp(267px, 37%, 960px); height: 94px !important; align-items: stretch; background: none; }
 .main-nowPlayingBar-left { flex: none; box-sizing: border-box; width: calc((100% - var(--gl-centre)) / 2) !important; min-width: 0 !important; padding: 0 0 0 15px !important; display: flex; align-items: center; }
 .main-nowPlayingBar-left > div { width: 100%; }
 .main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] { width: 100%; justify-content: flex-start; gap: 0; }
@@ -13,7 +13,7 @@
 .main-nowPlayingWidget-trackInfo :is(a, span) { font-size: 16px; line-height: 28px; font-weight: 600; color: var(--gl-texte); }
 .main-nowPlayingWidget-trackInfo .main-trackInfo-artists :is(a, span) { font-size: 14px; line-height: 22px; font-weight: 400; color: var(--gl-texte-2); }
 .main-nowPlayingWidget-trackInfo a:hover { color: var(--gl-accent); text-decoration-thickness: 1.25px; }
-.main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child:has(button) { margin: 0 6px 0 auto; flex: none; }
+.main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child:not(.main-coverSlotCollapsed-container, .main-nowPlayingWidget-trackInfo) { margin: 0 6px 0 auto; flex: none; }
 .main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child button { width: 38px; height: 38px; padding: 0; min-width: 0; min-height: 0; display: grid; place-items: center; border-radius: 50%; }
 .main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child svg { width: 21px; height: 21px; }
 .main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child button:hover { background: rgb(255 255 255 / 0.115); transform: none; }
@@ -23,7 +23,7 @@
 .player-controls__buttons { height: 44px; gap: 16px !important; margin: 0 !important; align-items: center; justify-content: center; display: flex; width: 100%; }
 .player-controls__left, .player-controls__right { gap: 15px !important; flex: 1; display: flex; }
 .player-controls__left { justify-content: flex-end; } .player-controls__right { justify-content: flex-start; }
-.player-controls__buttons button[data-encore-id="buttonTertiary"] { width: 38px; height: 38px; min-width: 38px; min-height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; color: var(--gl-texte-2); transition: background-color 180ms; transform: none !important; }
+.player-controls__buttons button[data-encore-id="buttonTertiary"] { width: 38px; height: 38px; min-width: 38px; min-height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; color: var(--gl-texte-2); transition: background-color var(--gl-survol); transform: none !important; }
 .player-controls__buttons button[data-encore-id="buttonTertiary"]:hover { background: rgb(255 255 255 / 0.115); color: var(--gl-texte); }
 .player-controls__buttons button[data-encore-id="buttonTertiary"] svg { width: 22px; height: 22px; }
 .player-controls__buttons button[data-encore-id="buttonTertiary"]::after { display: none; }
@@ -47,7 +47,7 @@
 
 .main-nowPlayingBar-right { flex: none; box-sizing: border-box; width: calc((100% - var(--gl-centre)) / 2) !important; min-width: 0 !important; padding: 0 14px 0 20px; display: flex; align-items: center; justify-content: flex-end; }
 .main-nowPlayingBar-extraControls { flex: 1; gap: 0; min-width: 0; }
-.main-nowPlayingBar-extraControls button[data-encore-id="buttonTertiary"], #gl-details { width: 37px; height: 37px; min-width: 37px; min-height: 37px; padding: 0; margin: 0; display: grid; place-items: center; border-radius: 50%; color: var(--gl-texte-2); transition: background-color 180ms, color 180ms; transform: none !important; }
+.main-nowPlayingBar-extraControls button[data-encore-id="buttonTertiary"], #gl-details { width: 37px; height: 37px; min-width: 37px; min-height: 37px; padding: 0; margin: 0; display: grid; place-items: center; border-radius: 50%; color: var(--gl-texte-2); transition: background-color var(--gl-survol), color var(--gl-survol); transform: none !important; }
 .main-nowPlayingBar-extraControls button[data-encore-id="buttonTertiary"]:hover, #gl-details:hover { background: rgb(255 255 255 / 0.115); color: var(--gl-texte); }
 .main-nowPlayingBar-extraControls button svg, #gl-details .gl-icone { width: 22px !important; height: 22px !important; }
 .main-nowPlayingBar-extraControls button[data-encore-id="buttonTertiary"]::after { display: none; }
@@ -57,8 +57,8 @@
 .main-nowPlayingBar-extraControls > .main-nowPlayingBar-volumeBar { order: 0; flex: 0 1 193px; min-width: 34px; margin: 0 6px 0 auto; height: 34px; display: flex; align-items: center; }
 .main-nowPlayingBar-volumeBar > div { flex: 1; min-width: 0; }
 .main-nowPlayingBar-volumeBar > button { width: 34px !important; min-width: 34px !important; }
-.main-nowPlayingBar-extraControls > :has([data-testid="lyrics-button"]), .main-nowPlayingBar-extraControls > [data-testid="lyrics-button"] { order: 2; }
-.main-nowPlayingBar-extraControls > :has([data-testid="control-button-queue"]) { order: 3; }
+.main-nowPlayingBar-extraControls > [data-testid="lyrics-button"] { order: 2; }
+.main-nowPlayingBar-extraControls > div:not(.main-nowPlayingBar-volumeBar) { order: 3; }
 .main-nowPlayingBar-extraControls > span[role="presentation"] { order: 4; }
 .main-nowPlayingBar-extraControls > [data-testid="fullscreen-mode-button"] { order: 6; }
 .main-nowPlayingBar-extraControls > [data-testid="pip-toggle-button"] { order: 5; display: var(--gl-voir-mini-lecteur) !important; }

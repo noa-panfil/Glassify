@@ -9,7 +9,7 @@
 .os-theme-spotify.os-scrollbar { --os-handle-bg: rgb(255 255 255 / 0.18); --os-handle-bg-hover: rgb(255 255 255 / 0.30); --os-handle-bg-active: rgb(255 255 255 / 0.40); --os-size: 6px; }
 
 /* Recherche */
-#main-view div:has(> .contentSpacing > .search-searchCategory-contentArea [data-encore-id="chip"]) { background: none !important; position: relative; }
+#main-view [data-gl~="filtres"] { background: none !important; position: relative; }
 #searchPage > div > div:first-child, #searchPage > div > div:first-child > div:first-child { margin-top: 0 !important; }
 #searchPage .main-shelf-shelfGrid a { display: block; overflow: hidden; border-radius: 22px; corner-shape: var(--gl-coins); }
 

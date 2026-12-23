@@ -29,8 +29,8 @@ function buildIcons() {
     `${selectors.join(",\n")} { background: currentColor; fill: none; mask: var(--gl-i) center / contain no-repeat; }`,
     ...mapping.icons.map(([selector, name]) => `${selector} { --gl-i: var(--gl-i-${name}); }`),
     `${playerLike} { color: var(--gl-texte-2) !important; }`,
-    `${playerLike}${mapping.liked} { color: var(--gl-rose) !important; }`,
-    `${rowLike}${mapping.liked} { color: var(--gl-rose) !important; }`,
+    `${playerLike} svg${mapping.liked} { color: var(--gl-rose) !important; }`,
+    `${rowLike} svg${mapping.liked} { color: var(--gl-rose) !important; }`,
   ].join("\n");
 }
 
