@@ -1,0 +1,11 @@
+/* ---------- Page Préférences de Spotify ---------- */
+.main-dropDown-dropDown { appearance: none; min-height: 36px; padding-inline: 14px 36px !important; background-image: linear-gradient(45deg, transparent 50%, var(--gl-texte-2) 50%), linear-gradient(-45deg, transparent 50%, var(--gl-texte-2) 50%) !important; background-position: right 19px center, right 14px center !important; background-size: 5px 5px !important; background-repeat: no-repeat !important; border: 1px solid rgb(var(--gl-lumiere) / 0.13) !important; border-radius: 18px !important; background-color: rgb(var(--gl-lumiere) / 0.09) !important; color: var(--gl-texte) !important; }
+.main-dropDown-dropDown option { background: var(--gl-uni); color: var(--gl-texte); }
+.x-settings-zoomContainer { background: var(--gl-surface) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.105); border-radius: 26px !important; corner-shape: var(--gl-coins); }
+.x-toggle-indicatorWrapper { background: rgb(var(--gl-lumiere) / 0.24) !important; }
+.x-toggle-input:checked ~ .x-toggle-indicatorWrapper { background: var(--gl-lecture) !important; }
+.x-toggle-indicator { background: #fff !important; }
+.x-toggle-input:checked ~ .x-toggle-indicatorWrapper .x-toggle-indicator { background: var(--gl-encre) !important; }
+.x-settings-betaPill { background: var(--gl-lecture) !important; color: var(--gl-encre) !important; }
+.x-settings-zoomRadioWrapper { background: none !important; }
+.x-settings-zoomRadioCircle { background-color: var(--gl-uni); }   /* sans !important : le cran choisi garde sa couleur */
