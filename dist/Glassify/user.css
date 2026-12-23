@@ -608,6 +608,10 @@ html.gl-agrandie .main-yourLibraryX-libraryRootlist .main-cardImage-imageWrapper
 .main-trackList-rowSectionEnd > button:first-child:not(:only-child) { margin-inline-end: 20px !important; }
 .main-trackList-rowSectionEnd > div[data-encore-id="text"] { margin-inline-end: 22px !important; }
 
+/* Vignettes des listes (Contenu récent, résultats) : l'ombre de Spotify, 60 px, était coupée net à chaque ligne */
+.main-view-container .x-entityImage-imageContainer { box-shadow: 0 0 14px rgb(0 0 0 / 0.28) !important; }
+.main-view-container :is([role="grid"] > [role="presentation"], [data-encore-id="listRow"]) { overflow-clip-margin: 24px; }
+
 /* ---------- Lecteur ---------- */
 .Root__now-playing-bar { padding: 14px 16px !important; margin: 0 !important; background: none !important; }
 [data-testid="now-playing-bar"] { width: min(100%, var(--gl-lecteur-max)); margin-inline: auto; border-radius: calc(calc(var(--gl-arrondi-lecteur) * 1.35) * var(--gl-courbe)); overflow: hidden; min-width: 0 !important; }

@@ -26,3 +26,7 @@
 .main-trackList-rowSectionEnd > button:hover { color: var(--gl-texte) !important; }
 .main-trackList-rowSectionEnd > button:first-child:not(:only-child) { margin-inline-end: 20px !important; }
 .main-trackList-rowSectionEnd > div[data-encore-id="text"] { margin-inline-end: 22px !important; }
+
+/* Vignettes des listes (Contenu récent, résultats) : l'ombre de Spotify, 60 px, était coupée net à chaque ligne */
+.main-view-container .x-entityImage-imageContainer { box-shadow: 0 0 14px rgb(0 0 0 / 0.28) !important; }
+.main-view-container :is([role="grid"] > [role="presentation"], [data-encore-id="listRow"]) { overflow-clip-margin: 24px; }
