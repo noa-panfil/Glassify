@@ -29,7 +29,7 @@
     const creer = (balise, props = {}, ...enfants) => { const e = Object.assign(document.createElement(balise), props); e.append(...enfants); return e; };
     const icone = (nom, classe = "") => { const e = creer("span", { className: "gl-icone " + classe }); e.style.setProperty("--i", `var(--gl-i-${nom})`); return e; };
     const ajouter = (parent, e) => { parent.append(e); menage.push(() => e.remove()); return e; };
-    const aller = chemin => { fermerBiblio(); if (History.location.pathname !== chemin) History.push(chemin); };
+    const aller = chemin => { if (History.location.pathname !== chemin) History.push(chemin); fermerBiblio(); };
 
     // @include labels.js
 

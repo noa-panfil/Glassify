@@ -8,14 +8,14 @@
 #gl-plier:hover { background: rgb(var(--gl-lumiere) / 0.115); color: var(--gl-texte) !important; }
 #gl-plier .gl-icone { width: 18px; height: 18px; --i: var(--gl-i-ChevronLeft); }
 .gl-lien { --gl-pas: 44px; position: absolute; left: 11px; right: 11px; height: 41px; display: flex; align-items: center; border-radius: 16px; corner-shape: var(--gl-coins); font-size: 15.5px !important; font-weight: 600 !important; color: var(--gl-texte-2) !important; text-align: start; border: 1px solid transparent !important; transition: background-color var(--gl-survol), color var(--gl-survol), scale 160ms; }
-.gl-lien .gl-icone { width: 21px; height: 21px; margin: 0 12px 0 11.5px; flex: none; transition: background-color 320ms; }
+.gl-lien .gl-icone { width: 21px; height: 21px; margin: 0 12px 0 11.5px; flex: none; transition: background-color 160ms; }
 .gl-lien:hover { background: rgb(var(--gl-lumiere) / 0.08) !important; color: var(--gl-texte) !important; }
 .gl-lien:active { scale: 0.985; }
 .gl-lien.gl-actif { background: none !important; color: var(--gl-texte) !important; }
 /* La case de la page ouverte : une seule bulle, déplacée par src/scripts/bubble.js */
-#gl-bulle { position: absolute; top: 0; left: 0; box-sizing: border-box; border: 1px solid rgb(var(--gl-lumiere) / 0.185); border-radius: 16px; corner-shape: var(--gl-coins); background: var(--gl-surface-active); pointer-events: none; opacity: 0; will-change: translate, scale; --gl-glisse: cubic-bezier(0.45, 0.05, 0.1, 1); transition: translate 700ms var(--gl-glisse), width 700ms var(--gl-glisse), height 700ms var(--gl-glisse), opacity 220ms; }
+#gl-bulle { position: absolute; top: 0; left: 0; box-sizing: border-box; border: 1px solid rgb(var(--gl-lumiere) / 0.185); border-radius: 16px; corner-shape: var(--gl-coins); background: var(--gl-surface-active); pointer-events: none; opacity: 0; will-change: translate, scale, transform; --gl-temps-bulle: 420ms; --gl-goutte: linear(0, 0.033, 0.1137, 0.22, 0.3363, 0.4517, 0.5596, 0.656, 0.739, 0.8084, 0.8648, 0.9093, 0.9434, 0.9688, 0.9871, 0.9996, 1.0076, 1.0123, 1.0146, 1.0152, 1.0146, 1.0133, 1.0117, 1.0099, 1.0082, 1.0065, 1.0051, 1.0039, 1); transition: translate var(--gl-temps-bulle) var(--gl-goutte), opacity 180ms; }
 #gl-bulle.gl-visible { opacity: 1; }
-#gl-bulle.gl-suit { transition: opacity 220ms; }
+#gl-bulle.gl-suit { transition: opacity 180ms; }
 #gl-panneau .gl-lien.gl-actif .gl-icone { background: var(--gl-accent); }
 #gl-panneau .gl-lien .gl-icone.gl-coeur { background: var(--gl-rose); }
 #gl-reglages { bottom: 11px; height: 42px; }
@@ -70,6 +70,8 @@ html.gl-repliee:not(.gl-agrandie) .main-yourLibraryX-header { right: 5px; }
 /* Bibliothèque agrandie : elle devient une page, le panneau reste à gauche */
 html.gl-agrandie #Desktop_LeftSidebar_Id { grid-area: left-sidebar / left-sidebar / main-view / main-view !important; }
 html.gl-agrandie .main-navBar-mainNav { left: calc(var(--gl-largeur) + 24px); right: 26px; top: 85px; bottom: 0; width: auto; }
+html.gl-agrandie .main-navBar-mainNav { animation: gl-biblio 240ms var(--gl-ressort); }
+@keyframes gl-biblio { from { opacity: 0; translate: 0 10px; } }
 html.gl-agrandie #main-view { opacity: 0; pointer-events: none; }
 html.gl-agrandie .main-yourLibraryX-header, html.gl-agrandie .main-yourLibraryX-filterArea, html.gl-agrandie .main-yourLibraryX-rootListHeader { padding-inline: 0 !important; background: none !important; box-shadow: none !important; }
 html.gl-agrandie .main-yourLibraryX-header { padding-block: 2px 8px !important; }

@@ -65,7 +65,7 @@
     const creer = (balise, props = {}, ...enfants) => { const e = Object.assign(document.createElement(balise), props); e.append(...enfants); return e; };
     const icone = (nom, classe = "") => { const e = creer("span", { className: "gl-icone " + classe }); e.style.setProperty("--i", `var(--gl-i-${nom})`); return e; };
     const ajouter = (parent, e) => { parent.append(e); menage.push(() => e.remove()); return e; };
-    const aller = chemin => { fermerBiblio(); if (History.location.pathname !== chemin) History.push(chemin); };
+    const aller = chemin => { if (History.location.pathname !== chemin) History.push(chemin); fermerBiblio(); };
 
     // ---- Libellés utilisés par le CSS
     const heure = new Date().getHours();
@@ -213,12 +213,28 @@
     const barre = $("#Desktop_LeftSidebar_Id");
     const boutonsBiblio = () => [...document.querySelectorAll(".main-yourLibraryX-headerContent > div:last-child > button")];
     const agrandie = () => racine.classList.contains("gl-agrandie");
-    const basculerBiblio = () => boutonsBiblio().at(-1)?.click();
-    const fermerBiblio = () => { if (agrandie()) basculerBiblio(); };
+    const boutonPlier = () => $(".main-yourLibraryX-collapseButton button");
+    // Barre repliée, Spotify n'a pas de bouton pour agrandir la bibliothèque : le dernier serait "Créer"
+    const basculerBiblio = () => { const b = boutonsBiblio(); if (b.length > 1) b.at(-1).click(); };
+    const quand = (pret, action, essais = 60) => { if (pret()) action(); else if (essais) requestAnimationFrame(() => quand(pret, action, essais - 1)); };
+    let replierApres = false;
+    function ouvrirBiblio() {
+      if (agrandie()) return;
+      const ouvrir = () => { copierListe(); basculerBiblio(); };
+      replierApres = racine.classList.contains("gl-repliee");
+      if (!replierApres) return ouvrir();
+      boutonPlier()?.click();
+      quand(() => boutonsBiblio().length > 1, ouvrir);
+    }
+    function fermerBiblio() {
+      if (!agrandie()) return;
+      basculerBiblio();
+      if (replierApres) { replierApres = false; quand(boutonPlier, () => boutonPlier().click()); }
+    }
     const LIENS = [
       ["Home", t.accueil, () => aller("/"), c => c === "/"],
       ["Search", t.recherche, () => { aller("/search"); $(".main-globalNav-searchInputContainer input")?.focus(); }, c => c.startsWith("/search")],
-      ["Library", t.votre, () => { if (!agrandie()) { copierListe(); basculerBiblio(); } }, () => false],
+      ["Library", t.votre, ouvrirBiblio, () => false],
       ["Heart", t.likes, () => aller("/collection/tracks"), c => c === "/collection/tracks"],
       ["Clock", t.recents, () => aller("/recents"), c => c === "/recents"],
       ["Folder", t.locaux, () => aller("/collection/local-files"), c => c === "/collection/local-files"],
@@ -231,7 +247,7 @@
     const boutons = LIENS.map(lien);
     const reglages = Object.assign(lien(["Gear", t.reglages, () => aller("/preferences")]), { id: "gl-reglages" });
     const copie = creer("div", { id: "gl-copie" });
-    const plier = creer("button", { id: "gl-plier", title: t.plier, onclick: () => $(".main-yourLibraryX-collapseButton button")?.click() }, icone("ChevronLeft"));
+    const plier = creer("button", { id: "gl-plier", title: t.plier, onclick: () => boutonPlier()?.click() }, icone("ChevronLeft"));
     const panneau = creer("div", { id: "gl-panneau" }, creer("h1", { textContent: t.biblio }), plier, ...boutons, creer("div", { id: "gl-trait" }), creer("div", { id: "gl-epingles", textContent: t.epingles }), copie, reglages);
     barre.prepend(panneau); menage.push(() => panneau.remove());
 
@@ -243,39 +259,42 @@
         const image = ligne.querySelector("img")?.src;
         const chemin = Spicetify.URI.isValid?.(uri) === false ? null : Spicetify.URI.fromString?.(uri)?.toURLPath?.(true);
         if (!nom || !chemin) return "";
-        return creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone("Folder"), creer("span", { textContent: nom }));
+        const page = PAGE_DE_LISTE.test(uri);
+        const b = creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => page ? partirVers(b, () => aller(chemin)) : aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone("Folder"), creer("span", { textContent: nom }));
+        if (page) b.dataset.glPage = "";
+        return b;
       }));
     }
 
     // ---- Bulle de la barre latérale : une seule case, qui glisse jusqu'au bouton ou à la ligne de la page ouverte
     const bulle = creer("div", { id: "gl-bulle" });
     panneau.prepend(bulle);
-    const LIGNE_OUVERTE = '.main-yourLibraryX-listItem[aria-selected="true"] [data-encore-id="listRow"]';
-    const DUREE_BULLE = 700;   // comme dans sidebar.css
+    const LIGNE = '[data-encore-id="listRow"]';
+    const DUREE_BULLE = 420;
+    const ATTENTE_MAX = 1500;
+    const PAGE_DE_LISTE = /:(playlist|album|artist|show):/;   // un dossier s'ouvre sur place, les titres likés ont leur bouton
     let cible = null, hauteurBulle = null, effacement = 0;
     let attendue = null, finAttente = 0;
 
-    // Au clic, la bulle part d'abord et la page change juste après : charger une page bloque l'affichage un instant,
-    // alors qu'un mouvement déjà lancé continue sans à-coup.
-    function partirVers(bouton, action) {
-      attendue = bouton; clearTimeout(finAttente);
-      placerBulle();
-      requestAnimationFrame(() => setTimeout(() => {
-        action();
-        finAttente = setTimeout(oublierAttente, 250);   // le temps que la page ou la bibliothèque s'affiche
-      }));
+    // Le bouton ou la ligne de la page réellement affichée
+    function pageOuverte() {
+      if (agrandie()) return boutons[2];
+      const chemin = History.location.pathname, i = LIENS.findIndex(l => l[3](chemin));
+      if (i >= 0) return boutons[i];
+      return chemin === "/preferences" ? reglages : $(`.main-yourLibraryX-listItem[aria-selected="true"] ${LIGNE}`);
     }
-    const oublierAttente = () => { clearTimeout(finAttente); if (attendue) { attendue = null; planifier(); } };
-
     function mesurerCible(e) {
-      if (panneau.contains(e)) return { x: e.offsetLeft, y: e.offsetTop, l: e.offsetWidth, h: e.offsetHeight, visible: true };
+      if (panneau.contains(e) && !copie.contains(e)) return { x: e.offsetLeft, y: e.offsetTop, l: e.offsetWidth, h: e.offsetHeight, visible: true };
       // Ligne de la liste : elle défile, la bulle se cache quand la ligne sort de la zone visible
-      const p = panneau.getBoundingClientRect(), r = e.getBoundingClientRect(), zone = $(".main-navBar-mainNav").getBoundingClientRect();
+      const p = panneau.getBoundingClientRect(), r = e.getBoundingClientRect(), zone = (copie.contains(e) ? copie : $(".main-navBar-mainNav")).getBoundingClientRect();
       const milieu = r.top + r.height / 2;
       return { x: r.left - p.left, y: r.top - p.top, l: r.width, h: r.height, visible: milieu > zone.top && milieu < zone.bottom };
     }
     function placerBulle(suivre = false) {
-      const e = attendue || [...boutons, reglages].find(b => b.classList.contains("gl-actif")) || (agrandie() ? null : $(LIGNE_OUVERTE));
+      const ouverte = pageOuverte();
+      if (attendue && (attendue === ouverte || !attendue.isConnected || !attendue.offsetParent)) { attendue = null; clearTimeout(finAttente); }
+      const e = attendue || ouverte;
+      [...boutons, reglages].forEach(b => poser(b, "gl-actif", b === e));
       if (!e) {
         // La ligne de la nouvelle page peut être marquée un peu après : on attend avant d'effacer la bulle
         if (cible && !effacement) effacement = setTimeout(() => { cible = hauteurBulle = null; effacement = 0; poser(bulle, "gl-visible", false); }, 300);
@@ -286,26 +305,79 @@
       if (!nouvelle && !suivre && panneau.contains(e)) return;
       const m = mesurerCible(e), y = Math.round(m.y * 10) / 10;
       if (!nouvelle && !suivre && y === hauteurBulle) return;
-      const glisse = nouvelle && !suivre && hauteurBulle !== null && bulle.classList.contains("gl-visible") && m.visible;
+      const immobile = calme.matches || choix.vitesse === "aucune";
+      const glisse = nouvelle && !suivre && !immobile && hauteurBulle !== null && bulle.classList.contains("gl-visible") && m.visible;
       const distance = Math.abs(y - (hauteurBulle ?? y));
       cible = e; hauteurBulle = y;
       poser(bulle, "gl-suit", !glisse);
-      if (glisse) bulle.getBoundingClientRect();   // part de la position affichée, même en plein mouvement
+      // "Rapides" reste assez long pour qu'on voie le mouvement
+      const duree = DUREE_BULLE * Math.max(0.8, VITESSES[choix.vitesse]);
+      if (glisse) { bulle.style.setProperty("--gl-temps-bulle", `${duree}ms`); bulle.getBoundingClientRect(); }   // part de la position affichée, même en plein mouvement
+      const avant = { l: bulle.offsetWidth, h: bulle.offsetHeight };
       Object.assign(bulle.style, { translate: `${m.x}px ${y}px`, width: `${m.l}px`, height: `${m.h}px` });
       poser(bulle, "gl-visible", m.visible);
-      if (!glisse || calme.matches || choix.vitesse === "aucune") return;
-      // Elle s'étire dans le sens du mouvement, un peu plus quand elle va loin
-      const force = Math.min(1, distance / 320);
-      bulle.getAnimations().filter(a => a.id === "gl-etirement").forEach(a => a.cancel());
-      bulle.animate([{ scale: "1 1", easing: "ease-in-out" }, { scale: `${1 - 0.06 * force} ${1 + 0.34 * force}`, offset: 0.3, easing: "cubic-bezier(0.3, 0, 0.2, 1)" }, { scale: "1 1" }], { id: "gl-etirement", duration: DUREE_BULLE * VITESSES[choix.vitesse] });
+      if (!glisse) return;
+      // Changement de taille joué en transform : contrairement à width, il continue pendant qu'une page se charge
+      if (avant.l !== bulle.offsetWidth || avant.h !== bulle.offsetHeight) bulle.animate(
+        { transform: [`translate(${(avant.l - m.l) / 2}px, ${(avant.h - m.h) / 2}px) scale(${avant.l / m.l}, ${avant.h / m.h})`, "none"] },
+        { duration: duree * 0.6, easing: "ease-out" });
+      if (!distance) return;
+      // Comme une goutte : elle s'étire au départ, se tasse un peu à l'arrivée, puis reprend sa forme
+      const f = Math.min(1, 0.35 + distance / 300);
+      bulle.getAnimations().filter(a => a.id === "gl-goutte").forEach(a => a.cancel());
+      bulle.animate([
+        { scale: "1 1", easing: "ease-out" },
+        { scale: `${1 - 0.09 * f} ${1 + 0.38 * f}`, offset: 0.15, easing: "ease-in-out" },
+        { scale: `${1 + 0.025 * f} ${1 - 0.07 * f}`, offset: 0.46, easing: "ease-in-out" },
+        { scale: "1 1", offset: 0.8 },
+        { scale: "1 1" },
+      ], { id: "gl-goutte", duration: duree });
     }
-    const clicListe = e => { if (!panneau.contains(e.target)) oublierAttente(); };
-    barre.addEventListener("click", clicListe, { capture: true });
+
+    // La bulle part dès l'appui, sans attendre la page. Elle garde sa cible tant que la page n'est pas ouverte.
+    function viser(e) {
+      attendue = e; clearTimeout(finAttente); finAttente = setTimeout(oublier, ATTENTE_MAX);
+      placerBulle();
+    }
+    function oublier() { clearTimeout(finAttente); if (attendue) { attendue = null; placerBulle(); } }
+    // La page change une image plus tard : la charger bloque l'affichage un instant, alors qu'un mouvement déjà lancé continue sans à-coup
+    function partirVers(bouton, action) {
+      viser(bouton);
+      requestAnimationFrame(() => setTimeout(action));
+    }
+    const appui = e => {
+      if (e.button !== 0) return;
+      let vise = e.target.closest(".gl-lien, .gl-ligne[data-gl-page]");
+      if (!vise && !agrandie() && e.target.closest('[class*="list-row__on-click"]')) {
+        const ligne = e.target.closest(LIGNE);
+        if (PAGE_DE_LISTE.test(ligne?.querySelector('[id^="onClickHint"]')?.id)) vise = ligne;
+      }
+      if (!vise) return;
+      viser(vise);
+      // Relâché ailleurs, ou ligne qu'on déplace : la bulle revient
+      let clique = false;
+      const clic = c => { clique = vise.contains(c.target); };   // relâché ailleurs, le clic arrive sur un parent
+      const fin = () => { removeEventListener("pointerup", fin, true); removeEventListener("pointercancel", fin, true); setTimeout(() => { removeEventListener("click", clic, true); if (!clique && attendue === vise) oublier(); }, 60); };
+      addEventListener("click", clic, true); addEventListener("pointerup", fin, true); addEventListener("pointercancel", fin, true);
+    };
+    barre.addEventListener("pointerdown", appui, true);
     const suivreListe = () => { if (cible && !panneau.contains(cible)) placerBulle(true); };
     barre.addEventListener("scroll", suivreListe, { capture: true, passive: true });
     const tailleBarre = new ResizeObserver(() => placerBulle(true));
     tailleBarre.observe(panneau);
-    menage.push(() => { barre.removeEventListener("click", clicListe, { capture: true }); barre.removeEventListener("scroll", suivreListe, { capture: true }); tailleBarre.disconnect(); clearTimeout(effacement); clearTimeout(finAttente); });
+    menage.push(() => { barre.removeEventListener("pointerdown", appui, true); barre.removeEventListener("scroll", suivreListe, { capture: true }); tailleBarre.disconnect(); clearTimeout(effacement); clearTimeout(finAttente); });
+
+    // Bibliothèque : Spotify fond toute la fenêtre, barre comprise, ce qui la dédouble et fige la bulle.
+    // On passe directement à la page ; sidebar.css la fait apparaître. Ses autres fondus ne changent pas.
+    if (document.startViewTransition) {
+      const origine = document.startViewTransition;
+      document.startViewTransition = function (action) {
+        if (racine.getAttribute("data-transition") !== "cinema-library") return origine.apply(document, arguments);
+        const fait = Promise.resolve(action());
+        return { ready: fait, finished: fait, updateCallbackDone: fait, skipTransition() {} };
+      };
+      menage.push(() => { delete document.startViewTransition; });
+    }
 
     // ---- Panneau de réglages Glassify : ouvert depuis la barre latérale ou le nom « Glassify » en haut à gauche
     const ACCENTS = ["#c0adff", "#86b6ff", "#6fe0c8", "#8fe388", "#ffd166", "#ff9f6e", "#ff83ac", "#f08bff"];
@@ -684,9 +756,7 @@
       const ouverte = !$(".main-yourLibraryX-collapseButton button") && boutonsBiblio().length > 1;
       poser(racine, "gl-agrandie", ouverte);
       poser(racine, "gl-repliee", !ouverte && parseFloat(barre.style.getPropertyValue("--left-sidebar-width")) <= 80);
-      boutons.forEach((b, i) => poser(b, "gl-actif", ouverte ? i === 2 : LIENS[i][3](chemin)));
       poser(racine, "gl-paroles", !!$(".Root__top-container > .Root__cinema-view"));
-      poser(reglages, "gl-actif", !ouverte && chemin === "/preferences");
       placerBulle();
       const controles = $(".main-nowPlayingBar-extraControls");
       if (controles && details.parentElement !== controles) controles.append(details);

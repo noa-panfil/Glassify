@@ -5,9 +5,7 @@ function actualiser() {
   const ouverte = !$(".main-yourLibraryX-collapseButton button") && boutonsBiblio().length > 1;
   poser(racine, "gl-agrandie", ouverte);
   poser(racine, "gl-repliee", !ouverte && parseFloat(barre.style.getPropertyValue("--left-sidebar-width")) <= 80);
-  boutons.forEach((b, i) => poser(b, "gl-actif", ouverte ? i === 2 : LIENS[i][3](chemin)));
   poser(racine, "gl-paroles", !!$(".Root__top-container > .Root__cinema-view"));
-  poser(reglages, "gl-actif", !ouverte && chemin === "/preferences");
   placerBulle();
   const controles = $(".main-nowPlayingBar-extraControls");
   if (controles && details.parentElement !== controles) controles.append(details);
