@@ -11,6 +11,7 @@ Glassify ne change que l'apparence : la lecture, le compte et les fonctions rest
 - **Barre latérale** : accueil, recherche, bibliothèque, titres likés, récents et fichiers locaux à portée de clic.
 - **Lecteur pleine largeur**, avec un jeu d'icônes cohérent.
 - **Panneau de droite à la demande** : il s'affiche par-dessus la page et ne s'ouvre plus tout seul à la lecture.
+- **Menu du profil allégé** : sans le fil d'actualités.
 - **Pages retravaillées** : accueil, artiste, album, playlist, bibliothèque, recherche et paroles.
 
 L'interface ajoutée est en français ou en anglais, selon la langue de Spotify.
@@ -50,6 +51,7 @@ Tout se trouve dans [`src/styles/settings.css`](src/styles/settings.css). Les pl
 | `--gl-teinte` | Couleur et opacité du verre | `rgb(37 37 38 / 0.57)` |
 | `--gl-voile-haut`, `--gl-voile-bas` | Assombrissement du fond | `0.48`, `0.75` |
 | `--gl-largeur` | Largeur de la barre latérale | `clamp(216px, 18.4vw, 284px)` |
+| `--gl-survol` | Durée des effets de survol | `80ms` |
 | `--gl-lecteur-max` | Largeur maximale du lecteur | `100%` |
 | `--gl-voir-mini-lecteur` | Bouton du mini-lecteur (`flex` pour l'afficher) | `none` |
 
@@ -76,6 +78,7 @@ npm test
 - Spicetify ne charge qu'un `user.css` et un `theme.js` : la construction réunit les fichiers de `src/`.
 - Les fichiers de `src/scripts/` partagent la même portée. Leur ordre dans `index.js` compte.
 - `dist/` est versionné pour permettre l'installation sans Node.js. Les tests échouent s'il n'est plus à jour.
+- Pas de `:has()` ni d'unités `cqw` : ils font recalculer toute la page au moindre survol. Utilise un marqueur de `markers.js` ou `var(--gl-page)`. Les tests le vérifient.
 - Préfère les sélecteurs stables de Spotify (`id`, `data-testid`) et les noms de classes connus de Spicetify.
 
 ## Limites connues
