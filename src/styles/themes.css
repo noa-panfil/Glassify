@@ -16,14 +16,14 @@
   --gl-badge: #c5f0c9;                /* artiste vérifié */
   --gl-opacite: 0.57;                 /* verre : 0 = transparent, 1 = opaque */
   --gl-teinte: rgb(37 37 38 / var(--gl-opacite));
-  --gl-menu: var(--gl-menu);
-  --gl-menu-plein: var(--gl-menu-plein);
+  --gl-menu: rgb(32 31 37 / 0.72);
+  --gl-menu-plein: rgb(30 29 38 / 0.97);
   --gl-pouce: #fff;                   /* pastille des curseurs */
-  --gl-vide: var(--gl-vide);    /* pochette absente */
+  --gl-vide: linear-gradient(147deg, #50496d, #211e32);    /* pochette absente */
 
   /* Fond : pochette floutée, recouverte d'un voile plus dense en bas */
   --gl-uni: #090911;
-  --gl-base: var(--gl-base);
+  --gl-base: linear-gradient(166deg, #211c38, #090911);
   --gl-halo: 154 96 172;
   --gl-voile: 8 7 20;
   --gl-voile-haut: 0.48;

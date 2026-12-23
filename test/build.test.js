@@ -32,6 +32,11 @@ test("chaque variable --gl- utilisée sans valeur de repli est définie", () => 
   assert.deepEqual(missing, []);
 });
 
+test("aucune variable ne se définit par elle-même", () => {
+  const css = fs.readFileSync(path.join(__dirname, "../src/styles/themes.css"), "utf8");
+  assert.deepEqual([...css.matchAll(/(--gl-[\w-]+):\s*var\(\1\)/g)].map((m) => m[1]), []);
+});
+
 test("rien de ce qui relance le calcul de toute la page", () => {
   assert.doesNotMatch(css, /:has\(/, "utilise un marqueur data-gl (src/scripts/markers.js)");
   assert.doesNotMatch(css, /container-type|\dcqw/, "utilise var(--gl-page)");
