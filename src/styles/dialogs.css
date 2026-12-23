@@ -1,0 +1,22 @@
+/* ---------- Fenêtres : raccourcis, dates, lieu, modification de playlist et de profil ---------- */
+.GenericModal__overlay { background: rgb(0 0 0 / 0.42) !important; }
+dialog::backdrop { background: rgb(0 0 0 / 0.42) !important; }
+dialog[open], .GenericModal__overlay > [role="dialog"]:not([data-gl~="recherche-rapide"]) > * { background: var(--gl-menu) !important; color: var(--gl-texte); border: 0; border-radius: 28px !important; corner-shape: var(--gl-coins); backdrop-filter: blur(var(--gl-flou)) saturate(var(--gl-saturation)); box-shadow: var(--gl-reflets), 0 24px 70px rgb(0 0 0 / 0.34) !important; }
+.GenericModal__overlay > [role="dialog"] { background: none !important; box-shadow: none !important; }
+:is(dialog, .GenericModal__overlay) kbd { border: 1px solid rgb(var(--gl-lumiere) / 0.18); border-radius: 8px; background: rgb(var(--gl-lumiere) / 0.07); }
+.GenericModal__overlay :is(input[type="text"], input:not([type]), textarea):not([data-testid="search-modal-input"]) { background: rgb(var(--gl-lumiere) / 0.08) !important; color: var(--gl-texte) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.13) !important; border-radius: 14px !important; }
+.GenericModal__overlay :is(input, textarea):focus { border-color: var(--gl-accent) !important; outline: none; }
+.main-playlistEditDetailsModal-albumCover :is(.main-entityHeader-image, .main-editImageButton-image) { border-radius: 26px !important; corner-shape: var(--gl-coins); overflow: hidden; }
+
+/* Recherche rapide (Ctrl+K) : une barre de verre, repérée par src/scripts/dialogs.js */
+[data-gl~="recherche-rapide"] > div > div:first-child { background: var(--gl-menu) !important; border-radius: 32px !important; corner-shape: var(--gl-coins); backdrop-filter: blur(var(--gl-flou)) saturate(var(--gl-saturation)); box-shadow: var(--gl-reflets), 0 24px 70px rgb(0 0 0 / 0.34) !important; }
+[data-gl~="recherche-rapide"] > div > div:first-child > div { background: rgb(var(--gl-lumiere) / 0.08) !important; }
+[data-gl~="recherche-rapide"] [data-testid="search-modal-input"] { color: var(--gl-texte) !important; }
+[data-gl~="recherche-rapide"] [data-testid="search-modal-input"]::placeholder { color: var(--gl-texte-2) !important; }
+[data-gl~="recherche-rapide"] > div > div:first-child svg { color: var(--gl-texte-2) !important; }
+/* Aide et résultats : un second panneau, détaché de la barre */
+[data-gl~="recherche-rapide"] > div > div:nth-child(2) { margin-top: 10px; background: var(--gl-menu-plein) !important; border-start-start-radius: calc(26px * var(--gl-courbe)) !important; border-start-end-radius: calc(26px * var(--gl-courbe)) !important; }
+[data-gl~="recherche-rapide"] > div > div:nth-child(2) > p { padding-top: 12px; }
+[data-gl~="recherche-rapide"] [data-testid="search-modal-results"] { background: var(--gl-menu-plein) !important; border-end-start-radius: calc(26px * var(--gl-courbe)) !important; border-end-end-radius: calc(26px * var(--gl-courbe)) !important; }
+[data-gl~="recherche-rapide"] [data-testid="search-modal-results"] > a { border-radius: 16px !important; corner-shape: var(--gl-coins); }
+[data-gl~="recherche-rapide"] [data-testid="search-modal-results"] img { border-radius: 17%; }

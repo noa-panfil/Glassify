@@ -65,6 +65,8 @@
 
     // @include new-releases.js
 
+    // @include dialogs.js
+
     // @include observer.js
 
     window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee", "gl-paroles", "gl-inactif", "gl-lecture-libre"); delete window.__glassify; } };
