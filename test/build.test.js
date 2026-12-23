@@ -1,0 +1,39 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const { build } = require("../scripts/build.js");
+
+const files = build();
+const css = files["user.css"].replace(/\/\*[\s\S]*?\*\//g, "");
+
+test("theme.js est un script valide et complet", () => {
+  assert.doesNotThrow(() => new vm.Script(files["theme.js"]));
+  assert.doesNotMatch(files["theme.js"], /@include/);
+});
+
+test("user.css est complet et ses accolades sont équilibrées", () => {
+  assert.doesNotMatch(css, /@import/);
+  let depth = 0;
+  for (const char of css.replace(/"[^"]*"/g, "")) {
+    if (char === "{") depth++;
+    if (char === "}") depth--;
+    assert.ok(depth >= 0, "accolade fermante en trop");
+  }
+  assert.equal(depth, 0);
+});
+
+test("chaque variable --gl- utilisée sans valeur de repli est définie", () => {
+  const code = css + files["theme.js"];
+  const used = new Set([...css.matchAll(/var\((--gl-[\w-]+)\)/g)].map((m) => m[1]));
+  const missing = [...used].filter((name) => !new RegExp(`${name}(:|")`).test(code));
+  assert.deepEqual(missing, []);
+});
+
+test("dist/ correspond aux sources", () => {
+  for (const [name, content] of Object.entries(files)) {
+    const built = fs.readFileSync(path.join(__dirname, "../dist/Glassify", name), "utf8");
+    assert.equal(built, content, `${name} est périmé : lance « npm run build »`);
+  }
+});

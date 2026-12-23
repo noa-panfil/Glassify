@@ -1,0 +1,14 @@
+{
+  "name": "glassify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thème Spicetify en verre dépoli pour le client Spotify officiel",
+  "license": "MIT",
+  "author": "noa_pnfl",
+  "repository": "github:noa-panfil/Glassify",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test"
+  }
+}

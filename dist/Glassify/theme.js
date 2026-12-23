@@ -1,0 +1,233 @@
+// Glassify : complète user.css avec ce que le CSS seul ne sait pas faire.
+// Interface d'origine : https://github.com/Davidonchik/rustify (MIT, Copyright (c) 2026 Rustify contributors)
+// Aucune fonction ajoutée à Spotify : chaque bouton appelle une page ou une commande déjà présente.
+(function glassify() {
+  "use strict";
+  const DEBUT = Date.now();
+
+  // Si on relance le script sans recharger Spotify, on retire d'abord l'ancienne version.
+  window.__glassify?.arreter();
+
+  const TEXTES = {
+    fr: { matin: "Bonjour", jour: "Bonjour", soir: "Bonsoir", biblio: "Bibliothèque", accueil: "Accueil", recherche: "Rechercher", votre: "Votre bibliothèque", likes: "Titres likés", recents: "Récents", locaux: "Fichiers locaux", epingles: "Enregistrés", reglages: "Préférences", plier: "Réduire la barre", deplier: "Ouvrir la barre", details: "En cours de lecture", artiste: "Artiste", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Réduire la fenêtre", agrandir: "Agrandir la fenêtre", fermer: "Fermer la fenêtre", pret: "Thème chargé" },
+    en: { matin: "Good morning", jour: "Good afternoon", soir: "Good evening", biblio: "Library", accueil: "Home", recherche: "Search", votre: "Your Library", likes: "Liked Songs", recents: "Recents", locaux: "Local Files", epingles: "Saved", reglages: "Settings", plier: "Collapse sidebar", deplier: "Expand sidebar", details: "Now Playing", artiste: "Artist", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Minimize window", agrandir: "Maximize window", fermer: "Close window", pret: "Theme loaded" },
+  };
+
+  const pret = () => window.Spicetify?.Platform?.History && Spicetify.Player && Spicetify.showNotification &&
+    document.querySelector("#global-nav-bar") && document.querySelector("#main-view") && document.querySelector("#Desktop_LeftSidebar_Id");
+
+  const attente = setInterval(() => {
+    if (pret()) { clearInterval(attente); demarrer(); }
+    else if (Date.now() - DEBUT > 30000) { clearInterval(attente); console.warn("[Glassify] Spicetify ou l'interface ne sont pas prêts après 30 s."); }
+  }, 200);
+
+  function demarrer() {
+    const t = TEXTES[(Spicetify.Locale?.getLocale?.() || "en").slice(0, 2)] || TEXTES.en;
+    const { History, NativeAPI, FocusMainWindowAPI } = Spicetify.Platform;
+    const racine = document.documentElement;
+    const $ = s => document.querySelector(s);
+    const menage = [];
+    const creer = (balise, props = {}, ...enfants) => { const e = Object.assign(document.createElement(balise), props); e.append(...enfants); return e; };
+    const icone = (nom, classe = "") => { const e = creer("span", { className: "gl-icone " + classe }); e.style.setProperty("--i", `var(--gl-i-${nom})`); return e; };
+    const ajouter = (parent, e) => { parent.append(e); menage.push(() => e.remove()); return e; };
+    const aller = chemin => { fermerBiblio(); if (History.location.pathname !== chemin) History.push(chemin); };
+
+    // ---- Libellés utilisés par le CSS
+    const heure = new Date().getHours();
+    const libelles = { bonjour: heure >= 5 && heure < 12 ? t.matin : heure >= 12 && heure < 18 ? t.jour : t.soir, "l-artiste": t.artiste, "l-album": t.album, "l-playlist": t.playlist, "l-podcast": t.podcast };
+    for (const [nom, texte] of Object.entries(libelles)) { racine.style.setProperty("--gl-" + nom, JSON.stringify(texte)); menage.push(() => racine.style.removeProperty("--gl-" + nom)); }
+
+    // ---- Fond : pochette réduite à 80 px, floutée, couleurs renforcées (mêmes calculs que rustify)
+    const fond = ajouter(document.body, creer("div", { id: "gl-fond" }));
+    let pochette = "";
+    const adresse = uri => uri?.replace("spotify:image:", "https://i.scdn.co/image/");
+    async function peindre() {
+      const meta = Spicetify.Player.data?.item?.metadata || {};
+      const url = adresse(meta.image_url || meta.image_large_url || meta.image_xlarge_url);
+      if (!url || url === pochette) return;
+      pochette = url;
+      try {
+        const img = await createImageBitmap(await (await fetch(url)).blob());
+        if (url !== pochette) return;
+        const M = 12, N = 80, T = N + 2 * M;
+        const petit = new OffscreenCanvas(N, N), p = petit.getContext("2d");
+        p.imageSmoothingQuality = "high"; p.drawImage(img, 0, 0, N, N);
+        const large = new OffscreenCanvas(T, T), l = large.getContext("2d");
+        l.drawImage(petit, 0, 0, N, N, 0, 0, T, T);   // bords prolongés pour que le flou ne les assombrisse pas
+        l.drawImage(petit, M, M);
+        const fin = new OffscreenCanvas(N, N), f = fin.getContext("2d");
+        f.filter = "blur(3.2px)"; f.drawImage(large, -M, -M);
+        const pixels = f.getImageData(0, 0, N, N), d = pixels.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+          for (let c = 0; c < 3; c++) d[i + c] = lum * 1.12 + (d[i + c] - lum) * 1.62;
+          d[i + 3] = 255;
+        }
+        f.filter = "none"; f.putImageData(pixels, 0, 0);
+        const image = URL.createObjectURL(await fin.convertToBlob());
+        const couche = creer("div"); couche.style.backgroundImage = `url(${image})`; couche.dataset.image = image;
+        fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); fond.classList.add("gl-image");
+        setTimeout(() => [...fond.children].forEach(e => { if (e !== fond.lastElementChild) { URL.revokeObjectURL(e.dataset.image); e.remove(); } }), 700);
+      } catch (e) { console.warn("[Glassify] Pochette illisible, nouvel essai dans 5 s.", e); setTimeout(() => { if (url === pochette) pochette = ""; }, 5000); }
+    }
+    Spicetify.Player.addEventListener("songchange", peindre);
+    menage.push(() => Spicetify.Player.removeEventListener("songchange", peindre));
+    peindre();
+
+    // ---- Bandeau du haut : nom et pastilles de fenêtre
+    const grille = $("#global-nav-bar").parentElement;
+    const fenetre = FocusMainWindowAPI?._windowStateClient;
+    const titre = ajouter(grille, creer("div", { id: "gl-titre" }, creer("b", { textContent: "Glassify" })));
+    if (fenetre?.setWindowState && fenetre?.closeWindow && NativeAPI?.setWindowButtonsVisibility) {
+      const NORMALE = 1, AGRANDIE = 2, REDUITE = 3;
+      const pastille = (couleur, nom, texte, action) => { const b = creer("button", { title: texte, onclick: action }); b.setAttribute("aria-label", texte); b.style.setProperty("--c", couleur); b.style.setProperty("--i", `var(--gl-i-${nom})`); return b; };
+      const basculer = async () => { const { state } = await fenetre.getWindowState({}); await fenetre.setWindowState({ state: state === AGRANDIE ? NORMALE : AGRANDIE }); };
+      titre.append(creer("div", { id: "gl-pastilles" },
+        pastille("#ffc457", "Minus", t.reduire, () => fenetre.setWindowState({ state: REDUITE })),
+        pastille("#58dc8e", "Expand", t.agrandir, basculer),
+        pastille("#ff6968", "Close", t.fermer, () => fenetre.closeWindow({}))));
+      // Les pastilles existent : on masque les boutons de Windows et le menu "..." dessinés par-dessus la page.
+      // Spotify les réaffiche chaque fois qu'un panneau ou le plein écran se ferme : on transforme cette demande en masquage.
+      const montrer = NativeAPI.setWindowButtonsVisibility;
+      const masquer = () => montrer.call(NativeAPI, false);
+      NativeAPI.setWindowButtonsVisibility = masquer;
+      masquer(); addEventListener("resize", masquer);
+      menage.push(() => { removeEventListener("resize", masquer); delete NativeAPI.setWindowButtonsVisibility; NativeAPI.setWindowButtonsVisibility(true); });
+    }
+
+    // ---- Barre latérale
+    const barre = $("#Desktop_LeftSidebar_Id");
+    const boutonsBiblio = () => [...document.querySelectorAll(".main-yourLibraryX-headerContent > div:last-child > button")];
+    const agrandie = () => racine.classList.contains("gl-agrandie");
+    const basculerBiblio = () => boutonsBiblio().at(-1)?.click();
+    const fermerBiblio = () => { if (agrandie()) basculerBiblio(); };
+    const LIENS = [
+      ["Home", t.accueil, () => aller("/"), c => c === "/"],
+      ["Search", t.recherche, () => { aller("/search"); $(".main-globalNav-searchInputContainer input")?.focus(); }, c => c.startsWith("/search")],
+      ["Library", t.votre, () => { if (!agrandie()) { copierListe(); basculerBiblio(); } }, () => false],
+      ["Heart", t.likes, () => aller("/collection/tracks"), c => c === "/collection/tracks"],
+      ["Clock", t.recents, () => aller("/history"), c => c === "/history"],
+      ["Folder", t.locaux, () => aller("/collection/local-files"), c => c === "/collection/local-files"],
+    ];
+    const lien = ([nom, texte, action], i) => {
+      const b = creer("button", { className: "gl-lien", title: texte, onclick: action }, icone(nom, nom === "Heart" ? "gl-coeur" : ""), creer("span", { textContent: texte }));
+      if (i !== undefined) b.style.top = `calc(75px + var(--gl-pas) * ${i})`;
+      return b;
+    };
+    const boutons = LIENS.map(lien);
+    const reglages = Object.assign(lien(["Gear", t.reglages, () => aller("/preferences")]), { id: "gl-reglages" });
+    const copie = creer("div", { id: "gl-copie" });
+    const plier = creer("button", { id: "gl-plier", title: t.plier, onclick: () => $(".main-yourLibraryX-collapseButton button")?.click() }, icone("ChevronLeft"));
+    const panneau = creer("div", { id: "gl-panneau" }, creer("h1", { textContent: t.biblio }), plier, ...boutons, creer("div", { id: "gl-trait" }), creer("div", { id: "gl-epingles", textContent: t.epingles }), copie, reglages);
+    barre.prepend(panneau); menage.push(() => panneau.remove());
+
+    // Quand la bibliothèque s'agrandit, sa liste quitte le panneau : on en garde une copie cliquable
+    function copierListe() {
+      copie.replaceChildren(...[...document.querySelectorAll(".main-yourLibraryX-listItem")].map(ligne => {
+        const uri = ligne.querySelector('[id^="onClickHint"]')?.id.replace("onClickHint", "") || "";
+        const nom = ligne.querySelector('[data-encore-id="listRowTitle"]')?.textContent;
+        const image = ligne.querySelector("img")?.src;
+        const chemin = Spicetify.URI.isValid?.(uri) === false ? null : Spicetify.URI.fromString?.(uri)?.toURLPath?.(true);
+        if (!nom || !chemin) return "";
+        return creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone("Folder"), creer("span", { textContent: nom }));
+      }));
+    }
+
+    // ---- Bouton "En cours de lecture" du lecteur (ouvre le panneau officiel, comme un clic sur la pochette)
+    const details = creer("button", { id: "gl-details", title: t.details, onclick: () => $('[data-testid="cover-art-button"]')?.click() }, icone("Info"));
+    details.setAttribute("aria-label", t.details); menage.push(() => details.remove());
+
+    // Spotify ouvre ce panneau tout seul au lancement d'un titre ; dans rustify il ne s'ouvre qu'à la demande.
+    // On ne le referme que s'il s'est ouvert sans clic sur un de ses boutons, et jamais pendant une publicité.
+    const OUVREURS = '.main-nowPlayingBar-extraControls, .main-nowPlayingBar-left, .Root__right-sidebar, [data-testid="cover-art-button"]';
+    let demande = 0, etaitOuvert = false;
+    const noter = e => { if (e.isTrusted && e.target.closest?.(OUVREURS)) demande = Date.now(); };
+    document.addEventListener("click", noter, true); menage.push(() => document.removeEventListener("click", noter, true));
+    function surveillerPanneau() {
+      const ouvert = !!$(".Root__right-sidebar-expanded .main-nowPlayingView-panel");
+      const pub = Spicetify.Player.data?.item?.type === "ad" || Spicetify.Player.data?.item?.uri?.startsWith("spotify:ad:");
+      if (ouvert && !etaitOuvert && !pub && Date.now() - demande > 2000) { $('[data-testid="cover-art-button"]')?.click(); return; }
+      etaitOuvert = ouvert;
+    }
+
+    // ---- Portrait de l'artiste : rustify montre sa photo ronde au lieu du grand bandeau
+    const portraits = new Map();
+    async function photo(id) {
+      if (portraits.has(id)) return portraits.get(id);
+      let url = null;
+      try {
+        const def = Spicetify.GraphQL.Definitions.queryArtistOverview;
+        const r = await Spicetify.GraphQL.Request(def, { uri: "spotify:artist:" + id, locale: "", includePrerelease: false, preReleaseV2: false });
+        const s = r?.data?.artistUnion?.visuals?.avatarImage?.sources || [];
+        url = s.sort((a, b) => (b.width || 0) - (a.width || 0))[0]?.url || null;
+      } catch (e) { console.warn("[Glassify] Photo de l'artiste indisponible.", e); }
+      portraits.set(id, url); return url;
+    }
+    async function portrait() {
+      const id = History.location.pathname.match(/^\/artist\/([A-Za-z0-9]+)/)?.[1];
+      const zone = $('[data-testid="artist-page"] .main-entityHeader-contentWrapper');
+      if (!id || !zone) return;
+      let e = $("#gl-portrait");
+      if (e?.dataset.id === id && e.parentElement === zone) return;
+      e?.remove();
+      e = creer("div", { id: "gl-portrait" }); e.dataset.id = id; zone.prepend(e);
+      const url = await photo(id) || $('[data-testid="background-image"]')?.style.backgroundImage.slice(5, -2);
+      if (url) e.style.backgroundImage = `url("${url}")`;
+    }
+    menage.push(() => $("#gl-portrait")?.remove());
+
+    // Badge vérifié placé juste après le nom
+    function badge() {
+      const texte = $(".main-entityHeader-headerText"), nom = texte?.querySelector(".main-entityHeader-title :is(h1, span)");
+      if (!texte || !nom || !texte.querySelector('[data-encore-id="verifiedBadge"]')) return;
+      const plage = document.createRange(); plage.selectNodeContents(nom);
+      const n = plage.getBoundingClientRect(), z = texte.getBoundingClientRect();
+      if (!n.width) return;
+      texte.style.setProperty("--gl-badge-x", Math.min(n.right - z.left + 9, z.width - 36) + "px");
+      texte.style.setProperty("--gl-badge-y", n.top - z.top + n.height / 2 - 20 + "px");
+    }
+
+    // ---- Suivi léger de l'interface : une mise à jour par image affichée, au plus
+    const poser = (e, classe, etat) => { if (e && e.classList.contains(classe) !== etat) e.classList.toggle(classe, etat); };
+    function actualiser() {
+      const chemin = History.location.pathname;
+      const ouverte = !$(".main-yourLibraryX-collapseButton button") && boutonsBiblio().length > 1;
+      poser(racine, "gl-agrandie", ouverte);
+      poser(racine, "gl-repliee", !ouverte && parseFloat(barre.style.getPropertyValue("--left-sidebar-width")) <= 80);
+      boutons.forEach((b, i) => poser(b, "gl-actif", ouverte ? i === 2 : LIENS[i][3](chemin)));
+      poser(reglages, "gl-actif", !ouverte && chemin === "/preferences");
+      const controles = $(".main-nowPlayingBar-extraControls");
+      if (controles && details.parentElement !== controles) controles.append(details);
+      poser(details, "gl-ouvert", !!$(".Root__right-sidebar-expanded .main-nowPlayingView-panel"));
+      const zone = $(".view-homeShortcutsGrid-grid");
+      if (zone) {
+        const n = Math.max(2, Math.min(4, Math.floor(zone.clientWidth / 285))) + "";
+        if (zone.style.getPropertyValue("--gl-colonnes") !== n) zone.style.setProperty("--gl-colonnes", n);
+      }
+      // "Conçu pour " + "Prénom" : Spotify coupe ces titres en deux, rustify les affiche d'un seul tenant
+      document.querySelectorAll('[data-testid="component-shelf"] > div:first-child p[data-encore-id="listRowTitle"]').forEach(p => poser(p, "gl-prefixe", /\s$/.test(p.textContent)));
+      const uri = Spicetify.Player.data?.item?.uri;
+      const nomEnCours = Spicetify.Player.data?.item?.metadata?.title;
+      if (uri) document.querySelectorAll(".main-trackList-trackListRow").forEach(l => {
+        const a = l.querySelector('a[href*="/track/"]');
+        const meme = a ? a.getAttribute("href").includes(uri.split(":").pop()) : l.querySelector(".main-trackList-rowMainContentTitle")?.textContent === nomEnCours;
+        poser(l, "gl-en-cours", !!meme);
+      });
+      surveillerPanneau(); portrait(); badge();
+      peindre();   // au démarrage, le titre en cours arrive après l'interface ; sans effet si la pochette n'a pas changé
+    }
+    let prevu = false, arrete = false;
+    menage.push(() => { arrete = true; });
+    const planifier = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => { prevu = false; if (!arrete) actualiser(); }); } };
+    const guetteur = new MutationObserver(planifier);
+    guetteur.observe(grille, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+    menage.push(() => guetteur.disconnect(), History.listen(planifier));
+    Spicetify.Player.addEventListener("songchange", planifier);
+    menage.push(() => Spicetify.Player.removeEventListener("songchange", planifier));
+    addEventListener("resize", planifier); menage.push(() => removeEventListener("resize", planifier));
+    actualiser();
+
+    window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee"); delete window.__glassify; } };
+    Spicetify.showNotification(t.pret);
+  }
+})();
