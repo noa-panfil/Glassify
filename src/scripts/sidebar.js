@@ -29,7 +29,7 @@ function plierBarre() {
 }
 const LIENS = [
   ["Home", t.accueil, () => aller("/"), c => c === "/"],
-  ["Search", t.recherche, () => { aller("/search"); $(".main-globalNav-searchInputContainer input")?.focus(); }, c => c.startsWith("/search")],
+  ["Search", t.recherche, () => aller("/search"), c => c.startsWith("/search")],
   ["Library", t.votre, ouvrirBiblio, () => false],
   ["Heart", t.likes, () => aller("/collection/tracks"), c => c === "/collection/tracks"],
   ["Clock", t.recents, () => aller("/recents"), c => c === "/recents"],
