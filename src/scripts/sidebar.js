@@ -56,7 +56,7 @@ function copierListe() {
     const chemin = Spicetify.URI.isValid?.(uri) === false ? null : Spicetify.URI.fromString?.(uri)?.toURLPath?.(true);
     if (!nom || !chemin) return "";
     const page = PAGE_DE_LISTE.test(uri);
-    const b = creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => page ? partirVers(b, () => aller(chemin)) : aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone("Folder"), creer("span", { textContent: nom }));
+    const b = creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => page ? partirVers(b, () => aller(chemin)) : aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone(uri.includes(":playlist:") ? "Disc" : "Folder"), creer("span", { textContent: nom }));
     if (page) b.dataset.glPage = "";
     return b;
   }));

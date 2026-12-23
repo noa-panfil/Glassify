@@ -1,5 +1,5 @@
 /* ---------- Barre latérale ---------- */
-#Desktop_LeftSidebar_Id { width: auto !important; margin: 0 0 0 16px; background: none !important; border-radius: 0; overflow: visible; }
+#Desktop_LeftSidebar_Id { width: auto !important; margin: var(--gl-descente, 0px) 0 0 16px; background: none !important; border-radius: 0; overflow: visible; }
 #gl-panneau { position: absolute; top: 0; bottom: 0; left: 0; width: var(--gl-largeur); border-radius: var(--gl-arrondi); overflow: hidden; }
 #gl-panneau button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 #gl-panneau h1 { position: absolute; left: 23px; top: 15px; margin: 0; line-height: 40px; font-size: 22px; font-weight: 700; color: var(--gl-texte); }
@@ -61,7 +61,7 @@ html.gl-repliee .gl-lien .gl-icone { margin: 0 auto; }
 html.gl-repliee:not(.gl-agrandie) .main-yourLibraryX-header { right: 5px; }
 
 /* Fenêtre basse : pas réduit comme dans rustify */
-@media (max-height: 700px) {
+@media (max-height: 750px) {
   .gl-lien { --gl-pas: 38px; height: 35px; }
   #gl-trait { top: 317px; } #gl-epingles { top: 330px; }
   .main-navBar-mainNav { top: 367px; }
@@ -69,7 +69,7 @@ html.gl-repliee:not(.gl-agrandie) .main-yourLibraryX-header { right: 5px; }
 
 /* Bibliothèque agrandie : elle devient une page, le panneau reste à gauche */
 html.gl-agrandie #Desktop_LeftSidebar_Id { grid-area: left-sidebar / left-sidebar / main-view / main-view !important; }
-html.gl-agrandie .main-navBar-mainNav { --gl-marge: 22px; left: calc(var(--gl-largeur) + 24px - var(--gl-marge)); right: calc(26px - var(--gl-marge)); top: 85px; bottom: 0; width: auto; }
+html.gl-agrandie .main-navBar-mainNav { --gl-marge: 22px; left: calc(var(--gl-largeur) + 24px - var(--gl-marge)); right: calc(26px - var(--gl-marge)); top: calc(85px - var(--gl-descente, 0px)); bottom: 0; width: auto; }
 html.gl-agrandie .main-navBar-mainNav { animation: gl-biblio 240ms var(--gl-ressort); }
 @keyframes gl-biblio { from { opacity: 0; translate: 0 10px; } }
 html.gl-agrandie #main-view { opacity: 0; pointer-events: none; }
@@ -90,6 +90,7 @@ html.gl-agrandie #gl-copie { display: block; }
 .gl-ligne { display: flex !important; align-items: center; gap: 10px; width: 100%; height: 46px; margin-bottom: 2px; padding: 0 6px !important; border-radius: 13px; corner-shape: var(--gl-coins); font-size: 14px !important; font-weight: 500 !important; color: var(--gl-texte-2) !important; text-align: start; }
 .gl-ligne:hover { background: rgb(var(--gl-lumiere) / 0.08) !important; }
 .gl-ligne img { width: 34px; height: 34px; flex: none; object-fit: cover; border-radius: 17%; corner-shape: var(--gl-coins); }
+#gl-panneau .gl-ligne > .gl-icone { width: 34px; height: 34px; flex: none; mask-size: 60%; }   /* sans pochette */
 .gl-ligne.gl-rond img { border-radius: 50%; corner-shape: round; }
 .gl-ligne span, .gl-lien span:not(.gl-icone) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 

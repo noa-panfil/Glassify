@@ -192,12 +192,13 @@
     // Le logo appartient à Spotify : il est emprunté à l'application au moment de l'affichage, jamais copié dans Glassify, qui n'ajoute que le verre.
     const logo = Spicetify.SVGIcons?.spotify;
     const boutonLogo = creer("button", logo ? { id: "gl-logo" } : { textContent: "Glassify" });   // libellé et clic : settings-panel.js
-    if (logo) boutonLogo.innerHTML = `<svg viewBox="-0.5 -0.5 17 17" aria-hidden="true"><defs>
+    if (logo) boutonLogo.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><defs>
       <linearGradient id="gl-logo-corps" x1="0.3" y1="0" x2="0.7" y2="1"><stop offset="0"/><stop offset="0.55"/><stop offset="1"/></linearGradient>
       <linearGradient id="gl-logo-bord" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0"/><stop offset="0.45"/><stop offset="1"/></linearGradient>
       <mask id="gl-logo-ondes"><circle cx="8" cy="8" r="7.5" fill="#fff"/><g fill="#000">${logo}</g></mask></defs>
       <circle class="gl-logo-corps" cx="8" cy="8" r="8"/><ellipse class="gl-logo-reflet" cx="8" cy="3" rx="5.2" ry="2.3"/>
-      <circle class="gl-logo-bord" cx="8" cy="8" r="7.8"/><circle class="gl-logo-ondes" cx="8" cy="8" r="7.5" mask="url(#gl-logo-ondes)"/></svg>`;
+      <circle class="gl-logo-bord" cx="8" cy="8" r="7.85"/><circle class="gl-logo-ondes" cx="8" cy="8" r="7.5" mask="url(#gl-logo-ondes)"/></svg>`;
+    if (logo) { racine.classList.add("gl-avec-logo"); menage.push(() => racine.classList.remove("gl-avec-logo")); }
     const grille = $("#global-nav-bar").parentElement;
     const fenetre = FocusMainWindowAPI?._windowStateClient;
     const titre = ajouter(grille, creer("div", { id: "gl-titre" }, boutonLogo));
@@ -291,7 +292,7 @@
         const chemin = Spicetify.URI.isValid?.(uri) === false ? null : Spicetify.URI.fromString?.(uri)?.toURLPath?.(true);
         if (!nom || !chemin) return "";
         const page = PAGE_DE_LISTE.test(uri);
-        const b = creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => page ? partirVers(b, () => aller(chemin)) : aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone("Folder"), creer("span", { textContent: nom }));
+        const b = creer("button", { className: "gl-ligne" + (uri.includes(":artist:") ? " gl-rond" : ""), title: nom, onclick: () => page ? partirVers(b, () => aller(chemin)) : aller(chemin) }, image ? creer("img", { src: image, alt: "" }) : icone(uri.includes(":playlist:") ? "Disc" : "Folder"), creer("span", { textContent: nom }));
         if (page) b.dataset.glPage = "";
         return b;
       }));
