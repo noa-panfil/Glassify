@@ -879,7 +879,7 @@ html[data-gl-vue="autre"] .Root__cinema-view .main-actionBar-ActionBarContainer 
 .Root__cinema-view > div:first-child, .Root__cinema-view > div:first-child::before { background: none !important; }
 /* « Synchroniser » : au-dessus du lecteur */
 .Root__cinema-view .over-cinema-scroll > div { bottom: 138px !important; }
-.Root__cinema-view > div:first-child button { border-radius: 50%; }
+.Root__cinema-view > div:first-child button { border-radius: 99px; }   /* 50 % rendait ovale « Passer à la vidéo » */
 .Root__cinema-view > div:first-child button:hover { background: rgb(var(--gl-lumiere) / 0.115) !important; transform: none; }
 
 /* Fenêtre étroite : les paroles seules */
