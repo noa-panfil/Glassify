@@ -1,0 +1,20 @@
+// ---- Bandeau du haut : nom et pastilles de fenêtre
+const grille = $("#global-nav-bar").parentElement;
+const fenetre = FocusMainWindowAPI?._windowStateClient;
+const titre = ajouter(grille, creer("div", { id: "gl-titre" }, creer("b", { textContent: "Glassify" })));
+if (fenetre?.setWindowState && fenetre?.closeWindow && NativeAPI?.setWindowButtonsVisibility) {
+  const NORMALE = 1, AGRANDIE = 2, REDUITE = 3;
+  const pastille = (couleur, nom, texte, action) => { const b = creer("button", { title: texte, onclick: action }); b.setAttribute("aria-label", texte); b.style.setProperty("--c", couleur); b.style.setProperty("--i", `var(--gl-i-${nom})`); return b; };
+  const basculer = async () => { const { state } = await fenetre.getWindowState({}); await fenetre.setWindowState({ state: state === AGRANDIE ? NORMALE : AGRANDIE }); };
+  titre.append(creer("div", { id: "gl-pastilles" },
+    pastille("#ffc457", "Minus", t.reduire, () => fenetre.setWindowState({ state: REDUITE })),
+    pastille("#58dc8e", "Expand", t.agrandir, basculer),
+    pastille("#ff6968", "Close", t.fermer, () => fenetre.closeWindow({}))));
+  // Les pastilles existent : on masque les boutons de Windows et le menu "..." dessinés par-dessus la page.
+  // Spotify les réaffiche chaque fois qu'un panneau ou le plein écran se ferme : on transforme cette demande en masquage.
+  const montrer = NativeAPI.setWindowButtonsVisibility;
+  const masquer = () => montrer.call(NativeAPI, false);
+  NativeAPI.setWindowButtonsVisibility = masquer;
+  masquer(); addEventListener("resize", masquer);
+  menage.push(() => { removeEventListener("resize", masquer); delete NativeAPI.setWindowButtonsVisibility; NativeAPI.setWindowButtonsVisibility(true); });
+}
