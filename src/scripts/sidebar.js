@@ -9,7 +9,7 @@ const LIENS = [
   ["Search", t.recherche, () => { aller("/search"); $(".main-globalNav-searchInputContainer input")?.focus(); }, c => c.startsWith("/search")],
   ["Library", t.votre, () => { if (!agrandie()) { copierListe(); basculerBiblio(); } }, () => false],
   ["Heart", t.likes, () => aller("/collection/tracks"), c => c === "/collection/tracks"],
-  ["Clock", t.recents, () => aller("/history"), c => c === "/history"],
+  ["Clock", t.recents, () => aller("/recents"), c => c === "/recents"],
   ["Folder", t.locaux, () => aller("/collection/local-files"), c => c === "/collection/local-files"],
 ];
 const lien = ([nom, texte, action], i) => {
