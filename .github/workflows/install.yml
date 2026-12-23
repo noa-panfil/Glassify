@@ -1,0 +1,61 @@
+# Installe pour de vrai Spotify, Spicetify et Glassify sur des machines neuves. À lancer à la main : les machines Mac coûtent cher.
+name: Installation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+      - name: Spotify (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL https://download.spotify.com/debian/pubkey_C85668DF69375001.gpg | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg
+          echo "deb https://repository.spotify.com stable non-free" | sudo tee /etc/apt/sources.list.d/spotify.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq spotify-client
+          mkdir -p ~/.config/spotify && touch ~/.config/spotify/prefs
+      - name: Spotify (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install --cask spotify
+          mkdir -p ~/Library/Application\ Support/Spotify && touch ~/Library/Application\ Support/Spotify/prefs
+      - name: Spotify (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          choco install spotify -y --no-progress
+          $prefs = Join-Path $env:APPDATA 'Spotify\prefs'
+          if (-not (Test-Path $prefs)) { New-Item -ItemType File -Force $prefs | Out-Null }
+
+      - name: Glassify (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          sh install.sh
+          grep -q gl-titre "$(sed -n 's/^spotify_path *= *//p' ~/.config/spicetify/config-xpui.ini)/Apps/xpui/user.css"
+          echo "--- second passage"
+          sh install.sh
+      - name: Glassify (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          .\install.ps1
+          if (-not (Select-String -Quiet -SimpleMatch 'gl-titre' "$env:APPDATA\Spotify\Apps\xpui\user.css")) { throw 'Le theme est absent de Spotify.' }
+          Write-Host '--- second passage'
+          .\install.ps1
