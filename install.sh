@@ -30,19 +30,28 @@ main() {
   fi
 
   # 2. Spotify
+  "$spicetify" config >/dev/null   # crée la configuration au premier lancement ; -c n'en donne que le chemin
   config=$("$spicetify" -c | tail -n 1)
   spotify=$(setting spotify_path)
-  if [ -z "$spotify" ] && [ "$system" = Darwin ] && [ -d "$HOME/Applications/Spotify.app/Contents/Resources" ]; then
-    spotify=$HOME/Applications/Spotify.app/Contents/Resources
-    "$spicetify" config spotify_path "$spotify"
+  if [ -z "$spotify" ]; then
+    # Vide si Spicetify a été lancé avant l'installation de Spotify : il ne le cherche qu'une fois
+    for folder in /Applications/Spotify.app/Contents/Resources "$HOME/Applications/Spotify.app/Contents/Resources" \
+      /opt/spotify /usr/share/spotify "$HOME/.local/share/spotify-launcher/install/usr/share/spotify" \
+      /var/lib/flatpak/app/com.spotify.Client/x86_64/stable/active/files/extra/share/spotify \
+      "$HOME/.local/share/flatpak/app/com.spotify.Client/x86_64/stable/active/files/extra/share/spotify"; do
+      if [ -d "$folder/Apps" ]; then spotify=$folder; "$spicetify" config spotify_path "$spotify"; break; fi
+    done
   fi
   if [ -z "$spotify" ] || [ ! -d "$spotify" ]; then
     [ ! -d /snap/spotify ] || fail "The Snap version of Spotify cannot be modified. Install the .deb or Flatpak version, then run this command again."
     fail "Spotify was not found. Install it from https://www.spotify.com/download, log in, wait a minute, then run this command again."
   fi
   prefs=$(setting prefs_path)
-  flatpak=$HOME/.var/app/com.spotify.Client/config/spotify/prefs
-  case $spotify in *com.spotify.Client*) if [ "$prefs" != "$flatpak" ] && [ -f "$flatpak" ]; then prefs=$flatpak; "$spicetify" config prefs_path "$prefs"; fi ;; esac
+  case $spotify in
+    *com.spotify.Client*) usual=$HOME/.var/app/com.spotify.Client/config/spotify/prefs; [ ! -f "$usual" ] || [ "$prefs" = "$usual" ] || prefs= ;;
+    *) if [ "$system" = Darwin ]; then usual="$HOME/Library/Application Support/Spotify/prefs"; else usual=${XDG_CONFIG_HOME:-$HOME/.config}/spotify/prefs; fi ;;
+  esac
+  if [ -z "$prefs" ] && [ -f "$usual" ]; then prefs=$usual; "$spicetify" config prefs_path "$prefs"; fi
   [ -n "$prefs" ] && [ -f "$prefs" ] || fail "Open Spotify, log in, wait a minute, then run this command again."
   if ! writable; then
     [ "$system" = Linux ] || fail "macOS blocks changes to Spotify. Allow your terminal in System Settings > Privacy & Security > App Management, then run this command again."

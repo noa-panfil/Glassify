@@ -31,7 +31,8 @@ async function run({ saved = "1.0", current = "1.0", online = false, missing = "
   const url = `http://127.0.0.1:${server.address().port}`;
   try {
     for (const folder of ["temp", "bin", "home", "Spotify/Apps"]) fs.mkdirSync(at(folder), { recursive: true });
-    fs.writeFileSync(at("Spotify/Spotify.exe"), "");
+    if (!spotify) fs.rmSync(at("Spotify"), { recursive: true });
+    else fs.writeFileSync(at("Spotify/Spotify.exe"), "");
     fs.writeFileSync(at("prefs"), `app.last-launched-version="${current}"\n`);
     fs.writeFileSync(at("config.ini"), `[Setting]\nspotify_path = ${spotify ? at("Spotify") : ""}\nprefs_path = ${at("prefs")}\n[Backup]\nversion = ${saved}\nwith = 2.0.0\n`);
     if (spicetify && windows) {
@@ -64,7 +65,7 @@ async function run({ saved = "1.0", current = "1.0", online = false, missing = "
     const calls = fs.existsSync(at("calls.txt")) ? fs.readFileSync(at("calls.txt"), "utf8").trim().split(/\r?\n/) : [];
     return {
       status, output,
-      calls: calls.filter((call) => !call.startsWith("config ")),
+      calls: calls.filter((call) => !call.startsWith("config")),
       files: fs.existsSync(theme) ? fs.readdirSync(theme).sort() : [],
       left: fs.readdirSync(at("temp")).filter((name) => /^(glassify-|tmp\.)/.test(name)),
       installed: ["home/spicetify", "home/.spicetify"].some((folder) => fs.existsSync(at(folder))),

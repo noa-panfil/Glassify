@@ -28,7 +28,7 @@ function run({ saved, current, spa = false, args = [] }) {
       env: { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}` },
     });
     const calls = fs.existsSync(at("calls.txt")) ? fs.readFileSync(at("calls.txt"), "utf8").trim().split(/\r?\n/) : [];
-    return { ...result, calls: calls.filter((call) => !call.startsWith("config ")), copied: fs.existsSync(at("userdata/Themes/Glassify/user.css")) };
+    return { ...result, calls: calls.filter((call) => !call.startsWith("config")), copied: fs.existsSync(at("userdata/Themes/Glassify/user.css")) };
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
