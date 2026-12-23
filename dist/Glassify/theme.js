@@ -470,7 +470,7 @@
 
     // Spotify ouvre ce panneau tout seul au lancement d'un titre ; dans rustify il ne s'ouvre qu'à la demande.
     // On ne le referme que s'il s'est ouvert sans clic sur un de ses boutons, et jamais pendant une publicité.
-    const OUVREURS = '.main-nowPlayingBar-extraControls, .main-nowPlayingBar-left, .Root__right-sidebar, [data-testid="cover-art-button"]';
+    const OUVREURS = '.main-actionButtons, .main-nowPlayingBar-extraControls, .main-nowPlayingBar-left, .Root__right-sidebar, [data-testid="cover-art-button"]';
     let demande = 0, etaitOuvert = false;
     const noter = e => { if (e.isTrusted && e.target.closest?.(OUVREURS)) demande = Date.now(); };
     document.addEventListener("click", noter, true); menage.push(() => document.removeEventListener("click", noter, true));
@@ -745,6 +745,8 @@
       ["badge", '.main-entityHeader-headerText span > [data-encore-id="verifiedBadge"]', parent],
       ["actions", "div > .main-actionBar-ActionBarContainer", parent],
       ["colonne", ".Root__cinema-view .lyrics-lyricsContent-text", e => parent(parent(parent(e)))],
+      ["nouveautes", "#main-view section.contentSpacing > div .search-searchCategory-contentArea", e => History.location.pathname === "/content-feed" ? e.closest("section") : null],
+      ["jam", '#Desktop_PanelContainer_Id li > div > div > [data-encore-id="buttonPrimary"]', e => parent(parent(e))],
       ["ouvert", ".Root__right-sidebar > .Root__right-sidebar-expanded", parent],
     ];
 
@@ -771,6 +773,19 @@
     }
     menage.push(() => marques.forEach((_, e) => e.removeAttribute("data-gl")));
 
+    // ---- Nouveautés : Spotify charge 10 sorties de plus quand un repère en bas de liste ENTRE à l'écran.
+    // Avec nos cartes compactes il y est parfois encore après un chargement : on le cache un instant, sinon la suite ne viendrait jamais.
+    let listeVue = null, sortiesVues = 0;
+    function completerNouveautes() {
+      const liste = $('[data-gl~="nouveautes"] > ul > div'), nombre = liste?.childElementCount || 0;
+      if (liste === listeVue && nombre === sortiesVues) return;
+      listeVue = liste; sortiesVues = nombre;
+      const repere = liste?.lastElementChild;
+      if (nombre < 2) return;
+      repere.style.display = "none";
+      setTimeout(() => { repere.style.display = ""; }, 120);
+    }
+
     // ---- Suivi léger de l'interface : une mise à jour par image affichée, au plus
     const poser = (e, classe, etat) => { if (e && e.classList.contains(classe) !== etat) e.classList.toggle(classe, etat); };
     function actualiser() {
@@ -794,7 +809,7 @@
         const meme = a ? a.getAttribute("href").includes(uri.split(":").pop()) : l.querySelector(".main-trackList-rowMainContentTitle")?.textContent === nomEnCours;
         poser(l, "gl-en-cours", !!meme);
       });
-      surveillerPanneau(); portrait(); actualiserCinema(); marquer(); mesurer();
+      surveillerPanneau(); portrait(); actualiserCinema(); marquer(); completerNouveautes(); mesurer();
       peindre();   // au démarrage, le titre en cours arrive après l'interface ; sans effet si la pochette n'a pas changé
     }
     let prevu = false, arrete = false;

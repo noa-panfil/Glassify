@@ -20,6 +20,7 @@ const MARQUES = [
   ["actions", "div > .main-actionBar-ActionBarContainer", parent],
   ["colonne", ".Root__cinema-view .lyrics-lyricsContent-text", e => parent(parent(parent(e)))],
   ["nouveautes", "#main-view section.contentSpacing > div .search-searchCategory-contentArea", e => History.location.pathname === "/content-feed" ? e.closest("section") : null],
+  ["jam", '#Desktop_PanelContainer_Id li > div > div > [data-encore-id="buttonPrimary"]', e => parent(parent(e))],
   ["ouvert", ".Root__right-sidebar > .Root__right-sidebar-expanded", parent],
 ];
 
