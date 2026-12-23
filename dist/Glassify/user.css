@@ -551,6 +551,10 @@ html, .main-home-filterChipsContainer * { --secondary-chip-overlap: 0px !importa
 .main-card-cardContainer [data-encore-id="cardSubtitle"], .main-card-cardContainer [data-encore-id="cardSubtitle"] * { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px !important; line-height: 20px !important; font-weight: 500; color: var(--gl-texte-2) !important; }
 .main-card-cardContainer [data-encore-id="cardSubtitle"], .main-card-cardContainer [data-encore-id="cardSubtitle"] > span, .main-card-cardContainer [data-encore-id="cardSubtitle"] > span > div { display: block; margin: 0; padding: 0; }
 
+/* Grandes cartes à aperçu, derrière « Abonné » et « Podcasts » */
+.main-gridContainer-homepageContent [data-encore-id="box"] { border-radius: calc(calc(28px * 1.35) * var(--gl-courbe)); corner-shape: var(--gl-coins); }
+#main-view .main-gridContainer-homepageContent [data-encore-id="box"] h2 { font-size: 20px !important; line-height: 26px !important; }
+
 /* ---------- Nouveautés (la cloche) ---------- */
 /* Une carte de verre par sortie, sur autant de colonnes que la fenêtre le permet */
 [data-gl~="nouveautes"] > div:first-child, [data-gl~="nouveautes"] > div:first-child > h1 { margin-top: 0 !important; padding-top: 0 !important; }
@@ -681,6 +685,8 @@ html, .main-home-filterChipsContainer * { --secondary-chip-overlap: 0px !importa
 [data-testid="your-episodes-cover"] { border-radius: calc(calc(36px * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }
 [data-testid="your-episodes-cover"] > *, [data-gl~="vos-episodes"] > * { visibility: hidden; }
 [data-testid="your-episodes-cover"]::after, [data-gl~="vos-episodes"]::after { content: ""; position: absolute; inset: 0; background: #fff; mask: var(--gl-i-signet) center / 46% no-repeat; }
+/* La même en grille : une image toute faite, remplacée par le fond de la balise */
+img[src*="/your-episodes/"] { object-position: -9999px 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7.5 3h9A2.5 2.5 0 0 1 19 5.500V20a1 1 0 0 1-1.600.8L12 16.750 6.600 20.800A1 1 0 0 1 5 20V5.500A2.500 2.500 0 0 1 7.500 3Z'/%3E%3C/svg%3E") center / 46% no-repeat, linear-gradient(147deg, oklch(from var(--gl-accent) calc(l + 0.12) c h), oklch(from var(--gl-accent) calc(l - 0.12) c h)) !important; }
 
 /* Classements */
 [data-testid="chart-category-card"] :is(a, img) { border-radius: calc(calc(17% * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }

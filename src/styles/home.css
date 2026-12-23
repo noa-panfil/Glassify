@@ -102,3 +102,7 @@ html, .main-home-filterChipsContainer * { --secondary-chip-overlap: 0px !importa
 .main-card-cardContainer [data-encore-id="cardTitle"], .main-card-cardContainer [data-encore-id="cardTitle"] * { opacity: 1 !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; display: block; font-size: 15.5px; line-height: 23px; font-weight: 600; color: var(--gl-texte) !important; max-width: 100%; }
 .main-card-cardContainer [data-encore-id="cardSubtitle"], .main-card-cardContainer [data-encore-id="cardSubtitle"] * { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px !important; line-height: 20px !important; font-weight: 500; color: var(--gl-texte-2) !important; }
 .main-card-cardContainer [data-encore-id="cardSubtitle"], .main-card-cardContainer [data-encore-id="cardSubtitle"] > span, .main-card-cardContainer [data-encore-id="cardSubtitle"] > span > div { display: block; margin: 0; padding: 0; }
+
+/* Grandes cartes à aperçu, derrière « Abonné » et « Podcasts » */
+.main-gridContainer-homepageContent [data-encore-id="box"] { border-radius: 28px; corner-shape: var(--gl-coins); }
+#main-view .main-gridContainer-homepageContent [data-encore-id="box"] h2 { font-size: 20px !important; line-height: 26px !important; }
