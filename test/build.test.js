@@ -62,3 +62,14 @@ test("le logo de Spotify n'est pas copié dans le thème", () => {
     for (const [name, content] of Object.entries(files)) assert.ok(!String(content).includes(trace), `logo trouvé dans ${name}`);
   }
 });
+
+test("les fichiers cités par manifest.json et les README existent", () => {
+  const root = path.join(__dirname, "..");
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  const cited = [manifest.preview, manifest.readme, manifest.usercss, manifest.schemes, ...manifest.include.map((url) => url.split("/Glassify/").slice(1).join("/Glassify/"))];
+  for (const name of ["README.md", "README.fr.md"]) {
+    const text = fs.readFileSync(path.join(root, name), "utf8");
+    cited.push(...[...text.matchAll(/\]\((?!https?:|#)([^)]+)\)/g)].map((m) => m[1]));
+  }
+  for (const file of cited) assert.ok(fs.existsSync(path.join(root, file)), file);
+});

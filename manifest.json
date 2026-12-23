@@ -1,0 +1,11 @@
+{
+  "name": "Glassify",
+  "description": "A frosted-glass interface for Spotify, tinted by the cover of the current track. Four themes and a built-in settings panel.",
+  "preview": "docs/artiste.webp",
+  "readme": "README.md",
+  "usercss": "dist/Glassify/user.css",
+  "schemes": "dist/Glassify/color.ini",
+  "include": ["https://noa-panfil.github.io/Glassify/dist/Glassify/theme.js"],
+  "authors": [{ "name": "noa_pnfl", "url": "https://github.com/noa-panfil" }],
+  "tags": ["glass", "blur", "dark", "light"]
+}
