@@ -398,7 +398,26 @@
       clearTimeout(finLecture); finLecture = setTimeout(() => poser(racine, "gl-lecture-libre", false), 3500);
     };
     document.addEventListener("wheel", lireParoles, { passive: true });
-    menage.push(() => { document.removeEventListener("wheel", lireParoles); clearTimeout(finLecture); });
+
+    // Plein écran : les commandes s'effacent quand la souris ne bouge plus
+    const DELAI_INACTIF = 2600;
+    let finActivite = 0, derniereSouris = "";
+    const bouger = e => {
+      if (!racine.classList.contains("fullscreen")) { if (finActivite) { clearTimeout(finActivite); finActivite = 0; poser(racine, "gl-inactif", false); } return; }
+      // Chromium renvoie un mouvement immobile quand la page change sous la souris
+      if (e?.type === "mousemove") { const ici = e.screenX + "," + e.screenY; if (ici === derniereSouris) return; derniereSouris = ici; }
+      poser(racine, "gl-inactif", false);
+      clearTimeout(finActivite);
+      finActivite = setTimeout(() => { if (!document.querySelector('[role="menu"], dialog[open], .playback-progressbar:active')) poser(racine, "gl-inactif", true); else bouger(); }, DELAI_INACTIF);
+    };
+    const GESTES = ["mousemove", "mousedown", "keydown", "wheel"];
+    GESTES.forEach(g => document.addEventListener(g, bouger, { passive: true, capture: true }));
+    const guetteurEcran = new MutationObserver(() => { if (racine.classList.contains("fullscreen") !== !!finActivite) bouger(); });
+    guetteurEcran.observe(racine, { attributes: true, attributeFilter: ["class"] });
+    menage.push(() => {
+      document.removeEventListener("wheel", lireParoles); GESTES.forEach(g => document.removeEventListener(g, bouger, { capture: true }));
+      guetteurEcran.disconnect(); clearTimeout(finLecture); clearTimeout(finActivite);
+    });
 
     // ---- Mesures : refaites seulement quand la taille ou le contenu change, jamais pendant un survol ou un défilement
     let nomMesure = "", texteSuivi = null, zoneSuivie = null;

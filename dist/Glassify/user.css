@@ -753,6 +753,17 @@ html[data-gl-vue="autre"] .Root__cinema-view .main-actionBar-ActionBarContainer 
   .Root__cinema-view [data-gl~="colonne"] { margin-inline: 8vw !important; }
 }
 
+/* Plein écran */
+html.fullscreen #gl-titre { display: none; }
+html.fullscreen .Root__cinema-view > div:first-child { translate: 0 30px; }
+html.fullscreen :is(.Root__now-playing-bar, .Root__cinema-view > div:first-child) { transition: opacity calc(420ms * var(--gl-duree)), transform calc(520ms * var(--gl-duree)) var(--gl-ressort); }
+html.fullscreen #gl-cine { transition: transform calc(700ms * var(--gl-duree)) var(--gl-ressort); }
+html.fullscreen.gl-inactif, html.fullscreen.gl-inactif * { cursor: none !important; }
+html.fullscreen.gl-inactif .Root__now-playing-bar { opacity: 0; transform: translateY(40px); }
+html.fullscreen.gl-inactif .Root__cinema-view > div:first-child { opacity: 0; transform: translateY(-20px); }
+html.fullscreen.gl-inactif .Root__cinema-view .over-cinema-scroll > div { opacity: 0; }
+html.fullscreen.gl-inactif #gl-cine { transform: translateY(34px); }
+
 /* ---------- Menus et bulles ---------- */
 .main-notificationBubble-NotificationBubble, .notistack-Snackbar .encore-light-theme { background: var(--gl-menu) !important; color: var(--gl-texte) !important; border-radius: calc(22px * var(--gl-courbe)) !important; backdrop-filter: blur(var(--gl-flou)) saturate(var(--gl-saturation)); box-shadow: var(--gl-reflets), 0 14px 40px rgb(0 0 0 / 0.30) !important; font-size: 14px; font-weight: 600; padding: 11px 18px !important; }
 .notistack-Snackbar .encore-light-theme * { color: var(--gl-texte) !important; font-size: 14px; }

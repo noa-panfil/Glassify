@@ -50,3 +50,14 @@ html[data-gl-vue="autre"] .Root__cinema-view .main-actionBar-ActionBarContainer 
   html[data-gl-vue="paroles"] #gl-cine { display: none; }
   .Root__cinema-view [data-gl~="colonne"] { margin-inline: 8vw !important; }
 }
+
+/* Plein écran */
+html.fullscreen #gl-titre { display: none; }
+html.fullscreen .Root__cinema-view > div:first-child { translate: 0 30px; }
+html.fullscreen :is(.Root__now-playing-bar, .Root__cinema-view > div:first-child) { transition: opacity 420ms, transform 520ms var(--gl-ressort); }
+html.fullscreen #gl-cine { transition: transform 700ms var(--gl-ressort); }
+html.fullscreen.gl-inactif, html.fullscreen.gl-inactif * { cursor: none !important; }
+html.fullscreen.gl-inactif .Root__now-playing-bar { opacity: 0; transform: translateY(40px); }
+html.fullscreen.gl-inactif .Root__cinema-view > div:first-child { opacity: 0; transform: translateY(-20px); }
+html.fullscreen.gl-inactif .Root__cinema-view .over-cinema-scroll > div { opacity: 0; }
+html.fullscreen.gl-inactif #gl-cine { transform: translateY(34px); }
