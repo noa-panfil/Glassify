@@ -100,11 +100,14 @@ tailleBarre.observe(panneau);
 menage.push(() => { barre.removeEventListener("pointerdown", appui, true); barre.removeEventListener("scroll", suivreListe, { capture: true }); tailleBarre.disconnect(); clearTimeout(effacement); clearTimeout(finAttente); });
 
 // Bibliothèque : Spotify fond toute la fenêtre, barre comprise, ce qui la dédouble et fige la bulle.
-// On passe directement à la page ; sidebar.css la fait apparaître. Ses autres fondus ne changent pas.
+// On passe directement à la page ; sidebar.css la fait apparaître.
+// Plein écran et paroles : même fondu, qui fige l'image pendant que Windows agrandit la fenêtre. lyrics.css a sa propre arrivée.
+// Les autres fondus de Spotify ne changent pas.
+const FONDUS_PASSES = ["cinema-library", "cinema-npv"];
 if (document.startViewTransition) {
   const origine = document.startViewTransition;
   document.startViewTransition = function (action) {
-    if (racine.getAttribute("data-transition") !== "cinema-library") return origine.apply(document, arguments);
+    if (!FONDUS_PASSES.includes(racine.getAttribute("data-transition"))) return origine.apply(document, arguments);
     const fait = Promise.resolve(action());
     return { ready: fait, finished: fait, updateCallbackDone: fait, skipTransition() {} };
   };
