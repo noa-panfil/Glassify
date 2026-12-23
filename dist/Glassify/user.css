@@ -606,7 +606,7 @@ html.gl-paroles .Root__top-container > :is(#global-nav-bar, #Desktop_LeftSidebar
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; } }
 
 /* Menu du profil : sans le fil d'actualités, qui arrivait après coup et changeait la taille du menu */
-html[data-gl-menu="profil"] #context-menu :is([data-encore-id="menuSection"], [data-encore-id="menuDivider"], [data-encore-id="menuDivider"] + :last-child) { display: none !important; }
+[data-gl-menu="profil"] :is([data-encore-id="menuSection"], [data-encore-id="menuDivider"], [data-encore-id="menuDivider"] + :last-child) { display: none !important; }
 
 
 /* ---------- Icônes de rust-glass (MIT) ---------- */

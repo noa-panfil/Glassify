@@ -1,11 +1,21 @@
-// ---- Menu du profil : signalé dès le clic, avant son affichage, pour que le CSS masque le fil d'actualités sans saut
-const signalerProfil = e => {
-  if (e.target.closest?.(".main-userWidget-box")) racine.setAttribute("data-gl-menu", "profil");
-  else if (!e.target.closest?.("#context-menu")) racine.removeAttribute("data-gl-menu");
+// ---- Menu du profil : le menu est marqué dès sa création, avant son affichage, et le reste jusqu'à sa fermeture.
+// Le CSS masque alors le fil d'actualités sans dépendre des clics.
+const reconnaitreProfil = calque => {
+  const bouton = $(".main-userWidget-box");
+  const menu = calque.querySelector('[role="menu"]');
+  if (!bouton || !menu) return false;
+  const nom = menu.getAttribute("aria-label");
+  if (nom ? nom === bouton.getAttribute("aria-label") : bouton.getAttribute("aria-expanded") === "true") calque.setAttribute("data-gl-menu", "profil");
+  return true;
 };
-// Un attribut : Spotify réécrit parfois les classes de <html> pendant que le menu est ouvert
-menage.push(() => racine.removeAttribute("data-gl-menu"));
-for (const type of ["click", "contextmenu"]) {
-  document.addEventListener(type, signalerProfil, true);
-  menage.push(() => document.removeEventListener(type, signalerProfil, true));
-}
+const suivreCalque = calque => {
+  if (!calque.matches?.("[data-tippy-root]") || reconnaitreProfil(calque)) return;
+  if (calque.querySelector('[role="tooltip"]')) return;
+  // Contenu pas encore là : on attend le menu, puis on s'arrête
+  const attenteMenu = new MutationObserver(() => { if (!calque.isConnected || reconnaitreProfil(calque)) attenteMenu.disconnect(); });
+  attenteMenu.observe(calque, { childList: true, subtree: true });
+};
+const guetteurMenus = new MutationObserver(liste => liste.forEach(m => m.addedNodes.forEach(suivreCalque)));
+guetteurMenus.observe(document.body, { childList: true });
+menage.push(() => guetteurMenus.disconnect());
+document.querySelectorAll("body > [data-tippy-root]").forEach(suivreCalque);
