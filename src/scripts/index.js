@@ -49,13 +49,15 @@
 
     // @include artist-portrait.js
 
+    // @include cinema.js
+
     // @include measures.js
 
     // @include markers.js
 
     // @include observer.js
 
-    window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee", "gl-paroles"); delete window.__glassify; } };
+    window.__glassify = { arreter() { menage.splice(0).forEach(f => { try { f?.(); } catch {} }); racine.classList.remove("gl-agrandie", "gl-repliee", "gl-paroles", "gl-inactif", "gl-lecture-libre"); delete window.__glassify; } };
     Spicetify.showNotification(t.pret);
   }
 })();

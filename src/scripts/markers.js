@@ -18,6 +18,7 @@ const MARQUES = [
   ["date", '.main-entityHeader-metaData [data-testid="release-date"]', e => e.closest(".main-entityHeader-metaData")],
   ["badge", '.main-entityHeader-headerText span > [data-encore-id="verifiedBadge"]', parent],
   ["actions", "div > .main-actionBar-ActionBarContainer", parent],
+  ["colonne", ".Root__cinema-view .lyrics-lyricsContent-text", e => parent(parent(parent(e)))],
   ["ouvert", ".Root__right-sidebar > .Root__right-sidebar-expanded", parent],
 ];
 
