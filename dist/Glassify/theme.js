@@ -621,10 +621,10 @@
       if (artisteCine.textContent !== artistes) artisteCine.textContent = artistes;
       if (url === imageCine) return;
       imageCine = url;
-      const anciennes = [...cadreCine.children];
       const image = creer("img", { src: url, alt: "" });
       const montrer = () => {
         if (url !== imageCine) return;
+        const anciennes = [...cadreCine.children];
         cadreCine.append(image);
         const retirer = () => anciennes.forEach(e => e.remove());
         if (!anciennes.length || calme.matches || choix.vitesse === "aucune") return retirer();
@@ -656,17 +656,40 @@
       });
     }
 
+    // La pochette est prête avant l'ouverture : rien à télécharger au moment du clic
+    Spicetify.Player.addEventListener("songchange", remplirCine);
+    menage.push(() => Spicetify.Player.removeEventListener("songchange", remplirCine));
+    remplirCine();
+
+    // Vue affichée par Spotify. Ses boutons du haut la donnent ; ils manquent pour les podcasts et les clips.
+    // Chercher la pochette ne suffit pas : sans mouvement de souris, Spotify en ajoute une petite sur la photo de l'artiste.
+    function vueSpotify(zone) {
+      const bouton = zone.querySelector('[role="radiogroup"] [role="radio"][aria-checked="true"]')?.value;
+      if (bouton) return bouton === "artwork" ? "pochette" : "autre";
+      const cle = imageCine.slice(-24);
+      const grande = cle && [...zone.querySelectorAll(".main-actionBar-ActionBarContainer > div > div:first-child img")].some(i => i.src.endsWith(cle) && i.clientWidth > 120);
+      return grande ? "pochette" : "autre";
+    }
+
+    // Au changement de titre, Spotify montre la pochette le temps de charger la photo ou les paroles : on patiente avant de la suivre
+    const PATIENCE = 1500;
+    let titreVu = "", vueAvant = "", finPatience = 0, rappelCine = 0;
     function actualiserCinema() {
       const zone = $(".Root__cinema-view");
       let vue = "";
       if (zone) {
         remplirCine();
+        const uri = Spicetify.Player.data?.item?.uri || "";
+        if (uri !== titreVu) {
+          if (titreVu && /autre|paroles|attente/.test(vueAvant)) { finPatience = performance.now() + PATIENCE; clearTimeout(rappelCine); rappelCine = setTimeout(planifier, PATIENCE + 20); }
+          titreVu = uri;
+        }
         const lignes = [...zone.querySelectorAll(".lyrics-lyricsContent-text")].map(e => e.parentElement);
-        const cle = imageCine.slice(-24);
         if (lignes.length) { vue = "paroles"; marquerLignes(lignes); }
-        else if (cle && [...zone.querySelectorAll(".main-actionBar-ActionBarContainer > div > div:first-child img")].some(i => i.src.endsWith(cle))) vue = "pochette";
-        else vue = "autre";
-      }
+        else vue = vueSpotify(zone);
+        if (vue === "pochette" && performance.now() < finPatience) vue = "attente";
+      } else { titreVu = ""; finPatience = 0; }
+      vueAvant = vue;
       if ((racine.getAttribute("data-gl-vue") || "") !== vue) vue ? racine.setAttribute("data-gl-vue", vue) : racine.removeAttribute("data-gl-vue");
     }
     menage.push(() => racine.removeAttribute("data-gl-vue"));
@@ -697,7 +720,7 @@
     guetteurEcran.observe(racine, { attributes: true, attributeFilter: ["class"] });
     menage.push(() => {
       document.removeEventListener("wheel", lireParoles); GESTES.forEach(g => document.removeEventListener(g, bouger, { capture: true }));
-      guetteurEcran.disconnect(); clearTimeout(finLecture); clearTimeout(finActivite);
+      guetteurEcran.disconnect(); clearTimeout(rappelCine); clearTimeout(finLecture); clearTimeout(finActivite);
     });
 
     // ---- Mesures : refaites seulement quand la taille ou le contenu change, jamais pendant un survol ou un défilement
