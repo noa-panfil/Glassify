@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { build } = require("../scripts/build.js");
+const icons = require("../src/icons/icons.json");
 
 const files = build();
 const css = files["user.css"].replace(/\/\*[\s\S]*?\*\//g, "");
@@ -41,4 +42,11 @@ test("dist/ correspond aux sources", () => {
     const built = fs.readFileSync(path.join(__dirname, "../dist/Glassify", name), "utf8");
     assert.equal(built, content, `${name} est périmé : lance « npm run build »`);
   }
+});
+
+test("chaque icône des menus du clic droit existe", () => {
+  const source = fs.readFileSync(path.join(__dirname, "../src/scripts/menu-icons.js"), "utf8");
+  const names = [...source.matchAll(/^  ([A-Z]\w+): \[/gm)].map(([, name]) => name);
+  assert.ok(names.length > 10);
+  for (const name of [...names, "Info"]) assert.ok(icons[name], name);
 });

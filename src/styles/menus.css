@@ -18,6 +18,11 @@
 [data-gl-menu="profil"] :is([data-gl-entree="essais"], [data-gl-entree="accueil"]) > :first-child > svg { width: 18px !important; height: 18px !important; background: currentColor; mask: var(--gl-i) center / contain no-repeat; }
 [data-gl-menu="profil"] :is([data-gl-entree="essais"], [data-gl-entree="accueil"]) > :first-child > svg > * { display: none; }
 
+/* Menus du clic droit : icônes des lignes laissées vides, posées par src/scripts/menu-icons.js.
+   Le dessin a une marge que ceux de Spotify n'ont pas : 19 px donnent la même taille à l'œil. */
+[data-gl-icone] > :first-child:empty { height: 16px; overflow: visible; }
+[data-gl-icone] > :first-child:empty::before { content: ""; display: block; width: 19px; height: 19px; margin: -1.5px; background: var(--gl-texte-2); mask: var(--gl-i) center / contain no-repeat; }
+
 /* Sous-menus : Spotify place la recherche et la liste dans un cadre à part (popover).
    Le verre est sur ce cadre, la liste à l'intérieur reste transparente. */
 [data-encore-id="popover"] { border: 0 !important; }
