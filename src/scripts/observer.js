@@ -3,8 +3,10 @@ const poser = (e, classe, etat) => { if (e && e.classList.contains(classe) !== e
 function actualiser() {
   const chemin = History.location.pathname;
   const ouverte = !$(".main-yourLibraryX-collapseButton button") && boutonsBiblio().length > 1;
+  const fermee = agrandie() && !ouverte;
   poser(racine, "gl-agrandie", ouverte);
-  poser(racine, "gl-repliee", !ouverte && parseFloat(barre.style.getPropertyValue("--left-sidebar-width")) <= 80);
+  if (fermee) replierApresBiblio();
+  poser(racine, "gl-repliee", garderPetite || (!ouverte && barrePetite()));
   poser(racine, "gl-paroles", !!$(".Root__top-container > .Root__cinema-view"));
   placerBulle();
   const controles = $(".main-nowPlayingBar-extraControls");

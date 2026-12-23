@@ -340,7 +340,7 @@ html:not(.gl-agrandie) .main-yourLibraryX-listItem[aria-selected="true"] [data-e
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRowTitle"] ~ div { display: none; }
 
 /* Barre repliée : icônes seules */
-html.gl-repliee #gl-panneau :is(h1, #gl-epingles, .gl-lien span:not(.gl-icone)) { display: none; }
+html.gl-repliee #gl-panneau :is(h1, #gl-epingles, .gl-lien span:not(.gl-icone), .gl-ligne span:not(.gl-icone)) { display: none; }
 html.gl-repliee #gl-plier { right: 18px; rotate: 180deg; }
 html.gl-repliee .gl-lien .gl-icone { margin: 0 auto; }
 html.gl-repliee:not(.gl-agrandie) .main-yourLibraryX-header { right: 5px; }

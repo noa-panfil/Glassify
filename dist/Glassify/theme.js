@@ -216,20 +216,27 @@
     const boutonPlier = () => $(".main-yourLibraryX-collapseButton button");
     // Barre repliée, Spotify n'a pas de bouton pour agrandir la bibliothèque : le dernier serait "Créer"
     const basculerBiblio = () => { const b = boutonsBiblio(); if (b.length > 1) b.at(-1).click(); };
-    const quand = (pret, action, essais = 60) => { if (pret()) action(); else if (essais) requestAnimationFrame(() => quand(pret, action, essais - 1)); };
-    let replierApres = false;
+    const quand = (pret, action, echec, essais = 60) => { if (pret()) action(); else if (essais) requestAnimationFrame(() => quand(pret, action, echec, essais - 1)); else echec(); };
+    // Spotify doit déplier la barre pour ouvrir la bibliothèque : Glassify la garde petite à l'écran, et la replie vraiment à la sortie
+    let garderPetite = false;
+    const lacherPetite = () => { garderPetite = false; planifier(); };
     function ouvrirBiblio() {
       if (agrandie()) return;
       const ouvrir = () => { copierListe(); basculerBiblio(); };
-      replierApres = racine.classList.contains("gl-repliee");
-      if (!replierApres) return ouvrir();
+      garderPetite = racine.classList.contains("gl-repliee");
+      if (!garderPetite) return ouvrir();
       boutonPlier()?.click();
-      quand(() => boutonsBiblio().length > 1, ouvrir);
+      quand(() => boutonsBiblio().length > 1, ouvrir, lacherPetite);
     }
-    function fermerBiblio() {
-      if (!agrandie()) return;
-      basculerBiblio();
-      if (replierApres) { replierApres = false; quand(boutonPlier, () => boutonPlier().click()); }
+    const fermerBiblio = () => { if (agrandie()) basculerBiblio(); };
+    const barrePetite = () => parseFloat(barre.style.getPropertyValue("--left-sidebar-width")) <= 80;
+    // Appelé dès que la bibliothèque se ferme, par un bouton de Glassify ou de Spotify
+    function replierApresBiblio() {
+      if (garderPetite) quand(boutonPlier, () => { if (!barrePetite()) boutonPlier().click(); quand(barrePetite, lacherPetite, lacherPetite); }, lacherPetite);
+    }
+    function plierBarre() {
+      if (!agrandie()) return boutonPlier()?.click();
+      garderPetite = !garderPetite; planifier();
     }
     const LIENS = [
       ["Home", t.accueil, () => aller("/"), c => c === "/"],
@@ -247,7 +254,7 @@
     const boutons = LIENS.map(lien);
     const reglages = Object.assign(lien(["Gear", t.reglages, () => aller("/preferences")]), { id: "gl-reglages" });
     const copie = creer("div", { id: "gl-copie" });
-    const plier = creer("button", { id: "gl-plier", title: t.plier, onclick: () => boutonPlier()?.click() }, icone("ChevronLeft"));
+    const plier = creer("button", { id: "gl-plier", title: t.plier, onclick: plierBarre }, icone("ChevronLeft"));
     const panneau = creer("div", { id: "gl-panneau" }, creer("h1", { textContent: t.biblio }), plier, ...boutons, creer("div", { id: "gl-trait" }), creer("div", { id: "gl-epingles", textContent: t.epingles }), copie, reglages);
     barre.prepend(panneau); menage.push(() => panneau.remove());
 
@@ -754,8 +761,10 @@
     function actualiser() {
       const chemin = History.location.pathname;
       const ouverte = !$(".main-yourLibraryX-collapseButton button") && boutonsBiblio().length > 1;
+      const fermee = agrandie() && !ouverte;
       poser(racine, "gl-agrandie", ouverte);
-      poser(racine, "gl-repliee", !ouverte && parseFloat(barre.style.getPropertyValue("--left-sidebar-width")) <= 80);
+      if (fermee) replierApresBiblio();
+      poser(racine, "gl-repliee", garderPetite || (!ouverte && barrePetite()));
       poser(racine, "gl-paroles", !!$(".Root__top-container > .Root__cinema-view"));
       placerBulle();
       const controles = $(".main-nowPlayingBar-extraControls");
