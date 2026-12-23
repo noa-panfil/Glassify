@@ -49,6 +49,8 @@
 
     // @include profile-menu.js
 
+    // @include menu-placement.js
+
     // @include artist-portrait.js
 
     // @include cinema.js

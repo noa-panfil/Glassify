@@ -1,8 +1,8 @@
 /* ---------- Menus et bulles ---------- */
 .main-notificationBubble-NotificationBubble, .notistack-Snackbar .encore-light-theme { background: var(--gl-menu) !important; color: var(--gl-texte) !important; border-radius: 22px !important; backdrop-filter: blur(var(--gl-flou)) saturate(var(--gl-saturation)); box-shadow: var(--gl-reflets), 0 14px 40px rgb(0 0 0 / 0.30) !important; font-size: 14px; font-weight: 600; padding: 11px 18px !important; }
 .notistack-Snackbar .encore-light-theme * { color: var(--gl-texte) !important; font-size: 14px; }
-:is(.main-contextMenu-menu, [data-encore-id="menu"]) { padding: 10px !important; border-radius: 22px !important; corner-shape: var(--gl-coins); background: var(--gl-menu) !important; backdrop-filter: blur(var(--gl-flou)) saturate(var(--gl-saturation)); box-shadow: var(--gl-reflets), 0 14px 40px rgb(0 0 0 / 0.30) !important; }
-:is(.main-contextMenu-menuItemButton, [data-encore-id="menuRow"]) { min-height: 38px; height: 38px; border-radius: 12px !important; corner-shape: var(--gl-coins); font-size: 14.5px !important; font-weight: 500 !important; color: var(--gl-texte) !important; background: none !important; padding-inline: 11px !important; }
+:is(.main-contextMenu-menu, [data-encore-id="menu"], [data-encore-id="popover"]) { padding: 10px !important; border-radius: 22px !important; corner-shape: var(--gl-coins); background: var(--gl-menu) !important; backdrop-filter: blur(var(--gl-flou)) saturate(var(--gl-saturation)); box-shadow: var(--gl-reflets), 0 14px 40px rgb(0 0 0 / 0.30) !important; }
+:is(.main-contextMenu-menuItemButton, [data-encore-id="menuRow"]) { min-height: 38px; height: auto; border-radius: 12px !important; corner-shape: var(--gl-coins); font-size: 14.5px !important; font-weight: 500 !important; color: var(--gl-texte) !important; background: none !important; padding-inline: 11px !important; }
 :is(.main-contextMenu-menuItemButton, [data-encore-id="menuRow"]) :is(span, p) { font-size: 14.5px; font-weight: 500; }
 :is(.main-contextMenu-menuItemButton, [data-encore-id="menuRow"]):is(:hover, :focus, [aria-expanded="true"]) { background: rgb(var(--gl-lumiere) / 0.105) !important; box-shadow: inset 0 0 0 1px rgb(var(--gl-lumiere) / 0.075); }
 :is(.main-contextMenu-menuItemButton, [data-encore-id="menuRow"]) svg { color: var(--gl-texte-2); }
@@ -11,3 +11,25 @@
 
 /* Menu du profil : sans le fil d'actualités, qui arrivait après coup et changeait la taille du menu */
 [data-gl-menu="profil"] :is([data-encore-id="menuSection"], [data-encore-id="menuDivider"], [data-encore-id="menuDivider"] + :last-child) { display: none !important; }
+
+/* Sous-menus : Spotify place la recherche et la liste dans un cadre à part (popover).
+   Le verre est sur ce cadre, la liste à l'intérieur reste transparente. */
+[data-encore-id="popover"] { border: 0 !important; }
+[data-encore-id="popover"] [data-encore-id="menu"] { padding: 0 !important; border-radius: 12px !important; background: none !important; backdrop-filter: none; box-shadow: none !important; }
+[data-encore-id="popover"] .x-filterBox-filterInputContainer { margin-bottom: 8px; }
+[data-encore-id="popover"] .x-filterBox-filterInput { height: 36px; border-radius: 12px !important; corner-shape: var(--gl-coins); background: rgb(var(--gl-lumiere) / 0.08) !important; box-shadow: inset 0 0 0 1px rgb(var(--gl-lumiere) / 0.07); color: var(--gl-texte) !important; font-size: 14px; }
+[data-encore-id="popover"] .x-filterBox-filterInput::placeholder { color: var(--gl-texte-2); }
+[data-encore-id="popover"] .x-filterBox-searchIcon { color: var(--gl-texte-2) !important; }
+
+[data-encore-id="popover"] [data-encore-id="menuDivider"]:last-child { display: none; }
+
+/* Longues listes : barre fine sans flèches, et bords fondus seulement là où il reste à défiler */
+@property --gl-fondu-haut { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --gl-fondu-bas { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes gl-defile { 0% { --gl-fondu-haut: 0px; --gl-fondu-bas: 34px; } 8%, 92% { --gl-fondu-haut: 34px; --gl-fondu-bas: 34px; } 100% { --gl-fondu-haut: 34px; --gl-fondu-bas: 0px; } }
+[data-encore-id="menu"] { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+[data-encore-id="menu"]::-webkit-scrollbar { width: 6px; }
+[data-encore-id="menu"]::-webkit-scrollbar-button { display: none; }
+[data-encore-id="menu"]::-webkit-scrollbar-track { background: none; }
+[data-encore-id="menu"]::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(var(--gl-lumiere) / 0.25); }
+[data-encore-id="popover"] [data-encore-id="menu"] { mask-image: linear-gradient(transparent, #000 var(--gl-fondu-haut), #000 calc(100% - var(--gl-fondu-bas)), transparent); animation: gl-defile linear both; animation-timeline: scroll(self); }
