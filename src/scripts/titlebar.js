@@ -12,7 +12,10 @@ if (logo) { racine.classList.add("gl-avec-logo"); menage.push(() => racine.class
 const grille = $("#global-nav-bar").parentElement;
 const fenetre = FocusMainWindowAPI?._windowStateClient;
 const titre = ajouter(grille, creer("div", { id: "gl-titre" }, boutonLogo));
-if (fenetre?.setWindowState && fenetre?.closeWindow && NativeAPI?.setWindowButtonsVisibility) {
+// Sous macOS et Linux, la fenêtre garde les boutons du système : les pastilles sont réservées à Windows
+const surMac = racine.classList.contains("spotify__os--is-macos");
+if (surMac) { racine.classList.add("gl-mac"); menage.push(() => racine.classList.remove("gl-mac")); }
+if (racine.classList.contains("spotify__os--is-windows") && fenetre?.setWindowState && fenetre?.closeWindow && NativeAPI?.setWindowButtonsVisibility) {
   const NORMALE = 1, AGRANDIE = 2, REDUITE = 3;
   const pastille = (couleur, nom, texte, action) => { const b = creer("button", { title: texte, onclick: action }); b.setAttribute("aria-label", texte); b.style.setProperty("--c", couleur); b.style.setProperty("--i", `var(--gl-i-${nom})`); return b; };
   const basculer = async () => { const { state } = await fenetre.getWindowState({}); await fenetre.setWindowState({ state: state === AGRANDIE ? NORMALE : AGRANDIE }); };

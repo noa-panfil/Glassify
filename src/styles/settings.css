@@ -30,5 +30,5 @@
   --gl-voir-mini-lecteur: grid;
   --gl-voir-apercu-artiste: none;
 
-  --gl-police: "Inter", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", sans-serif;
+  --gl-police: "Inter", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 }
