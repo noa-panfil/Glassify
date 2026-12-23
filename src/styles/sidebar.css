@@ -69,11 +69,11 @@ html.gl-repliee:not(.gl-agrandie) .main-yourLibraryX-header { right: 5px; }
 
 /* Bibliothèque agrandie : elle devient une page, le panneau reste à gauche */
 html.gl-agrandie #Desktop_LeftSidebar_Id { grid-area: left-sidebar / left-sidebar / main-view / main-view !important; }
-html.gl-agrandie .main-navBar-mainNav { left: calc(var(--gl-largeur) + 24px); right: 26px; top: 85px; bottom: 0; width: auto; }
+html.gl-agrandie .main-navBar-mainNav { --gl-marge: 22px; left: calc(var(--gl-largeur) + 24px - var(--gl-marge)); right: calc(26px - var(--gl-marge)); top: 85px; bottom: 0; width: auto; }
 html.gl-agrandie .main-navBar-mainNav { animation: gl-biblio 240ms var(--gl-ressort); }
 @keyframes gl-biblio { from { opacity: 0; translate: 0 10px; } }
 html.gl-agrandie #main-view { opacity: 0; pointer-events: none; }
-html.gl-agrandie .main-yourLibraryX-header, html.gl-agrandie .main-yourLibraryX-filterArea, html.gl-agrandie .main-yourLibraryX-rootListHeader { padding-inline: 0 !important; background: none !important; box-shadow: none !important; }
+html.gl-agrandie .main-yourLibraryX-header, html.gl-agrandie .main-yourLibraryX-filterArea, html.gl-agrandie .main-yourLibraryX-rootListHeader { padding-inline: var(--gl-marge) !important; background: none !important; box-shadow: none !important; }
 html.gl-agrandie .main-yourLibraryX-header { padding-block: 2px 8px !important; }
 html.gl-agrandie .main-yourLibraryX-filterArea { margin-inline: 0 !important; }
 html.gl-agrandie .main-yourLibraryX-headerContent > div:last-child > button:first-child { height: 36px; padding-inline: 16px !important; border-radius: 18px; border: 1px solid rgb(var(--gl-lumiere) / 0.13) !important; background: linear-gradient(174deg, rgb(var(--gl-lumiere) / 0.13), rgb(var(--gl-lumiere) / 0.065)) !important; color: var(--gl-texte) !important; }
@@ -82,7 +82,9 @@ html.gl-agrandie .main-cardImage-imageWrapper.main-cardImage-circular { backgrou
 html.gl-agrandie .main-yourLibraryX-libraryFilter { padding-inline: 0 !important; }
 html.gl-agrandie .main-yourLibraryX-header h1 { font-size: 33px; font-weight: 700; line-height: 48px; }
 html.gl-agrandie .main-yourLibraryX-libraryItemContainer { mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 36px), transparent); }
-html.gl-agrandie .main-yourLibraryX-libraryRootlist { padding-inline: 0 !important; }
+/* Marge intérieure et clip-margin : la place de l'ombre des pochettes */
+html.gl-agrandie .main-yourLibraryX-libraryRootlist { padding-inline: var(--gl-marge) !important; }
+html.gl-agrandie .main-yourLibraryX-libraryRootlist [data-encore-id="card"] { overflow-clip-margin: 24px; }
 #gl-copie { position: absolute; left: 11px; right: 11px; top: 403px; bottom: 57px; overflow: hidden; display: none; mask-image: linear-gradient(transparent, #000 7px, #000 calc(100% - 20px), transparent); }
 html.gl-agrandie #gl-copie { display: block; }
 .gl-ligne { display: flex !important; align-items: center; gap: 10px; width: 100%; height: 46px; margin-bottom: 2px; padding: 0 6px !important; border-radius: 13px; corner-shape: var(--gl-coins); font-size: 14px !important; font-weight: 500 !important; color: var(--gl-texte-2) !important; text-align: start; }

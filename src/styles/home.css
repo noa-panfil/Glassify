@@ -46,6 +46,10 @@
 .main-card-cardContainer, .main-card-cardContainer > div { min-width: 0; }
 .main-card-cardContainer [class*="card__main"], .main-card-cardContainer [class*="card__column"] { width: 100%; min-width: 0; max-width: 100%; }
 [data-testid="component-shelf"] .search-searchCategory-contentArea { overflow: visible !important; }
+/* Ombre des pochettes (22 px) : Spotify la coupait net à 9 px. Les rangées lui laissent la place, sans rien déplacer ; un fondu adoucit les bords */
+[data-testid="component-shelf"] .search-searchCategory-categoryGrid { padding: 24px 9px 0 !important; margin: -24px -9px 0 !important; scroll-padding-inline: 9px !important; mask-image: linear-gradient(90deg, transparent, #000 9px, #000 calc(100% - 9px), transparent); }
+[data-testid="component-shelf"] .search-searchCategory-categoryGrid > div > div { overflow-clip-margin: 24px; }
+[data-testid="component-shelf"] .search-searchCategory-categoryGrid > div > div > div { overflow: visible !important; }
 
 [data-testid="component-shelf"] .search-searchCategory-categoryGrid > div > div > div, [data-testid="component-shelf"] .search-searchCategory-categoryGrid [data-gl~="porte-carte"], [data-testid="component-shelf"] .search-searchCategory-categoryGrid .main-card-cardContainer,
 [data-testid="component-shelf"] .main-card-imageContainer, [data-testid="component-shelf"] .main-card-imageContainer .main-cardImage-imageWrapper { width: 100% !important; box-sizing: border-box; }

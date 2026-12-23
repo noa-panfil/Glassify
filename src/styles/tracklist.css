@@ -19,7 +19,7 @@
 /* Page artiste : la liste prend toute la largeur, même sur grand écran */
 [data-testid="artist-page"] .main-gridContainer-gridContainer > [data-gl~="liste"] { grid-column: 1 / -1 !important; }
 /* Étagères sans flèches (artiste, album) : même nombre de cartes et même écart que sur l'accueil */
-.main-view-container .main-shelf-shelfGrid[data-gl~="grille-cartes"] { margin-inline: -9px !important; grid-template-columns: repeat(auto-fill, minmax(calc(100% / clamp(3, round(down, (var(--gl-page) - 50px) / 166px), 10) - 0.5px), 1fr)) !important; }
+.main-view-container .main-shelf-shelfGrid[data-gl~="grille-cartes"] { overflow-clip-margin: 24px; margin-inline: -9px !important; grid-template-columns: repeat(auto-fill, minmax(calc(100% / clamp(3, round(down, (var(--gl-page) - 50px) / 166px), 10) - 0.5px), 1fr)) !important; }
 
 /* Coeur et menu toujours visibles en bout de ligne */
 .main-trackList-rowSectionEnd > button { opacity: 1 !important; color: var(--gl-texte-2) !important; }
