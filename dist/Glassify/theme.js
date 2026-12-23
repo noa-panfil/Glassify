@@ -69,13 +69,39 @@
         g.imageSmoothingQuality = "high"; g.filter = "blur(3px)"; g.drawImage(fin, -8, -8, G + 16, G + 16);
         const image = URL.createObjectURL(await grand.convertToBlob());
         const couche = creer("div"); couche.style.backgroundImage = `url(${image})`; couche.dataset.image = image;
-        fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); fond.classList.add("gl-image");
-        setTimeout(() => [...fond.children].forEach(e => { if (e !== fond.lastElementChild) { URL.revokeObjectURL(e.dataset.image); e.remove(); } }), 700);
+        const anciennes = [...fond.children];
+        fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); anciennes.forEach(e => e.classList.add("gl-partie")); fond.classList.add("gl-image");
+        setTimeout(() => anciennes.forEach(e => { URL.revokeObjectURL(e.dataset.image); e.remove(); }), 1400);
       } catch (e) { console.warn("[Glassify] Pochette illisible, nouvel essai dans 5 s.", e); setTimeout(() => { if (url === pochette) pochette = ""; }, 5000); }
     }
     Spicetify.Player.addEventListener("songchange", peindre);
     menage.push(() => Spicetify.Player.removeEventListener("songchange", peindre));
     peindre();
+
+    // ---- Pochette du lecteur : l'ancienne glisse vers la gauche pendant que la nouvelle arrive
+    const calme = matchMedia("(prefers-reduced-motion: reduce)");
+    const animer = (e, etapes, ms) => calme.matches ? null : e.animate(etapes, { duration: ms, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+    function glisser(image, ancienne) {
+      const cadre = image.closest(".main-nowPlayingWidget-coverArt");
+      if (!cadre || calme.matches) return;
+      cadre.querySelectorAll(".gl-ancienne").forEach(e => e.remove());
+      const trace = creer("div", { className: "gl-ancienne" }); trace.style.backgroundImage = `url("${ancienne}")`; cadre.append(trace);
+      animer(trace, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-45%) scale(0.86)" }], 620).onfinish = () => trace.remove();
+      animer(image, [{ opacity: 0, transform: "translateX(45%) scale(0.86)" }, { opacity: 1, transform: "none" }], 620);
+      const texte = $(".main-nowPlayingWidget-trackInfo");
+      if (texte) animer(texte, [{ opacity: 0, transform: "translateX(12px)" }, { opacity: 1, transform: "none" }], 480);
+    }
+    const SELECTEUR_POCHETTE = ".main-nowPlayingWidget-coverArt img";
+    const zoneLecteur = $(".Root__now-playing-bar");
+    let affichee = $(SELECTEUR_POCHETTE)?.src || "";
+    const guetteurPochette = new MutationObserver(() => {
+      const image = $(SELECTEUR_POCHETTE), suivante = image?.src;
+      if (!suivante || suivante === affichee) return;
+      const ancienne = affichee; affichee = suivante;
+      if (ancienne) glisser(image, ancienne);
+    });
+    if (zoneLecteur) guetteurPochette.observe(zoneLecteur, { subtree: true, childList: true, attributes: true, attributeFilter: ["src"] });
+    menage.push(() => guetteurPochette.disconnect());
 
     // ---- Bandeau du haut : nom et pastilles de fenêtre
     const grille = $("#global-nav-bar").parentElement;

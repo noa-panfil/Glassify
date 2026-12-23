@@ -8,6 +8,7 @@
 .main-coverSlotCollapsed-container, .main-coverSlotCollapsed-container :is(div, button, img) { width: 64px !important; height: 64px !important; }
 .main-coverSlotCollapsed-container { flex: none; margin: 0 !important; }
 .main-nowPlayingWidget-coverArt, .main-nowPlayingWidget-coverArt :is(div, img) { border-radius: 10.9px !important; corner-shape: var(--gl-coins); box-shadow: none; }
+.gl-ancienne { position: absolute; inset: 0; background: center / cover; pointer-events: none; }
 .main-nowPlayingWidget-trackInfo { margin: 0 8px 0 13px !important; min-width: 0; flex: 0 1 auto; }
 .main-nowPlayingWidget-trackInfo { translate: 0 -2px; }
 .main-nowPlayingWidget-trackInfo :is(a, span) { font-size: 16px; line-height: 28px; font-weight: 600; color: var(--gl-texte); }
@@ -43,6 +44,11 @@
 .main-nowPlayingBar-volumeBar .playback-progressbar { --progress-bar-height: 4.25px !important; --gl-pouce-l: 22px; --gl-pouce-h: 14px; }
 .progress-bar { --bg-color: rgb(255 255 255 / 0.18) !important; --fg-color: var(--gl-texte) !important; --is-active-fg-color: var(--gl-texte) !important; }
 .playback-progressbar .progress-bar__slider { display: block !important; width: var(--gl-pouce-l); height: var(--gl-pouce-h); margin-left: 0; left: var(--progress-bar-transform); translate: calc(var(--progress-bar-transform) * -1) 0; border-radius: 99px; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.22); }
+/* Au survol, la piste et la pastille grossissent sans rien déplacer autour */
+.playback-progressbar [data-testid="progress-bar-background"] { transition: scale 180ms var(--gl-ressort); }
+.playback-progressbar .progress-bar__slider { transition: scale 180ms var(--gl-ressort); }
+.playback-progressbar:is(:hover, :focus-within) [data-testid="progress-bar-background"] { scale: 1 2; }
+.playback-progressbar:is(:hover, :focus-within) .progress-bar__slider { scale: 1.22; }
 .x-progressBar-progressFillColor { visibility: hidden !important; }
 
 .main-nowPlayingBar-right { flex: none; box-sizing: border-box; width: calc((100% - var(--gl-centre)) / 2) !important; min-width: 0 !important; padding: 0 14px 0 20px; display: flex; align-items: center; justify-content: flex-end; }

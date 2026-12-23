@@ -33,6 +33,8 @@
 
     // @include background.js
 
+    // @include cover-transition.js
+
     // @include titlebar.js
 
     // @include sidebar.js

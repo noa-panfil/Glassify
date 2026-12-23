@@ -30,8 +30,9 @@ async function peindre() {
     g.imageSmoothingQuality = "high"; g.filter = "blur(3px)"; g.drawImage(fin, -8, -8, G + 16, G + 16);
     const image = URL.createObjectURL(await grand.convertToBlob());
     const couche = creer("div"); couche.style.backgroundImage = `url(${image})`; couche.dataset.image = image;
-    fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); fond.classList.add("gl-image");
-    setTimeout(() => [...fond.children].forEach(e => { if (e !== fond.lastElementChild) { URL.revokeObjectURL(e.dataset.image); e.remove(); } }), 700);
+    const anciennes = [...fond.children];
+    fond.append(couche); couche.getBoundingClientRect(); couche.classList.add("gl-visible"); anciennes.forEach(e => e.classList.add("gl-partie")); fond.classList.add("gl-image");
+    setTimeout(() => anciennes.forEach(e => { URL.revokeObjectURL(e.dataset.image); e.remove(); }), 1400);
   } catch (e) { console.warn("[Glassify] Pochette illisible, nouvel essai dans 5 s.", e); setTimeout(() => { if (url === pochette) pochette = ""; }, 5000); }
 }
 Spicetify.Player.addEventListener("songchange", peindre);
