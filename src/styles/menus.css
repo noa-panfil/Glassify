@@ -12,6 +12,12 @@
 /* Menu du profil : sans le fil d'actualités, qui arrivait après coup et changeait la taille du menu */
 [data-gl-menu="profil"] :is([data-encore-id="menuSection"], [data-encore-id="menuDivider"], [data-encore-id="menuDivider"] + :last-child) { display: none !important; }
 
+/* Ses icônes : src/icons/mapping.js */
+[data-gl-menu="profil"] [role^="menuitem"] > :first-child { flex: none; width: 18px !important; height: 18px; color: var(--gl-texte-2); }
+[data-gl-menu="profil"] [role^="menuitem"]:hover > :first-child { color: var(--gl-texte); }
+[data-gl-menu="profil"] :is([data-gl-entree="essais"], [data-gl-entree="accueil"]) > :first-child > svg { width: 18px !important; height: 18px !important; background: currentColor; mask: var(--gl-i) center / contain no-repeat; }
+[data-gl-menu="profil"] :is([data-gl-entree="essais"], [data-gl-entree="accueil"]) > :first-child > svg > * { display: none; }
+
 /* Sous-menus : Spotify place la recherche et la liste dans un cadre à part (popover).
    Le verre est sur ce cadre, la liste à l'intérieur reste transparente. */
 [data-encore-id="popover"] { border: 0 !important; }

@@ -16,7 +16,7 @@ function dataUri(shapes) {
 
 function buildIcons() {
   const selectors = mapping.icons.map(([selector]) => selector);
-  const unknown = mapping.icons.filter(([, name]) => !icons[name]);
+  const unknown = [...mapping.icons, ...mapping.profileIcons].filter(([, name]) => !icons[name]);
   if (unknown.length) throw new Error(`Icônes inconnues : ${unknown.map(([, name]) => name).join(", ")}`);
 
   const [playerLike, rowLike] = mapping.likeButtons;
@@ -28,6 +28,9 @@ function buildIcons() {
     `${selectors.map((s) => `${s} > *`).join(",\n")} { display: none; }`,
     `${selectors.join(",\n")} { background: currentColor; fill: none; mask: var(--gl-i) center / contain no-repeat; }`,
     ...mapping.icons.map(([selector, name]) => `${selector} { --gl-i: var(--gl-i-${name}); }`),
+    // Emplacement vide : l'icône y est posée. Emplacement rempli par une ligne connue : elle remplace le dessin.
+    `${mapping.profileIcons[0][0]}:empty::before { content: ""; display: block; width: 18px; height: 18px; background: currentColor; mask: var(--gl-i) center / contain no-repeat; }`,
+    ...mapping.profileIcons.map(([selector, name]) => `${selector} { --gl-i: var(--gl-i-${name}); }`),
     `${playerLike} { color: var(--gl-texte-2) !important; }`,
     `${playerLike} svg${mapping.liked} { color: var(--gl-rose) !important; }`,
     `${rowLike} svg${mapping.liked} { color: var(--gl-rose) !important; }`,

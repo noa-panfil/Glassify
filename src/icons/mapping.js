@@ -15,6 +15,22 @@ const likeButtons = [
   ".main-trackList-rowSectionEnd > button:first-child:not(:only-child)",
 ];
 
+// Menu du profil : Spotify laisse vide l'emplacement d'icône de presque toutes les lignes.
+// data-gl-entree est posé par src/scripts/profile-menu.js sur celles qui n'ont pas de lien pour les reconnaître.
+const profileRow = '[data-gl-menu="profil"] [role^="menuitem"]';
+const profileIcons = [
+  ["", "Info"], // ligne inconnue, ajoutée plus tard par Spotify : elle a quand même une icône
+  ['[data-gl-entree="essais"]', "Flask"],
+  ['[data-gl-entree="accueil"]', "Grid"],
+  ['[data-gl-entree="compte"]', "Card"],
+  ['[href^="/user/"]', "User"],
+  ['[href="/recents"]', "History"],
+  ['[href*="support.spotify.com"]', "Help"],
+  ['[role="menuitemcheckbox"]', "Lock"],
+  ['[href="/preferences"]', "Gear"],
+  ['[data-gl-entree="deconnexion"]', "Logout"],
+].map(([row, name]) => [`${profileRow}${row} > :first-child`, name]);
+
 // L'ordre compte : à spécificité égale, la dernière règle l'emporte.
 const icons = [
   [`${history}:first-of-type svg`, "ChevronLeft"],
@@ -45,4 +61,4 @@ const icons = [
   ...likeButtons.map((button) => [`${button} svg`, "Heart"]),
 ];
 
-module.exports = { icons, likeButtons, liked: drawn("added") };
+module.exports = { icons, profileIcons, likeButtons, liked: drawn("added") };
