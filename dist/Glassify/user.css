@@ -657,6 +657,30 @@ html.gl-agrandie .main-yourLibraryX-libraryRootlist .main-cardImage-imageWrapper
 /* Résultats de recherche */
 [data-gl~="vignette"] { border-radius: calc(calc(17% * 1.35) * var(--gl-courbe)); corner-shape: var(--gl-coins); overflow: hidden; }
 
+/* ---------- Podcasts ---------- */
+/* Épisodes : une carte de verre chacun, comme les nouveautés */
+[data-gl~="episode"] { box-sizing: border-box; margin-bottom: 12px; padding: 14px !important; background: var(--gl-surface) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.105); border-radius: calc(calc(26px * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }
+[data-gl~="episode"]:hover { background: var(--gl-surface-survol) !important; }
+[data-gl~="episode"]::before, [data-gl~="episode"]::after { display: none; }
+[data-gl~="episode"] .x-entityImage-imageContainer { border-radius: calc(calc(18px * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); overflow: hidden; }
+[data-gl~="episode"] [data-encore-id="listRowTitle"] { font-size: 15.5px !important; font-weight: 600 !important; }
+[data-testid="show-all-episode-list"] hr { display: none; }
+[data-testid="trailer-component"] { background: var(--gl-surface) !important; border: 1px solid rgb(var(--gl-lumiere) / 0.105); border-radius: calc(calc(22px * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }
+[data-testid="trailer-component"] .x-entityImage-imageContainer { border-radius: calc(calc(14px * 1.35) * var(--gl-courbe)); corner-shape: var(--gl-coins); overflow: hidden; }
+
+/* « Vos épisodes » : la pochette verte de Spotify prend la couleur du thème */
+:root { --gl-i-signet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 3h9A2.5 2.5 0 0 1 19 5.500V20a1 1 0 0 1-1.600.8L12 16.750 6.600 20.800A1 1 0 0 1 5 20V5.500A2.500 2.500 0 0 1 7.500 3Z'/%3E%3C/svg%3E"); }
+[data-testid="your-episodes-cover"], [data-gl~="vos-episodes"] { position: relative; background: linear-gradient(147deg, oklch(from var(--gl-accent) calc(l + 0.12) c h), oklch(from var(--gl-accent) calc(l - 0.12) c h)) !important; }
+[data-testid="your-episodes-cover"] { border-radius: calc(calc(36px * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }
+[data-testid="your-episodes-cover"] > *, [data-gl~="vos-episodes"] > * { visibility: hidden; }
+[data-testid="your-episodes-cover"]::after, [data-gl~="vos-episodes"]::after { content: ""; position: absolute; inset: 0; background: #fff; mask: var(--gl-i-signet) center / 46% no-repeat; }
+
+/* Classements */
+[data-testid="chart-category-card"] :is(a, img) { border-radius: calc(calc(17% * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }
+[data-testid="chart-category-card"] a { background: none !important; }
+#main-view [data-testid="chart-row"] h2 { font-size: 15.5px !important; line-height: 22px !important; font-weight: 600 !important; }
+[data-testid="chart-row"] .x-entityImage-imageContainer { border-radius: calc(calc(17% * 1.35) * var(--gl-courbe)); corner-shape: var(--gl-coins); overflow: hidden; }
+
 /* ---------- Listes de titres ---------- */
 .main-trackList-trackListHeader { background: none !important; box-shadow: none !important; border: 0 !important; height: 28px; margin: 0 0 9px !important; padding: 0 !important; position: relative; top: 0 !important; }
 .main-trackList-trackListHeaderRow { height: 28px; border-bottom: 1px solid rgb(var(--gl-lumiere) / 0.10) !important; font-size: 14px; font-weight: 500; color: var(--gl-texte-3); padding: 0 14px; }
