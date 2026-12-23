@@ -1,0 +1,110 @@
+/* ---------- Thèmes ---------- */
+/* Violet, d'origine. Les autres ne redéfinissent que ce qui change. */
+:root {
+  --gl-texte: #faf9ff;
+  --gl-texte-2: #b9b7cb;              /* textes secondaires */
+  --gl-texte-3: #9896af;              /* petits titres */
+
+  /* Élément actif. La luminosité est bornée pour rester lisible, quelle que soit la couleur choisie. */
+  --gl-accent-choisi: #c0adff;
+  --gl-accent: oklch(from var(--gl-accent-choisi) max(l, 0.7) c h);
+  --gl-lecture-debut: var(--gl-texte);           /* boutons de lecture */
+  --gl-lecture-fin: color-mix(in oklab, var(--gl-accent) 60%, white);
+  --gl-encre: oklch(from var(--gl-accent) 0.21 min(c, 0.07) h);
+
+  --gl-lumiere: 255 255 255;          /* surfaces et bordures translucides */
+  --gl-badge: #c5f0c9;                /* artiste vérifié */
+  --gl-opacite: 0.57;                 /* verre : 0 = transparent, 1 = opaque */
+  --gl-teinte: rgb(37 37 38 / var(--gl-opacite));
+  --gl-menu: var(--gl-menu);
+  --gl-menu-plein: var(--gl-menu-plein);
+  --gl-pouce: #fff;                   /* pastille des curseurs */
+  --gl-vide: var(--gl-vide);    /* pochette absente */
+
+  /* Fond : pochette floutée, recouverte d'un voile plus dense en bas */
+  --gl-uni: #090911;
+  --gl-base: var(--gl-base);
+  --gl-halo: 154 96 172;
+  --gl-voile: 8 7 20;
+  --gl-voile-haut: 0.48;
+  --gl-voile-bas: 0.75;
+}
+
+html[data-gl-theme="nuit"] {
+  --gl-texte: #f5f9ff;
+  --gl-texte-2: #aebbd2;
+  --gl-texte-3: #8795b0;
+  --gl-accent-choisi: #86b6ff;
+  --gl-teinte: rgb(20 32 58 / var(--gl-opacite));
+  --gl-menu: rgb(18 27 48 / 0.78);
+  --gl-menu-plein: rgb(17 25 44 / 0.97);
+  --gl-vide: linear-gradient(147deg, #3b5179, #16213a);
+  --gl-uni: #050b18;
+  --gl-base: linear-gradient(166deg, #12284f, #050b18);
+  --gl-halo: 62 112 196;
+  --gl-voile: 5 16 42;
+  --gl-voile-haut: 0.62;
+  --gl-voile-bas: 0.84;
+}
+
+html[data-gl-theme="noir"] {
+  --gl-texte: #f7f7f8;
+  --gl-texte-2: #b0b0b6;
+  --gl-texte-3: #8b8b92;
+  --gl-accent-choisi: #dcdce4;
+  --gl-opacite: 0.66;
+  --gl-teinte: rgb(17 17 18 / var(--gl-opacite));
+  --gl-menu: rgb(18 18 19 / 0.82);
+  --gl-menu-plein: rgb(16 16 17 / 0.98);
+  --gl-vide: linear-gradient(147deg, #3a3a3e, #161618);
+  --gl-uni: #000;
+  --gl-base: #000;
+  --gl-halo: 0 0 0;
+  --gl-voile: 0 0 0;
+  --gl-voile-haut: 0.9;
+  --gl-voile-bas: 0.97;
+}
+
+html[data-gl-theme="clair"] {
+  color-scheme: light;
+  --gl-texte: #1c1730;
+  --gl-texte-2: #544e6b;
+  --gl-texte-3: #6d6785;
+  --gl-accent-choisi: #6a45d8;
+  --gl-accent: oklch(from var(--gl-accent-choisi) min(l, 0.52) c h);
+  --gl-lecture-debut: oklch(from var(--gl-accent) calc(l + 0.1) c h);
+  --gl-lecture-fin: var(--gl-accent);
+  --gl-encre: #fff;
+  --gl-rose: #e5366f;
+  --gl-lumiere: 38 26 84;
+  --gl-badge: #2f9e58;
+  --gl-opacite: 0.58;
+  --gl-teinte: rgb(255 255 255 / var(--gl-opacite));
+  --gl-menu: rgb(252 251 255 / 0.84);
+  --gl-menu-plein: rgb(252 251 255 / 0.98);
+  --gl-pouce: var(--gl-accent);
+  --gl-vide: linear-gradient(147deg, #d9d3ee, #b9b0d8);
+  --gl-uni: #efecf7;
+  --gl-base: linear-gradient(166deg, #f6f3ff, #dcd6ee);
+  --gl-halo: 190 165 255;
+  --gl-voile: 246 244 252;
+  --gl-voile-haut: 0.66;
+  --gl-voile-bas: 0.8;
+}
+
+/* Couleurs que Spotify et Spicetify posent eux-mêmes, prévues pour un fond sombre */
+html[data-gl-theme="clair"] {
+  --spice-text: #1c1730 !important; --spice-rgb-text: 28, 23, 48 !important;
+  --spice-subtext: #544e6b !important; --spice-rgb-subtext: 84, 78, 107 !important;
+  --spice-main: #f4f1fb !important; --spice-rgb-main: 244, 241, 251 !important;
+  --spice-sidebar: #f4f1fb !important; --spice-player: #f4f1fb !important;
+  --spice-highlight: #e4dff2 !important; --spice-main-elevated: #fbfaff !important; --spice-card: #ebe7f6 !important;
+  --spice-highlight-elevated: #e4dff2 !important; --spice-tab-active: #e4dff2 !important;
+  --spice-selected-row: #544e6b !important; --spice-rgb-selected-row: 84, 78, 107 !important;
+  --spice-button-disabled: #a49dbb !important; --spice-misc: #6d6785 !important;
+}
+html[data-gl-theme="clair"] :is(.encore-dark-theme, .encore-dark-theme .encore-base-set) {
+  --essential-base: var(--gl-texte); --essential-subdued: var(--gl-texte-3);
+  --background-elevated-base: #fbfaff; --background-elevated-highlight: #efebf9;
+  --background-tinted-base: rgb(38 26 84 / 0.07); --background-tinted-highlight: rgb(38 26 84 / 0.11);
+}

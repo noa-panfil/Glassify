@@ -1,5 +1,6 @@
 /* Ordre de la cascade : chaque fichier est recopié ici par scripts/build.js. */
 @import "./settings.css";
+@import "./themes.css";
 @import "./base.css";
 @import "./background.css";
 @import "./layout.css";

@@ -5,7 +5,7 @@
 .main-entityHeader-imageContainer :is(div, img, button) { width: 100% !important; height: 100% !important; }
 .main-entityHeader-imageContainer img, .main-entityHeader-imageContainer .main-entityHeader-image { border-radius: 36px; corner-shape: var(--gl-coins); box-shadow: 0 0 22px rgb(0 0 0 / 0.38); }
 [data-testid="artist-page"] .main-entityHeader-contentWrapper { height: calc(clamp(136px, var(--gl-page) * 0.22, 213px) + 16px) !important; min-height: 0; }
-#gl-portrait { border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 22px rgb(0 0 0 / 0.38), inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+#gl-portrait { border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 22px rgb(0 0 0 / 0.38), inset 0 0 0 1px rgb(var(--gl-lumiere) / 0.12); }
 .main-entityHeader-topbarSentinel { position: absolute; }
 .main-entityHeader-container { padding: 0 !important; }
 .main-entityHeader-headerText { height: auto; justify-content: center; align-self: center; min-width: 0; flex: 1; gap: 0; padding: 0; margin: 0; display: flex; flex-direction: column; }
@@ -22,7 +22,7 @@
 .main-entityHeader-headerText span[data-gl~="badge"] { position: absolute; width: 36px; height: 36px; margin: 0; padding: 0; left: var(--gl-badge-x, 0); top: var(--gl-badge-y, 0); }
 .main-entityHeader-headerText span[data-gl~="badge"] > span { display: none; }
 .main-entityHeader-headerText { position: relative; }
-.main-entityHeader-headerText [data-encore-id="verifiedBadge"] { width: 36px; height: 36px; display: block; background: #c5f0c9; mask: var(--gl-i-VerifiedBadge) center / contain no-repeat; }
+.main-entityHeader-headerText [data-encore-id="verifiedBadge"] { width: 36px; height: 36px; display: block; background: var(--gl-badge); mask: var(--gl-i-VerifiedBadge) center / contain no-repeat; }
 .main-entityHeader-headerText [data-encore-id="verifiedBadge"] * { display: none; }
 
 /* Aucun aplat sous les titres : le fond reste visible */
@@ -33,7 +33,7 @@
 .main-actionBar-ActionBarRow { min-height: 50px; height: 50px; gap: 12px; margin: 0; }
 .main-actionBar-ActionBarRow > .main-playButton-PlayButton, .main-actionBar-ActionBarRow .main-actionBar-ActionBarPlayButtonContainer { width: 50px; height: 50px; margin: 0; }
 .main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"] { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0 !important; margin: 0; display: grid; place-items: center; border-radius: 50%; transition: background-color var(--gl-survol); }
-.main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"]:hover { background: rgb(255 255 255 / 0.115); transform: none; }
+.main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"]:hover { background: rgb(var(--gl-lumiere) / 0.115); transform: none; }
 .main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"] svg { width: 26px; height: 26px; }
 .main-actionBar-ActionBarRow [data-encore-id="buttonTertiary"] > span { width: auto; height: auto; display: grid; place-items: center; }
 .main-actionBar-ActionBarRow > button[data-encore-id="buttonTertiary"]:last-of-type { margin-inline-start: auto; }

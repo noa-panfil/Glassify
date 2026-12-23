@@ -1,9 +1,9 @@
 /* ---------- Fond ---------- */
-#gl-fond { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(166deg, #211c38, #090911); pointer-events: none; }
-#gl-fond::before { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 80% at 68% 4%, rgb(154 96 172 / 0.46), rgb(154 96 172 / 0.20) 45%, transparent 100%); }
+#gl-fond { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--gl-base); pointer-events: none; }
+#gl-fond::before { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 80% at 68% 4%, rgb(var(--gl-halo) / 0.46), rgb(var(--gl-halo) / 0.20) 45%, transparent 100%); }
 /* Au changement de titre, la nouvelle pochette arrive par la droite pendant que l'ancienne s'éloigne */
 #gl-fond > div { position: absolute; inset: -8%; background-size: 106.4% 113.6%; background-position: center; opacity: 0; translate: 5% 0; transition: opacity 900ms ease-in-out, translate 1300ms var(--gl-ressort); }
 #gl-fond > div.gl-visible { opacity: 1; translate: 0 0; }
 #gl-fond > div.gl-partie { translate: -5% 0; }
-#gl-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(188deg, rgb(8 7 20 / var(--gl-voile-haut)), rgb(8 7 20 / var(--gl-voile-bas))); opacity: 0; transition: opacity 480ms; }
+#gl-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(188deg, rgb(var(--gl-voile) / var(--gl-voile-haut)), rgb(var(--gl-voile) / var(--gl-voile-bas))); opacity: 0; transition: opacity 480ms; }
 #gl-fond.gl-image::after { opacity: 1; }

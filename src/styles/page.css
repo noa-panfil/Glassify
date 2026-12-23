@@ -6,7 +6,7 @@
 .main-topBar-container { display: none; }
 .before-scroll-node > *, .main-home-homeHeader, .main-home-filterChipsSection,
 .main-entityHeader-backgroundColor, .main-entityHeader-overlay, .main-actionBarBackground-background, .playlist-playlist-actionBarBackground-background { display: none !important; }
-.os-theme-spotify.os-scrollbar { --os-handle-bg: rgb(255 255 255 / 0.18); --os-handle-bg-hover: rgb(255 255 255 / 0.30); --os-handle-bg-active: rgb(255 255 255 / 0.40); --os-size: 6px; }
+.os-theme-spotify.os-scrollbar { --os-handle-bg: rgb(var(--gl-lumiere) / 0.18); --os-handle-bg-hover: rgb(var(--gl-lumiere) / 0.30); --os-handle-bg-active: rgb(var(--gl-lumiere) / 0.40); --os-size: 6px; }
 
 /* Recherche */
 #main-view [data-gl~="filtres"] { background: none !important; position: relative; }
@@ -15,7 +15,7 @@
 
 #searchPage [data-encore-id="listRow"] { border-radius: 16px; }
 /* Suggestions sous le champ : fond presque plein, un flou ne peut pas s'appliquer à cet endroit */
-#search-dropdown > div { background: rgb(30 29 38 / 0.97) !important; border-radius: 22px !important; corner-shape: var(--gl-coins); box-shadow: var(--gl-reflets), 0 14px 40px rgb(0 0 0 / 0.40) !important; }
+#search-dropdown > div { background: var(--gl-menu-plein) !important; border-radius: 22px !important; corner-shape: var(--gl-coins); box-shadow: var(--gl-reflets), 0 14px 40px rgb(0 0 0 / 0.40) !important; }
 
 /* Titres de section */
 #main-view section h2, #main-view h2[data-encore-id="text"], #main-view h2[data-encore-id="listRowTitle"] { font-size: 23px !important; line-height: 41px !important; font-weight: 700 !important; letter-spacing: 0 !important; color: var(--gl-texte) !important; }
