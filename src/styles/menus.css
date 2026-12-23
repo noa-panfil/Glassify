@@ -38,9 +38,9 @@
 @property --gl-fondu-haut { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --gl-fondu-bas { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes gl-defile { 0% { --gl-fondu-haut: 0px; --gl-fondu-bas: 34px; } 8%, 92% { --gl-fondu-haut: 34px; --gl-fondu-bas: 34px; } 100% { --gl-fondu-haut: 34px; --gl-fondu-bas: 0px; } }
-[data-encore-id="menu"] { scrollbar-width: auto !important; scrollbar-color: auto !important; }
-[data-encore-id="menu"]::-webkit-scrollbar { width: 6px; }
-[data-encore-id="menu"]::-webkit-scrollbar-button { display: none; }
-[data-encore-id="menu"]::-webkit-scrollbar-track { background: none; }
-[data-encore-id="menu"]::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(var(--gl-lumiere) / 0.25); }
+[data-encore-id="menu"], [data-encore-id="menu"] * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar { width: 6px; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar-button { display: none; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar-track { background: none; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(var(--gl-lumiere) / 0.25); }
 [data-encore-id="popover"] [data-encore-id="menu"] { mask-image: linear-gradient(transparent, #000 var(--gl-fondu-haut), #000 calc(100% - var(--gl-fondu-bas)), transparent); animation: gl-defile linear both; animation-timeline: scroll(self); }

@@ -20,3 +20,6 @@ dialog[open], .GenericModal__overlay > [role="dialog"]:not([data-gl~="recherche-
 [data-gl~="recherche-rapide"] [data-testid="search-modal-results"] { background: var(--gl-menu-plein) !important; border-end-start-radius: calc(26px * var(--gl-courbe)) !important; border-end-end-radius: calc(26px * var(--gl-courbe)) !important; }
 [data-gl~="recherche-rapide"] [data-testid="search-modal-results"] > a { border-radius: 16px !important; corner-shape: var(--gl-coins); }
 [data-gl~="recherche-rapide"] [data-testid="search-modal-results"] img { border-radius: 17%; }
+
+/* Note d'un podcast */
+dialog[open] img.main-image-image { border-radius: 17% !important; corner-shape: var(--gl-coins); }

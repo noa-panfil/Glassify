@@ -948,11 +948,11 @@ html.fullscreen.gl-inactif #gl-cine { transform: translateY(34px); }
 @property --gl-fondu-haut { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --gl-fondu-bas { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes gl-defile { 0% { --gl-fondu-haut: 0px; --gl-fondu-bas: 34px; } 8%, 92% { --gl-fondu-haut: 34px; --gl-fondu-bas: 34px; } 100% { --gl-fondu-haut: 34px; --gl-fondu-bas: 0px; } }
-[data-encore-id="menu"] { scrollbar-width: auto !important; scrollbar-color: auto !important; }
-[data-encore-id="menu"]::-webkit-scrollbar { width: 6px; }
-[data-encore-id="menu"]::-webkit-scrollbar-button { display: none; }
-[data-encore-id="menu"]::-webkit-scrollbar-track { background: none; }
-[data-encore-id="menu"]::-webkit-scrollbar-thumb { border-radius: calc(3px * var(--gl-courbe)); background: rgb(var(--gl-lumiere) / 0.25); }
+[data-encore-id="menu"], [data-encore-id="menu"] * { scrollbar-width: auto !important; scrollbar-color: auto !important; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar { width: 6px; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar-button { display: none; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar-track { background: none; }
+:is([data-encore-id="menu"], [data-encore-id="menu"] *)::-webkit-scrollbar-thumb { border-radius: calc(3px * var(--gl-courbe)); background: rgb(var(--gl-lumiere) / 0.25); }
 [data-encore-id="popover"] [data-encore-id="menu"] { mask-image: linear-gradient(transparent, #000 var(--gl-fondu-haut), #000 calc(100% - var(--gl-fondu-bas)), transparent); animation: gl-defile linear both; animation-timeline: scroll(self); }
 
 /* ---------- Fenêtres : raccourcis, dates, lieu, modification de playlist et de profil ---------- */
@@ -977,6 +977,9 @@ dialog[open], .GenericModal__overlay > [role="dialog"]:not([data-gl~="recherche-
 [data-gl~="recherche-rapide"] [data-testid="search-modal-results"] { background: var(--gl-menu-plein) !important; border-end-start-radius: calc(26px * var(--gl-courbe)) !important; border-end-end-radius: calc(26px * var(--gl-courbe)) !important; }
 [data-gl~="recherche-rapide"] [data-testid="search-modal-results"] > a { border-radius: calc(calc(16px * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }
 [data-gl~="recherche-rapide"] [data-testid="search-modal-results"] img { border-radius: calc(17% * var(--gl-courbe)); }
+
+/* Note d'un podcast */
+dialog[open] img.main-image-image { border-radius: calc(calc(17% * 1.35) * var(--gl-courbe)) !important; corner-shape: var(--gl-coins); }
 
 /* ---------- Panneau de réglages Glassify ---------- */
 #gl-parametres { padding: 0; border: 0; margin: auto; width: min(460px, 100vw - 32px); max-height: calc(100vh - 48px); overflow: auto; scrollbar-width: none; color: var(--gl-texte); font-family: var(--gl-police); border-radius: calc(calc(30px * 1.35) * var(--gl-courbe)); corner-shape: var(--gl-coins); background: var(--gl-menu); backdrop-filter: blur(var(--gl-flou)) saturate(var(--gl-saturation)); box-shadow: var(--gl-reflets), 0 30px 90px rgb(0 0 0 / 0.45); -webkit-app-region: no-drag; }
