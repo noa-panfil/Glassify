@@ -9,16 +9,17 @@
   window.__glassify?.arreter();
 
   const TEXTES = {
-    fr: { matin: "Bonjour", jour: "Bonjour", soir: "Bonsoir", biblio: "Bibliothèque", accueil: "Accueil", recherche: "Rechercher", votre: "Votre bibliothèque", likes: "Titres likés", recents: "Récents", locaux: "Fichiers locaux", epingles: "Enregistrés", reglages: "Préférences", plier: "Réduire la barre", deplier: "Ouvrir la barre", details: "En cours de lecture", artiste: "Artiste", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Réduire la fenêtre", agrandir: "Agrandir la fenêtre", fermer: "Fermer la fenêtre", pret: "Thème chargé", apparence: "Apparence de Glassify", theme: "Thème", themes: { violet: "Violet", nuit: "Bleu nuit", noir: "Noir pur", clair: "Clair" }, couleur: "Couleur", couleurTheme: "Couleur du thème", autreCouleur: "Autre couleur", verre: "Verre", flou: "Flou", opacite: "Opacité", arrondis: "Arrondis", animations: "Animations", vitesses: { aucune: "Aucune", lente: "Lentes", normale: "Normales", rapide: "Rapides" }, origine: "Rétablir les réglages d'origine", fermerPanneau: "Fermer" },
-    en: { matin: "Good morning", jour: "Good afternoon", soir: "Good evening", biblio: "Library", accueil: "Home", recherche: "Search", votre: "Your Library", likes: "Liked Songs", recents: "Recents", locaux: "Local Files", epingles: "Saved", reglages: "Settings", plier: "Collapse sidebar", deplier: "Expand sidebar", details: "Now Playing", artiste: "Artist", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Minimize window", agrandir: "Maximize window", fermer: "Close window", pret: "Theme loaded", apparence: "Glassify appearance", theme: "Theme", themes: { violet: "Violet", nuit: "Midnight", noir: "Black", clair: "Light" }, couleur: "Color", couleurTheme: "Theme color", autreCouleur: "Custom color", verre: "Glass", flou: "Blur", opacite: "Opacity", arrondis: "Corner radius", animations: "Animations", vitesses: { aucune: "Off", lente: "Slow", normale: "Normal", rapide: "Fast" }, origine: "Restore defaults", fermerPanneau: "Close" },
+    fr: { matin: "Bonjour", jour: "Bonjour", soir: "Bonsoir", biblio: "Bibliothèque", accueil: "Accueil", recherche: "Rechercher", votre: "Votre bibliothèque", likes: "Titres likés", recents: "Récents", locaux: "Fichiers locaux", epingles: "Enregistrés", reglages: "Préférences", plier: "Réduire la barre", deplier: "Ouvrir la barre", details: "En cours de lecture", artiste: "Artiste", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Réduire la fenêtre", agrandir: "Agrandir la fenêtre", fermer: "Fermer la fenêtre", pret: "Thème chargé", apparence: "Apparence de Glassify", theme: "Thème", themes: { violet: "Violet", nuit: "Bleu nuit", noir: "Noir pur", clair: "Clair" }, couleur: "Couleur", couleurTheme: "Couleur du thème", autreCouleur: "Autre couleur", verre: "Verre", flou: "Flou", opacite: "Opacité", arrondis: "Arrondis", logo: "Taille du logo", logos: { petit: "Petit", normal: "Normal", moyen: "Moyen", grand: "Grand" }, animations: "Animations", vitesses: { aucune: "Aucune", lente: "Lentes", normale: "Normales", rapide: "Rapides" }, origine: "Rétablir les réglages d'origine", fermerPanneau: "Fermer" },
+    en: { matin: "Good morning", jour: "Good afternoon", soir: "Good evening", biblio: "Library", accueil: "Home", recherche: "Search", votre: "Your Library", likes: "Liked Songs", recents: "Recents", locaux: "Local Files", epingles: "Saved", reglages: "Settings", plier: "Collapse sidebar", deplier: "Expand sidebar", details: "Now Playing", artiste: "Artist", album: "Album", playlist: "Playlist", podcast: "Podcast", reduire: "Minimize window", agrandir: "Maximize window", fermer: "Close window", pret: "Theme loaded", apparence: "Glassify appearance", theme: "Theme", themes: { violet: "Violet", nuit: "Midnight", noir: "Black", clair: "Light" }, couleur: "Color", couleurTheme: "Theme color", autreCouleur: "Custom color", verre: "Glass", flou: "Blur", opacite: "Opacity", arrondis: "Corner radius", logo: "Logo size", logos: { petit: "Small", normal: "Normal", moyen: "Medium", grand: "Large" }, animations: "Animations", vitesses: { aucune: "Off", lente: "Slow", normale: "Normal", rapide: "Fast" }, origine: "Restore defaults", fermerPanneau: "Close" },
   };
 
   // ---- Réglages choisis dans le panneau, gardés par Spotify et appliqués avant même que l'interface soit prête
   const CLE_REGLAGES = "glassify:reglages";
   const THEMES = ["violet", "nuit", "noir", "clair"];
   const VITESSES = { aucune: 0, lente: 1.6, normale: 1, rapide: 0.5 };
+  const LOGOS = ["petit", "normal", "moyen", "grand"];   // tailles : titlebar.css
   // null = valeur du thème
-  const PAR_DEFAUT = { theme: "violet", accent: null, flou: null, opacite: null, arrondis: null, vitesse: "normale" };
+  const PAR_DEFAUT = { theme: "violet", accent: null, flou: null, opacite: null, arrondis: null, vitesse: "normale", logo: "normal" };
   const borne = (v, min, max) => typeof v === "number" && v >= min && v <= max ? v : null;
   function lireReglages() {
     let r = {};
@@ -28,6 +29,7 @@
       accent: /^#[0-9a-f]{6}$/i.test(r.accent) ? r.accent : null,
       flou: borne(r.flou, 0, 60), opacite: borne(r.opacite, 0, 100), arrondis: borne(r.arrondis, 0, 130),
       vitesse: Object.hasOwn(VITESSES, r.vitesse) ? r.vitesse : PAR_DEFAUT.vitesse,
+      logo: LOGOS.includes(r.logo) ? r.logo : PAR_DEFAUT.logo,
     };
   }
   let choix = lireReglages();
@@ -35,6 +37,7 @@
     const racine = document.documentElement;
     const poser = (nom, valeur) => valeur === null ? racine.style.removeProperty(nom) : racine.style.setProperty(nom, valeur);
     if (choix.theme === "violet") racine.removeAttribute("data-gl-theme"); else racine.setAttribute("data-gl-theme", choix.theme);
+    racine.setAttribute("data-gl-logo", choix.logo);
     poser("--gl-accent-choisi", choix.accent);
     poser("--gl-flou", choix.flou === null ? null : choix.flou + "px");
     poser("--gl-opacite", choix.opacite === null ? null : String(choix.opacite / 100));
@@ -453,7 +456,7 @@
       rafraichir.push(() => { const v = Math.round(choix[cle] ?? defaut()); champ.value = v; champ.style.setProperty("--p", v / max); valeur.textContent = v + unite; });
       return creer("label", { className: "gl-curseur" }, creer("span", { textContent: texte }), valeur, champ);
     };
-    const segments = Object.keys(VITESSES).map(v => { const b = option("gl-segment", t.vitesses[v], () => regler({ vitesse: v }), () => choix.vitesse === v); b.textContent = t.vitesses[v]; return b; });
+    const segments = (cle, valeurs, noms) => creer("div", { className: "gl-segments" }, ...valeurs.map(v => { const b = option("gl-segment", noms[v], () => regler({ [cle]: v }), () => choix[cle] === v); b.textContent = noms[v]; return b; }));
 
     const fermerParametres = () => parametres.close();
     const croix = creer("button", { type: "button", className: "gl-croix", title: t.fermerPanneau, onclick: fermerParametres }, icone("Close"));
@@ -466,7 +469,8 @@
         curseur(t.flou, "flou", 60, " px", () => mesureTheme("--gl-flou")),
         curseur(t.opacite, "opacite", 100, " %", () => mesureTheme("--gl-opacite") * 100),
         curseur(t.arrondis, "arrondis", 130, " %", () => 100)),
-      groupe(t.animations, creer("div", { className: "gl-segments" }, ...segments)),
+      ...(logo ? [groupe(t.logo, segments("logo", LOGOS, t.logos))] : []),
+      groupe(t.animations, segments("vitesse", Object.keys(VITESSES), t.vitesses)),
       creer("button", { type: "button", className: "gl-origine", textContent: t.origine, onclick: () => regler(PAR_DEFAUT) })));
     parametres.addEventListener("click", e => { if (e.target === parametres) fermerParametres(); });
     const ouvrirParametres = () => { actualiserParametres(); if (!parametres.open) parametres.showModal(); };

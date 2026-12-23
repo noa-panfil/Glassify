@@ -37,7 +37,7 @@ const curseur = (texte, cle, max, unite, defaut) => {
   rafraichir.push(() => { const v = Math.round(choix[cle] ?? defaut()); champ.value = v; champ.style.setProperty("--p", v / max); valeur.textContent = v + unite; });
   return creer("label", { className: "gl-curseur" }, creer("span", { textContent: texte }), valeur, champ);
 };
-const segments = Object.keys(VITESSES).map(v => { const b = option("gl-segment", t.vitesses[v], () => regler({ vitesse: v }), () => choix.vitesse === v); b.textContent = t.vitesses[v]; return b; });
+const segments = (cle, valeurs, noms) => creer("div", { className: "gl-segments" }, ...valeurs.map(v => { const b = option("gl-segment", noms[v], () => regler({ [cle]: v }), () => choix[cle] === v); b.textContent = noms[v]; return b; }));
 
 const fermerParametres = () => parametres.close();
 const croix = creer("button", { type: "button", className: "gl-croix", title: t.fermerPanneau, onclick: fermerParametres }, icone("Close"));
@@ -50,7 +50,8 @@ parametres.append(creer("div", { className: "gl-feuille" },
     curseur(t.flou, "flou", 60, " px", () => mesureTheme("--gl-flou")),
     curseur(t.opacite, "opacite", 100, " %", () => mesureTheme("--gl-opacite") * 100),
     curseur(t.arrondis, "arrondis", 130, " %", () => 100)),
-  groupe(t.animations, creer("div", { className: "gl-segments" }, ...segments)),
+  ...(logo ? [groupe(t.logo, segments("logo", LOGOS, t.logos))] : []),
+  groupe(t.animations, segments("vitesse", Object.keys(VITESSES), t.vitesses)),
   creer("button", { type: "button", className: "gl-origine", textContent: t.origine, onclick: () => regler(PAR_DEFAUT) })));
 parametres.addEventListener("click", e => { if (e.target === parametres) fermerParametres(); });
 const ouvrirParametres = () => { actualiserParametres(); if (!parametres.open) parametres.showModal(); };

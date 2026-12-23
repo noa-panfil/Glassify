@@ -14,7 +14,7 @@ Glassify ne change que l'apparence : la lecture, le compte et les fonctions rest
 
 - **Fond vivant** : la pochette du titre en cours, floutée et ravivée, colore toute la fenêtre et glisse vers la suivante à chaque changement de titre.
 - **Quatre thèmes** : violet, bleu nuit, noir pur et clair.
-- **Panneau de réglages** dans Spotify : thème, couleur, flou, opacité, arrondis et vitesse des animations.
+- **Panneau de réglages** dans Spotify : thème, couleur, flou, opacité, arrondis, taille du logo et vitesse des animations.
 - **Paroles en grand** : la ligne chantée est nette, les autres se floutent, avec la pochette à côté.
 - **Plein écran** : grande pochette, et des commandes qui s'effacent quand la souris ne bouge plus.
 - **Mini-lecteur** assorti au thème.

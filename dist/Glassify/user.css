@@ -224,16 +224,17 @@ html.gl-repliee { --gl-largeur: 68px; }
 #gl-titre > button { position: absolute; left: 24px; top: 0; line-height: 42px; font-size: 13px; font-weight: 700; color: var(--gl-texte);  padding: 0; border: 0; background: none; cursor: pointer; -webkit-app-region: no-drag; }
 #gl-titre > button:hover { color: var(--gl-accent); }
 /* Logo en verre clair : un corps translucide, un reflet en haut et un liseré qui prend la lumière */
-/* Aussi large que la barre repliée, qui descend pour lui laisser 12px d'air de chaque côté */
-html.gl-avec-logo { --gl-descente: 50px; }
-#gl-titre > #gl-logo { left: 16px; top: 12px; width: 68px; height: 68px; line-height: 0; transition: scale calc(200ms * var(--gl-duree)) var(--gl-ressort); }
-#gl-titre > #gl-logo:hover { scale: 1.04; }
+/* Centré au-dessus de la barre repliée, qui descend pour lui laisser sa marge en haut et en bas. Taille choisie dans les réglages. */
+html { --gl-logo-taille: 44px; --gl-logo-marge: 10px; }   /* normal : comme le bouton de lecture */
+html[data-gl-logo="petit"] { --gl-logo-taille: 30px; --gl-logo-marge: 6px; }
+html[data-gl-logo="moyen"] { --gl-logo-taille: 56px; --gl-logo-marge: 11px; }
+html[data-gl-logo="grand"] { --gl-logo-taille: 68px; --gl-logo-marge: 12px; }   /* aussi large que la barre */
+/* Fenêtre basse : jamais plus grand que normal, pour laisser la place aux playlists */
+@media (max-height: 720px) { html:not([data-gl-logo="petit"]) { --gl-logo-taille: 44px !important; --gl-logo-marge: 8px !important; } }
+html.gl-avec-logo { --gl-descente: calc(var(--gl-logo-taille) + 2 * var(--gl-logo-marge) - 42px); }
+#gl-titre > #gl-logo { left: calc(50px - var(--gl-logo-taille) / 2); top: var(--gl-logo-marge); width: var(--gl-logo-taille); height: var(--gl-logo-taille); line-height: 0; transition: scale calc(200ms * var(--gl-duree)) var(--gl-ressort); }
+#gl-titre > #gl-logo:hover { scale: 1.06; }
 #gl-titre > #gl-logo:active { scale: 0.95; }
-/* Fenêtre basse : plus petit, pour laisser la place aux playlists */
-@media (max-height: 720px) {
-  html.gl-avec-logo { --gl-descente: 16px; }
-  #gl-titre > #gl-logo { left: 29px; top: 8px; width: 42px; height: 42px; }
-}
 html[data-gl-vue] #gl-titre > #gl-logo { left: 22px; top: 7px; width: 30px; height: 30px; }   /* paroles et plein écran : le nom de la playlist est juste dessous */
 #gl-logo svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.3)); }
 #gl-logo stop { stop-color: rgb(var(--gl-logo)); }
