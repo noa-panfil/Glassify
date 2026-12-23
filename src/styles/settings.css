@@ -1,0 +1,39 @@
+/* ============================================================
+   Glassify : l'interface de rustify 0.1.8, posée sur le client Spotify officiel.
+   Design d'origine : https://github.com/Davidonchik/rustify
+   Licence MIT, Copyright (c) 2026 Rustify contributors (voir THIRD_PARTY_LICENSES.txt)
+
+   RÉGLAGES : change une valeur, puis lance "npm run build" et install.ps1.
+   ============================================================ */
+:root {
+  /* Couleurs */
+  --gl-texte: #faf9ff;
+  --gl-texte-2: #b9b7cb;              /* textes secondaires */
+  --gl-texte-3: #9896af;              /* petits titres */
+  --gl-accent: #c0adff;               /* lilas : élément actif */
+  --gl-encre: #1b1033;                /* icône des boutons clairs */
+  --gl-rose: #ff83ac;                 /* cœur */
+
+  /* Verre des panneaux */
+  --gl-flou: 32px;
+  --gl-saturation: 1.6;
+  --gl-teinte: rgb(37 37 38 / 0.57);  /* 0 = transparent, 1 = opaque */
+
+  /* Fond : pochette floutée, assombrie en haut et en bas (0 à 1) */
+  --gl-voile-haut: 0.48;
+  --gl-voile-bas: 0.75;
+
+  /* Dimensions */
+  --gl-largeur: clamp(216px, 18.4vw, 284px);  /* barre latérale */
+  --gl-tiroir: clamp(314px, 28vw, 460px);     /* panneau de droite */
+  --gl-lecteur-max: 100%;                      /* barre du bas ; rustify la limite à 1610px sur très grand écran */
+  --gl-arrondi: 30px;                          /* barre latérale */
+  --gl-arrondi-lecteur: 33px;
+  --gl-arrondi-tiroir: 28px;
+
+  /* Boutons de Spotify absents de rustify : "none" = caché, "flex" = affiché */
+  --gl-voir-mini-lecteur: none;
+  --gl-voir-apercu-artiste: none;
+
+  --gl-police: "Inter", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", sans-serif;
+}

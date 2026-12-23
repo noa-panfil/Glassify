@@ -1,0 +1,32 @@
+/* ---------- Panneau de droite ---------- */
+/* Par-dessus la page, comme rustify : la page garde toute sa largeur */
+.Root__right-sidebar { grid-area: main-view !important; justify-self: end; z-index: 4; margin: 0 !important; width: auto !important; min-width: 0 !important; }
+.Root__right-sidebar-expanded { transition: opacity 240ms, translate 320ms var(--gl-ressort); @starting-style { opacity: 0; translate: 44px 0; } }
+.Root__right-sidebar:has(> .Root__right-sidebar-expanded) { width: var(--gl-tiroir) !important; margin-inline-end: 16px !important; }
+.Root__right-sidebar-expanded.Root__right-sidebar-peek { width: 100%; background: none; }
+.Root__right-sidebar-collapsed { display: none !important; }
+.Root__right-sidebar :is(.main-nowPlayingView-container, .Root__right-sidebar-overlayWrapper, .Root__right-sidebar-peekContent) { width: 100% !important; border-radius: 0; overflow: visible; background: none; }
+#Desktop_PanelContainer_Id { width: 100% !important; border-radius: var(--gl-arrondi-tiroir) !important; overflow: hidden; }
+#Desktop_PanelContainer_Id::before { background: none !important; }
+#Desktop_PanelContainer_Id > div, .main-nowPlayingView-mainContainerV2, .main-nowPlayingView-headerContainer, .main-nowPlayingView-mainContainer { background: none !important; width: 100% !important; }
+#Desktop_PanelContainer_Id h1, #Desktop_PanelContainer_Id .main-nowPlayingView-headerText, .main-nowPlayingView-headerText [data-encore-id="text"] { font-size: 21px !important; font-weight: 700 !important; line-height: 40px !important; color: var(--gl-texte) !important; }
+.main-nowPlayingView-section, #Desktop_PanelContainer_Id section { background: var(--gl-surface) !important; border: 1px solid rgb(255 255 255 / 0.105); border-radius: 22px !important; corner-shape: var(--gl-coins); }
+.main-nowPlayingView-section.main-nowPlayingView-musicVideo { background: none !important; border: 0; }
+.main-nowPlayingView-coverArtContainer, .main-nowPlayingView-coverArt, .main-nowPlayingView-coverArt :is(div, img) { border-radius: 42px !important; corner-shape: var(--gl-coins); }
+#Desktop_PanelContainer_Id [data-encore-id="listRow"] { border-radius: 13px; corner-shape: var(--gl-coins); }
+#Desktop_PanelContainer_Id [data-encore-id="listRow"]:hover { background: rgb(255 255 255 / 0.08); }
+#Desktop_PanelContainer_Id .x-entityImage-imageContainer { border-radius: 17%; corner-shape: var(--gl-coins); overflow: hidden; }
+
+/* Encarts du panneau : surface translucide au lieu d'un bloc opaque */
+#Desktop_PanelContainer_Id { --spice-main-elevated: rgb(255 255 255 / 0.075); --spice-card: rgb(255 255 255 / 0.075); --background-elevated-base: rgb(255 255 255 / 0.075); --background-elevated-highlight: rgb(255 255 255 / 0.115); }
+/* Onglets de la file d'attente : capsule à segments de rustify */
+#Desktop_PanelContainer_Id [data-encore-id="tabList"] { box-sizing: border-box; height: 36px; margin: 10px 0 10px 12px; padding: 3px; overflow: hidden !important; display: flex; align-items: center; border-radius: 18px; background: rgb(255 255 255 / 0.09) !important; }
+#Desktop_PanelContainer_Id [data-encore-id="tabItem"] { box-sizing: border-box; flex: 1 1 0; min-width: 0; min-height: 0 !important; height: 30px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 15px; display: grid; place-items: center; font-size: 14px !important; font-weight: 500 !important; color: rgb(250 249 255 / 0.62) !important; transition: background-color 200ms, color 200ms; }
+#Desktop_PanelContainer_Id [data-encore-id="tabItem"][aria-selected="true"] { background: rgb(255 255 255 / 0.24) !important; color: var(--gl-texte) !important; font-weight: 600 !important; box-shadow: 0 1px 6px rgb(0 0 0 / 0.22); }
+#Desktop_PanelContainer_Id [data-encore-id="tabItem"]::before, #Desktop_PanelContainer_Id [data-encore-id="tabItem"]::after, #Desktop_PanelContainer_Id [data-encore-id="tabList"]::after { display: none !important; }
+
+/* Vidéo en boucle : dans un carré, comme rustify, au lieu de tout le panneau */
+.main-nowPlayingView-canvasVisualEnhancement { position: absolute !important; inset: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; overflow: hidden; border-radius: 42px; corner-shape: var(--gl-coins); background: var(--gl-surface) !important; mask-image: none !important; }
+.main-nowPlayingView-canvasVisualEnhancement :is(div, video) { width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; }
+.main-nowPlayingView-canvasVisualEnhancement video { object-fit: cover !important; width: 100% !important; }
+.main-nowPlayingView-canvasVisualEnhancement > div > div:nth-child(n+2) { display: none; }

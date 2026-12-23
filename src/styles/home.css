@@ -1,0 +1,98 @@
+/* ---------- Accueil ---------- */
+.main-home-filterChipsContainer { position: relative; top: 0; padding: 0; height: 52px; margin-bottom: 10px; background: none !important; }
+.main-home-filterChipsContainer > .contentSpacing { height: 52px; padding-block: 0; display: flex; align-items: center; gap: 15px; margin: 0; }
+.main-home-filterChipsContainer > .contentSpacing::before { content: var(--gl-bonjour, ""); flex: none; font-size: 35px; line-height: 52px; font-weight: 700; color: var(--gl-texte); letter-spacing: -0.2px; }
+.main-home-filterChipsContainer .search-searchCategory-contentArea { margin: 0 0 0 auto; height: 52px; width: auto; min-width: 0; flex: 0 1 auto; padding: 0; }
+.main-home-filterChipsContainer .search-searchCategory-categoryGrid { height: 52px; padding: 0; margin: 0; display: flex; align-items: center; }
+.main-home-filterChipsContainer .search-searchCategory-carousel { display: none; }
+.main-home-filterChipsContainer .search-searchCategory-categoryGrid > div { padding-inline: 0 !important; }
+.main-gridContainer-homepageContent { padding-top: 0 !important; }
+.main-gridContainer-homepageWithCarousels { margin-top: 0 !important; padding-top: 0 !important; }
+
+/* Raccourcis du haut */
+/* Spotify change parfois l'ordre des rubriques : les raccourcis restent toujours en haut */
+.main-gridContainer-homepageContent > :is(.view-homeShortcutsGrid-shortcuts, :has(.view-homeShortcutsGrid-grid)) { order: -1 !important; }
+.view-homeShortcutsGrid-grid { --item-height: 65px; grid-template-columns: repeat(var(--gl-colonnes, 3), minmax(0, 1fr)) !important; grid-template-rows: none; grid-auto-rows: 65px; gap: 10px 12px !important; }
+.view-homeShortcutsGrid-shortcut { height: 65px; background: var(--gl-surface) !important; border-radius: 17px; corner-shape: var(--gl-coins); outline: 1px solid rgb(255 255 255 / 0.105); outline-offset: -1px; transition: translate 280ms var(--gl-ressort), background 180ms; overflow: hidden; }
+.view-homeShortcutsGrid-shortcut:hover { background: var(--gl-surface-survol) !important; translate: 0 -2px; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-draggable { background: none !important; height: 65px; align-items: center; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-shortcutLink { background: none !important; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-imageHolder { margin: 5px 0 5px 5px; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-imageContainer { width: 55px; height: 55px; min-width: 55px; min-height: 55px; border-radius: 9.35px; corner-shape: var(--gl-coins); overflow: hidden; }
+.view-homeShortcutsGrid-shortcut:has(a[href*="/artist/"]) .view-homeShortcutsGrid-imageContainer { border-radius: 50%; corner-shape: round; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-imageWrapper { box-shadow: none; background: none; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-main { background: none !important; min-width: 0; height: 65px; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-main .view-homeShortcutsGrid-content { margin-inline: 12px 58px; min-width: 0; gap: 0; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-main .view-homeShortcutsGrid-nameWrapper { flex-direction: column; min-width: 0; }
+.view-homeShortcutsGrid-nameWrapper a { max-width: 100%; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-main .view-homeShortcutsGrid-name { display: block !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15.5px; line-height: 23px; font-weight: 600; color: var(--gl-texte); }
+.view-homeShortcutsGrid-nameWrapper::after { content: var(--gl-l-playlist, ""); font-size: 13px; line-height: 20px; color: var(--gl-texte-2); }
+.view-homeShortcutsGrid-shortcut:has(a[href*="/artist/"]) .view-homeShortcutsGrid-nameWrapper::after { content: var(--gl-l-artiste, ""); }
+.view-homeShortcutsGrid-shortcut:has(a[href*="/album/"]) .view-homeShortcutsGrid-nameWrapper::after { content: var(--gl-l-album, ""); }
+.view-homeShortcutsGrid-shortcut:has(a[href*="/show/"], a[href*="/episode/"]) .view-homeShortcutsGrid-nameWrapper::after { content: var(--gl-l-podcast, ""); }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-main .view-homeShortcutsGrid-trailingOverlay { width: 34px; right: 19px; inset-inline-end: 19px; top: 0; height: 65px; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-PlayButtonContainer { display: flex !important; opacity: 0.82; pointer-events: auto; width: 34px; height: 34px; background: none; box-shadow: none; }
+.view-homeShortcutsGrid-shortcut:hover .view-homeShortcutsGrid-PlayButtonContainer { opacity: 1; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-PlayButtonContainer .main-playButton-PlayButton { width: 34px; height: 34px; }
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-PlayButtonContainer .view-homeShortcutsGrid-playButton { opacity: 1; box-shadow: none; }
+
+.main-gridContainer-fixedShelf img { border-radius: 24px; corner-shape: var(--gl-coins); }
+
+/* Une étagère par rangée, toujours sur toute la largeur */
+.main-gridContainer-homepageContent > :is([data-testid="component-shelf"], .main-gridContainer-fixedShelf) { flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; min-width: 0; }
+/* Nombre de cartes entier et écart de 18 px, comme rustify : 3 à 10 selon la largeur */
+[data-testid="component-shelf"] .search-searchCategory-contentArea { margin-inline: -9px !important; }
+[data-testid="component-shelf"] .search-searchCategory-categoryGrid > div > div { padding-inline: 0 !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: calc((100cqw - 32px) / clamp(3, round(down, (100cqw - 50px) / 166px), 10)) !important; }
+.main-card-cardContainer, .main-card-cardContainer > div { min-width: 0; }
+.main-card-cardContainer [class*="card__main"], .main-card-cardContainer [class*="card__column"] { width: 100%; min-width: 0; max-width: 100%; }
+[data-testid="component-shelf"] .search-searchCategory-contentArea { overflow: visible !important; }
+
+[data-testid="component-shelf"] .search-searchCategory-categoryGrid > div > div > div, [data-testid="component-shelf"] .search-searchCategory-categoryGrid div:has(> .main-card-cardContainer), [data-testid="component-shelf"] .search-searchCategory-categoryGrid .main-card-cardContainer,
+[data-testid="component-shelf"] .main-card-imageContainer, [data-testid="component-shelf"] .main-card-imageContainer .main-cardImage-imageWrapper { width: 100% !important; box-sizing: border-box; }
+[data-testid="component-shelf"] .main-cardImage-imageWrapper { height: auto !important; aspect-ratio: 1; }
+[data-testid="component-shelf"] .main-cardImage-imageWrapper img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+/* Pas de voile sombre au bord des étagères */
+#main-view .search-searchCategory-contentArea::before, #main-view .search-searchCategory-contentArea::after { display: none; }
+
+/* Étagères */
+.main-gridContainer-homeRegularDensityCarouselShelf, [data-testid="component-shelf"], .main-shelf-shelf { position: relative; margin-block: 15px 0 !important; }
+[data-testid="component-shelf"] > div:first-child, .main-shelf-shelf > div:first-child { min-height: 41px; margin: 0 0 10px !important; }
+[data-testid="component-shelf"] > div:first-child [data-encore-id="listRow"], .main-shelf-shelf > div:first-child [data-encore-id="listRow"] { min-height: 41px; padding: 0 !important; }
+[data-testid="component-shelf"] > div:first-child [data-encore-id="listRow"] > div > div:first-child { display: flex; align-items: baseline; gap: 6px; }
+/* Le petit texte au-dessus d'un titre : gardé seulement quand il fait partie du titre ("Conçu pour ...") */
+[data-testid="component-shelf"] > div:first-child p[data-encore-id="listRowTitle"]:not(.gl-prefixe) { display: none; }
+[data-testid="component-shelf"] > div:first-child div:has(> p.gl-prefixe) { display: flex; flex-direction: row !important; align-items: baseline; gap: 6px; }
+[data-testid="component-shelf"] > div:first-child p.gl-prefixe { display: block; flex: none; font-size: 23px; line-height: 41px; font-weight: 700; color: var(--gl-texte) !important; }
+
+.main-cardImage-circular { border-radius: 50% !important; corner-shape: round !important; }
+
+.main-card-cardContainer :is(.main-card-cardTitleLink, [data-encore-id="cardSubtitle"]) { width: 100%; max-width: 100%; min-width: 0; }
+
+/* Flèches rondes à droite du titre, à la place de "Tout afficher" (le titre reste cliquable) */
+[data-testid="component-shelf"]:has(.search-searchCategory-carouselButton) > div:first-child [data-encore-id="listRow"] > div > div:last-child:not(:first-child) { visibility: hidden; }
+[data-testid="component-shelf"] .search-searchCategory-carousel { opacity: 1 !important; visibility: visible !important; pointer-events: none; }
+[data-testid="component-shelf"] .search-searchCategory-carouselButton {
+  position: absolute !important; top: -54px; bottom: auto; margin: 0; width: 34px; height: 34px; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; animation: none !important; transform: none !important; translate: none !important;
+  background: var(--gl-surface) !important; backdrop-filter: none; border: 1px solid rgb(255 255 255 / 0.105); border-radius: 50%; box-shadow: none; color: var(--gl-texte-2);
+}
+[data-testid="component-shelf"] .search-searchCategory-carouselButton:first-child { left: auto; right: 42px; inset-inline: auto 42px; }
+[data-testid="component-shelf"] .search-searchCategory-carouselButton:last-child { left: auto; right: 1px; inset-inline: auto 1px; }
+[data-testid="component-shelf"] .search-searchCategory-carouselButton:hover { background: var(--gl-surface-survol) !important; color: var(--gl-texte); }
+[data-testid="component-shelf"] .search-searchCategory-contentArea { position: relative; }
+
+/* Cartes */
+.main-card-cardContainer { background: none !important; padding: 9px !important; border-radius: 0; }
+.main-card-cardContainer::before, .main-card-cardContainer::after { background: none !important; }
+.main-card-imageContainer { margin-bottom: 9px !important; transition: translate 280ms var(--gl-ressort); }
+.main-card-cardContainer:hover .main-card-imageContainer { translate: 0 -4px; }
+.main-cardImage-imageWrapper, .main-card-imageContainer img { border-radius: min(17cqw, 42px) !important; corner-shape: var(--gl-coins); }
+.main-card-imageContainer { container-type: inline-size; }
+.main-cardImage-imageWrapper { background: linear-gradient(147deg, #50496d, #211e32) !important; box-shadow: 0 0 22px rgb(0 0 0 / 0.38) !important; }
+.main-cardImage-imageWrapper::after { content: ""; position: absolute; inset: 0; border-radius: inherit; corner-shape: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); pointer-events: none; }
+.main-card-cardContainer:has([id*="spotify:artist:"], [id*="spotify:user:"]) :is(.main-cardImage-imageWrapper, .main-card-imageContainer img) { border-radius: 50% !important; corner-shape: round; }
+.main-card-cardContainer .main-card-PlayButtonContainer { right: 13px; inset-inline-end: 13px; bottom: 15px; width: 42px; height: 42px; box-shadow: none; background: none; }
+.main-card-PlayButtonContainer .main-playButton-PlayButton { width: 42px; height: 42px; }
+.main-card-cardTitleLink, .main-card-cardContainer [data-encore-id="cardTitle"] { height: auto !important; display: block; margin: 0 !important; padding: 0; }
+.main-card-cardContainer [data-encore-id="cardTitle"], .main-card-cardContainer [data-encore-id="cardTitle"] * { opacity: 1 !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; display: block; font-size: 15.5px; line-height: 23px; font-weight: 600; color: var(--gl-texte) !important; max-width: 100%; }
+.main-card-cardContainer [data-encore-id="cardSubtitle"], .main-card-cardContainer [data-encore-id="cardSubtitle"] * { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px !important; line-height: 20px !important; font-weight: 500; color: var(--gl-texte-2) !important; }
+.main-card-cardContainer [data-encore-id="cardSubtitle"], .main-card-cardContainer [data-encore-id="cardSubtitle"] > span, .main-card-cardContainer [data-encore-id="cardSubtitle"] > span > div { display: block; margin: 0; padding: 0; }

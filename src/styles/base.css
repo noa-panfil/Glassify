@@ -1,0 +1,29 @@
+/* ---------- Base ---------- */
+:root {
+  --gl-coins: superellipse(1.5);
+  --gl-lecture: linear-gradient(166deg, var(--gl-texte), #dacfff);
+  --gl-surface: linear-gradient(158deg, rgb(255 255 255 / 0.105), rgb(255 255 255 / 0.05));
+  --gl-surface-survol: linear-gradient(158deg, rgb(255 255 255 / 0.187), rgb(255 255 255 / 0.12));
+  --gl-surface-active: linear-gradient(rgb(192 173 255 / 0.11), rgb(192 173 255 / 0.11)), linear-gradient(158deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.106));
+  --gl-reflets:
+    inset 0 -1px 0 rgb(255 255 255 / 0.34),
+    inset 0 -2px 3px rgb(255 255 255 / 0.10),
+    inset 0 -10px 16px -8px rgb(255 255 255 / 0.09),
+    inset 0 0 1.5px rgb(255 255 255 / 0.14),
+    inset 0 10px 16px -10px rgb(255 255 255 / 0.05),
+    0 14px 46px rgb(0 0 0 / 0.10);
+  --gl-ressort: cubic-bezier(0.22, 1, 0.36, 1);
+  --encore-body-font-stack: var(--gl-police);
+  --encore-title-font-stack: var(--gl-police);
+  --encore-variable-font-stack: var(--gl-police);
+}
+html body, html body :is(h1, h2, h3, h4, p, a, span, div, button, input, kbd, label) { font-family: var(--gl-police); }
+html { background: #090911; }
+body, #main, .Root, .Root__top-container { background: transparent !important; }
+
+.encore-dark-theme, .encore-dark-theme .encore-base-set {
+  --text-base: var(--gl-texte);
+  --text-subdued: var(--gl-texte-2);
+  --text-bright-accent: var(--gl-accent);
+  --essential-bright-accent: var(--gl-accent);
+}

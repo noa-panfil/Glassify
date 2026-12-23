@@ -1,0 +1,17 @@
+/* Ordre de la cascade : chaque fichier est recopié ici par scripts/build.js. */
+@import "./settings.css";
+@import "./base.css";
+@import "./background.css";
+@import "./layout.css";
+@import "./titlebar.css";
+@import "./toolbar.css";
+@import "./sidebar.css";
+@import "./page.css";
+@import "./buttons.css";
+@import "./home.css";
+@import "./headers.css";
+@import "./tracklist.css";
+@import "./player.css";
+@import "./right-panel.css";
+@import "./lyrics.css";
+@import "./menus.css";
