@@ -13,7 +13,7 @@ const LIENS = [
   ["Folder", t.locaux, () => aller("/collection/local-files"), c => c === "/collection/local-files"],
 ];
 const lien = ([nom, texte, action], i) => {
-  const b = creer("button", { className: "gl-lien", title: texte, onclick: action }, icone(nom, nom === "Heart" ? "gl-coeur" : ""), creer("span", { textContent: texte }));
+  const b = creer("button", { className: "gl-lien", title: texte, onclick: () => partirVers(b, action) }, icone(nom, nom === "Heart" ? "gl-coeur" : ""), creer("span", { textContent: texte }));
   if (i !== undefined) b.style.top = `calc(75px + var(--gl-pas) * ${i})`;
   return b;
 };

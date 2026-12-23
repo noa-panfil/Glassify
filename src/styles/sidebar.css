@@ -8,10 +8,14 @@
 #gl-plier:hover { background: rgb(var(--gl-lumiere) / 0.115); color: var(--gl-texte) !important; }
 #gl-plier .gl-icone { width: 18px; height: 18px; --i: var(--gl-i-ChevronLeft); }
 .gl-lien { --gl-pas: 44px; position: absolute; left: 11px; right: 11px; height: 41px; display: flex; align-items: center; border-radius: 16px; corner-shape: var(--gl-coins); font-size: 15.5px !important; font-weight: 600 !important; color: var(--gl-texte-2) !important; text-align: start; border: 1px solid transparent !important; transition: background-color var(--gl-survol), color var(--gl-survol), scale 160ms; }
-.gl-lien .gl-icone { width: 21px; height: 21px; margin: 0 12px 0 11.5px; flex: none; }
+.gl-lien .gl-icone { width: 21px; height: 21px; margin: 0 12px 0 11.5px; flex: none; transition: background-color 320ms; }
 .gl-lien:hover { background: rgb(var(--gl-lumiere) / 0.08) !important; color: var(--gl-texte) !important; }
 .gl-lien:active { scale: 0.985; }
-.gl-lien.gl-actif { background: var(--gl-surface-active) !important; border-color: rgb(var(--gl-lumiere) / 0.185) !important; color: var(--gl-texte) !important; }
+.gl-lien.gl-actif { background: none !important; color: var(--gl-texte) !important; }
+/* La case de la page ouverte : une seule bulle, déplacée par src/scripts/bubble.js */
+#gl-bulle { position: absolute; top: 0; left: 0; box-sizing: border-box; border: 1px solid rgb(var(--gl-lumiere) / 0.185); border-radius: 16px; corner-shape: var(--gl-coins); background: var(--gl-surface-active); pointer-events: none; opacity: 0; will-change: translate, scale; --gl-glisse: cubic-bezier(0.45, 0.05, 0.1, 1); transition: translate 700ms var(--gl-glisse), width 700ms var(--gl-glisse), height 700ms var(--gl-glisse), opacity 220ms; }
+#gl-bulle.gl-visible { opacity: 1; }
+#gl-bulle.gl-suit { transition: opacity 220ms; }
 #gl-panneau .gl-lien.gl-actif .gl-icone { background: var(--gl-accent); }
 #gl-panneau .gl-lien .gl-icone.gl-coeur { background: var(--gl-rose); }
 #gl-reglages { bottom: 11px; height: 42px; }
@@ -41,7 +45,7 @@ html:not(.gl-agrandie) .main-yourLibraryX-libraryRootlist { padding: 0 !importan
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRow"] { padding: 0 8px !important; border-radius: 17.3px; corner-shape: var(--gl-coins); min-height: 61.3px; height: 61.3px; margin-bottom: 2.7px; column-gap: 13.3px; align-items: center; align-content: center; background: none; transition: background-color var(--gl-survol); }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRow"]::after { display: none; }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem [data-encore-id="listRow"]:hover { background: rgb(var(--gl-lumiere) / 0.08); }
-html:not(.gl-agrandie) .main-yourLibraryX-listItem[aria-selected="true"] [data-encore-id="listRow"] { background: rgb(var(--gl-lumiere) / 0.14); }
+html:not(.gl-agrandie) .main-yourLibraryX-listItem[aria-selected="true"] [data-encore-id="listRow"] { background: none; }
 html:not(.gl-agrandie) .main-yourLibraryX-listItem .x-entityImage-imageContainer,
 html:not(.gl-agrandie) .main-yourLibraryX-listItem .x-entityImage-imageContainer img { width: 45.3px !important; height: 45.3px !important; }
 .main-yourLibraryX-listItem .x-entityImage-imageContainer { border-radius: 17%; corner-shape: var(--gl-coins); overflow: hidden; box-shadow: none; }

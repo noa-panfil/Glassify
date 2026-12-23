@@ -8,6 +8,7 @@ function actualiser() {
   boutons.forEach((b, i) => poser(b, "gl-actif", ouverte ? i === 2 : LIENS[i][3](chemin)));
   poser(racine, "gl-paroles", !!$(".Root__top-container > .Root__cinema-view"));
   poser(reglages, "gl-actif", !ouverte && chemin === "/preferences");
+  placerBulle();
   const controles = $(".main-nowPlayingBar-extraControls");
   if (controles && details.parentElement !== controles) controles.append(details);
   poser(details, "gl-ouvert", !!$(".Root__right-sidebar-expanded .main-nowPlayingView-panel"));
@@ -28,7 +29,7 @@ menage.push(() => { arrete = true; });
 const planifier = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => { prevu = false; if (!arrete) actualiser(); }); } };
 const guetteur = new MutationObserver(planifier);
 // "style" n'est suivi que sur la barre latérale : la barre de progression le change en permanence
-guetteur.observe(grille, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "d", "id", "href"] });
+guetteur.observe(grille, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "d", "id", "href", "aria-selected"] });
 guetteur.observe(barre, { attributes: true, attributeFilter: ["style"] });
 menage.push(() => guetteur.disconnect(), History.listen(planifier));
 Spicetify.Player.addEventListener("songchange", planifier);

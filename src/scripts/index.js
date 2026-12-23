@@ -43,6 +43,8 @@
 
     // @include sidebar.js
 
+    // @include bubble.js
+
     // @include settings-panel.js
 
     // @include now-playing-panel.js
