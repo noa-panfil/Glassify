@@ -27,8 +27,8 @@
   --gl-courbe: 1;                              /* tous les arrondis */
   --gl-duree: 1;                               /* toutes les durées d'animation */
 
-  /* Boutons de Spotify absents de rustify : "none" = caché, "flex" = affiché */
-  --gl-voir-mini-lecteur: none;
+  /* Boutons de Spotify absents de rustify : "none" = caché, "grid" = affiché */
+  --gl-voir-mini-lecteur: grid;
   --gl-voir-apercu-artiste: none;
 
   --gl-police: "Inter", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", sans-serif;
@@ -862,6 +862,7 @@ html.gl-repliee #gl-reglages { right: 11px; }
   --gl-i-Info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z M12 11 L12 16.5'/%3E%3Cpath fill='black' d='M13.2 7.8 A1.2 1.2 0 1 1 10.8 7.8 A1.2 1.2 0 1 1 13.2 7.8 Z'/%3E%3C/svg%3E");
   --gl-i-VerifiedBadge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M22.37 12.00 L22.13 12.80 L21.53 13.51 L20.89 14.13 L20.49 14.76 L20.45 15.50 L20.60 16.38 L20.66 17.31 L20.39 18.10 L19.73 18.60 L18.82 18.82 L17.94 18.95 L17.25 19.22 L16.78 19.79 L16.38 20.60 L15.89 21.39 L15.20 21.86 L14.37 21.88 L13.51 21.53 L12.72 21.11 L12.00 20.93 L11.28 21.11 L10.49 21.53 L9.63 21.88 L8.80 21.86 L8.11 21.39 L7.62 20.60 L7.22 19.79 L6.75 19.22 L6.06 18.95 L5.18 18.82 L4.27 18.60 L3.61 18.10 L3.34 17.31 L3.40 16.38 L3.55 15.50 L3.51 14.76 L3.11 14.13 L2.47 13.51 L1.87 12.80 L1.63 12.00 L1.87 11.20 L2.47 10.49 L3.11 9.87 L3.51 9.24 L3.55 8.50 L3.40 7.62 L3.34 6.69 L3.61 5.90 L4.27 5.40 L5.18 5.18 L6.06 5.05 L6.75 4.78 L7.22 4.21 L7.62 3.40 L8.11 2.61 L8.80 2.14 L9.63 2.12 L10.49 2.47 L11.28 2.89 L12.00 3.07 L12.72 2.89 L13.51 2.47 L14.37 2.12 L15.20 2.14 L15.89 2.61 L16.38 3.40 L16.78 4.21 L17.25 4.78 L17.94 5.05 L18.82 5.18 L19.73 5.40 L20.39 5.90 L20.66 6.69 L20.60 7.62 L20.45 8.50 L20.49 9.24 L20.89 9.87 L21.53 10.49 L22.13 11.20 Z M18.56 8.35 L17.41 7.20 L9.99 14.62 L6.59 11.22 L5.44 12.37 L9.99 16.92 Z'/%3E%3C/svg%3E");
   --gl-i-Sliders: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M4 7 H13 M19 7 H20 M4 17 H5 M11 17 H20 M19 7 A3 3 0 1 1 13 7 A3 3 0 1 1 19 7 Z M11 17 A3 3 0 1 1 5 17 A3 3 0 1 1 11 17 Z'/%3E%3C/svg%3E");
+  --gl-i-MiniPlayer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' d='M20.5 10 V7.5 C20.5 6 19.5 5 18 5 H6 C4.5 5 3.5 6 3.5 7.5 V16.5 C3.5 18 4.5 19 6 19 H10'/%3E%3Cpath fill='black' d='M14.5 13 H20 C21 13 21.6 13.6 21.6 14.6 V18.4 C21.6 19.4 21 20 20 20 H14.5 C13.5 20 12.9 19.4 12.9 18.4 V14.6 C12.9 13.6 13.5 13 14.5 13 Z'/%3E%3C/svg%3E");
 }
 .main-globalNav-historyButtons > button:first-of-type svg > *,
 .main-globalNav-historyButtons > button:last-of-type svg > *,
@@ -886,6 +887,7 @@ html.gl-repliee #gl-reglages { right: 11px; }
 [data-testid="lyrics-button"] svg > *,
 [data-testid="control-button-queue"] svg > *,
 .main-nowPlayingBar-extraControls > span[role="presentation"] svg > *,
+[data-testid="pip-toggle-button"] svg > *,
 [data-testid="fullscreen-mode-button"] svg > *,
 .main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child button svg > *,
 .main-trackList-rowSectionEnd > button:first-child:not(:only-child) svg > * { display: none; }
@@ -912,6 +914,7 @@ html.gl-repliee #gl-reglages { right: 11px; }
 [data-testid="lyrics-button"] svg,
 [data-testid="control-button-queue"] svg,
 .main-nowPlayingBar-extraControls > span[role="presentation"] svg,
+[data-testid="pip-toggle-button"] svg,
 [data-testid="fullscreen-mode-button"] svg,
 .main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child button svg,
 .main-trackList-rowSectionEnd > button:first-child:not(:only-child) svg { background: currentColor; fill: none; mask: var(--gl-i) center / contain no-repeat; }
@@ -938,6 +941,7 @@ html.gl-repliee #gl-reglages { right: 11px; }
 [data-testid="lyrics-button"] svg { --gl-i: var(--gl-i-Mic); }
 [data-testid="control-button-queue"] svg { --gl-i: var(--gl-i-Queue); }
 .main-nowPlayingBar-extraControls > span[role="presentation"] svg { --gl-i: var(--gl-i-Devices); }
+[data-testid="pip-toggle-button"] svg { --gl-i: var(--gl-i-MiniPlayer); }
 [data-testid="fullscreen-mode-button"] svg { --gl-i: var(--gl-i-Expand); }
 .main-nowPlayingBar-left [data-testid="now-playing-widget-v2"] > div:last-child button svg { --gl-i: var(--gl-i-Heart); }
 .main-trackList-rowSectionEnd > button:first-child:not(:only-child) svg { --gl-i: var(--gl-i-Heart); }

@@ -26,8 +26,8 @@
   --gl-courbe: 1;                              /* tous les arrondis */
   --gl-duree: 1;                               /* toutes les durées d'animation */
 
-  /* Boutons de Spotify absents de rustify : "none" = caché, "flex" = affiché */
-  --gl-voir-mini-lecteur: none;
+  /* Boutons de Spotify absents de rustify : "none" = caché, "grid" = affiché */
+  --gl-voir-mini-lecteur: grid;
   --gl-voir-apercu-artiste: none;
 
   --gl-police: "Inter", "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", sans-serif;

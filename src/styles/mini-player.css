@@ -1,0 +1,36 @@
+/* Mini-lecteur : une fenêtre à part, où user.css n'est pas chargé.
+   Ce fichier et les couleurs des thèmes y sont déposés par src/scripts/mini-player.js. */
+@import "./settings.css";
+@import "./themes.css";
+:root { --gl-ressort: cubic-bezier(0.22, 1, 0.36, 1); --gl-coins: superellipse(1.5); --encore-body-font-stack: var(--gl-police); --encore-title-font-stack: var(--gl-police); }
+html, body { background: var(--gl-uni) !important; }
+body { font-family: var(--gl-police); }
+.encore-small-devices-theme { position: relative; z-index: 1; background: none !important; --background-base: transparent; --text-base: var(--gl-texte); --text-subdued: var(--gl-texte-2); --essential-base: var(--gl-texte); --essential-subdued: var(--gl-texte-2); }
+.encore-small-devices-theme > div, .encore-small-devices-theme > div > div:not([data-testid]), [data-testid="pip-hover-element"], [data-testid="pip-hover-element"]::before, [data-testid="pip-hover-element"] div { background: none !important; }
+
+/* Fond : la même pochette floutée que la fenêtre principale */
+#gl-fond-mini { position: fixed; inset: 0; z-index: 0; background: var(--gl-base); }
+#gl-fond-mini > div { position: absolute; inset: 0; background: center / cover; opacity: 0; transition: opacity 900ms ease-in-out; }
+#gl-fond-mini > div.gl-visible { opacity: 1; }
+#gl-fond-mini::after { content: ""; position: absolute; inset: 0; background: linear-gradient(188deg, rgb(var(--gl-voile) / var(--gl-voile-haut)), rgb(var(--gl-voile) / var(--gl-voile-bas))); }
+
+[data-testid="pip-hover-element"] img { border-radius: 22px !important; corner-shape: var(--gl-coins); box-shadow: 0 10px 30px rgb(0 0 0 / 0.4); }
+.encore-small-devices-theme a { color: inherit !important; }
+.encore-small-devices-theme .encore-internal-color-text-subdued { color: var(--gl-texte-2) !important; }
+[data-testid="context-item-info-title"] { color: var(--gl-texte) !important; font-weight: 700; }
+[data-testid="context-item-info-subtitles"] { color: var(--gl-texte-2) !important; }
+
+.encore-small-devices-theme > div > div:first-child svg { color: var(--gl-texte-2) !important; fill: currentColor; }
+
+/* Commandes, au survol : un panneau de verre par-dessus la pochette */
+[data-testid="document-pip-hover-element"] { border-radius: 20px !important; corner-shape: var(--gl-coins); overflow: hidden; background: var(--gl-teinte) !important; backdrop-filter: blur(18px) saturate(var(--gl-saturation)); box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.3), inset 0 0 1.5px rgb(255 255 255 / 0.2); --text-base: var(--gl-texte); --text-subdued: var(--gl-texte-2); --essential-base: var(--gl-texte); --essential-subdued: var(--gl-texte-2); }
+[data-testid="document-pip-hover-element"] div:not([class*="progress"]) { background: none !important; }
+[data-testid="document-pip-player-controls"] button { border-radius: 50%; color: var(--gl-texte-2) !important; transition: background-color var(--gl-survol), color var(--gl-survol); }
+[data-testid="document-pip-player-controls"] button:hover { color: var(--gl-texte) !important; }
+[data-testid="document-pip-player-controls"] button[class*="bright-accent"] { color: var(--gl-accent) !important; }
+[data-testid="control-button-playpause"] > span { background: linear-gradient(166deg, var(--gl-lecture-debut), var(--gl-lecture-fin)) !important; color: var(--gl-encre) !important; border-radius: 50%; }
+[data-testid="control-button-playpause"] svg { color: var(--gl-encre) !important; fill: currentColor; }
+
+.progress-bar { --bg-color: rgb(var(--gl-lumiere) / 0.2) !important; --fg-color: var(--gl-texte) !important; --is-active-fg-color: var(--gl-texte) !important; }
+[data-testid="playback-progressbar"] [data-testid="progress-bar-background"] { transition: scale 180ms var(--gl-ressort); }
+[data-testid="playback-progressbar"]:hover [data-testid="progress-bar-background"] { scale: 1 1.7; }

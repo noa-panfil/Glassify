@@ -40,6 +40,7 @@ const icons = [
   ['[data-testid="lyrics-button"] svg', "Mic"],
   ['[data-testid="control-button-queue"] svg', "Queue"],
   ['.main-nowPlayingBar-extraControls > span[role="presentation"] svg', "Devices"],
+  ['[data-testid="pip-toggle-button"] svg', "MiniPlayer"],
   ['[data-testid="fullscreen-mode-button"] svg', "Expand"],
   ...likeButtons.map((button) => [`${button} svg`, "Heart"]),
 ];

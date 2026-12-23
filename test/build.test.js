@@ -10,7 +10,7 @@ const css = files["user.css"].replace(/\/\*[\s\S]*?\*\//g, "");
 
 test("theme.js est un script valide et complet", () => {
   assert.doesNotThrow(() => new vm.Script(files["theme.js"]));
-  assert.doesNotMatch(files["theme.js"], /@include/);
+  assert.doesNotMatch(files["theme.js"], /@include|"@css/);
 });
 
 test("user.css est complet et ses accolades sont équilibrées", () => {

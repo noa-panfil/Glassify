@@ -37,6 +37,8 @@
 
     // @include cover-transition.js
 
+    // @include mini-player.js
+
     // @include titlebar.js
 
     // @include sidebar.js
