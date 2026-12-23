@@ -413,6 +413,11 @@ html.gl-agrandie .main-yourLibraryX-libraryRootlist .main-cardImage-imageWrapper
 #main-view section h2, #main-view h2[data-encore-id="text"], #main-view h2[data-encore-id="listRowTitle"] { font-size: 23px !important; line-height: 41px !important; font-weight: 700 !important; letter-spacing: 0 !important; color: var(--gl-texte) !important; }
 #main-view h2 a { color: inherit; text-decoration: none !important; }
 
+/* Invitation à un Blend : la note du bas suit le texte au lieu de former une bande sous le lecteur */
+#main-view [data-testid^="blend-"][data-testid$="-container"] { box-sizing: border-box; height: auto; min-height: calc(100vh - 300px); margin-top: 0; padding: 24px 32px 48px; overflow: visible; }
+#main-view [data-testid^="blend-"] h2[data-encore-id="text"] { max-width: 460px !important; font-size: 15.5px !important; line-height: 24px !important; font-weight: 400 !important; letter-spacing: 0; color: var(--gl-texte-2) !important; }
+#main-view [data-testid^="blend-"] p[data-encore-id="text"] { position: static; max-width: 640px; background: none; text-align: center; }
+
 /* ---------- Boutons ---------- */
 /* Lecture : dégradé blanc vers lilas, icône encre */
 .main-playButton-PlayButton { width: 44px; height: 44px; }
