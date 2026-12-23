@@ -212,8 +212,14 @@
       if (ControlMessageAPI?.setTitlebarHeight) {
         const regler = ControlMessageAPI.setTitlebarHeight;
         let demandee = 64;
-        ControlMessageAPI.setTitlebarHeight = h => { demandee = h; return regler.call(ControlMessageAPI, 1); };
-        ControlMessageAPI.setTitlebarHeight(demandee);
+        const reduire = () => regler.call(ControlMessageAPI, 1);
+        ControlMessageAPI.setTitlebarHeight = h => { demandee = h; return reduire(); };
+        // Au démarrage à froid, la demande se perd si la fenêtre n'est pas prête : on la renvoie. Passer par 2 force Spotify à l'appliquer.
+        const insister = () => { regler.call(ControlMessageAPI, 2); reduire(); };
+        insister();
+        const rappels = [1, 3, 6, 12, 25].map(s => setTimeout(insister, s * 1000));
+        addEventListener("focus", insister); addEventListener("resize", insister);
+        menage.push(() => { rappels.forEach(clearTimeout); removeEventListener("focus", insister); removeEventListener("resize", insister); });
         menage.push(() => { delete ControlMessageAPI.setTitlebarHeight; ControlMessageAPI.setTitlebarHeight(demandee); });
       }
     }
