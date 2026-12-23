@@ -6,6 +6,8 @@
 .main-home-filterChipsContainer .search-searchCategory-categoryGrid { height: 52px; padding: 0; margin: 0; display: flex; align-items: center; }
 .main-home-filterChipsContainer .search-searchCategory-carousel { display: none; }
 .main-home-filterChipsContainer .search-searchCategory-categoryGrid > div { padding-inline: 0 !important; }
+/* « Abonné » apparaît à côté de « Musique » ou « Podcasts » : Spotify le glisse 48px dessous, ce qui cachait la moitié du mot */
+html, .main-home-filterChipsContainer * { --secondary-chip-overlap: 0px !important; }
 .main-gridContainer-homepageContent { padding-top: 0 !important; }
 .main-gridContainer-homepageWithCarousels { margin-top: 0 !important; padding-top: 0 !important; }
 
