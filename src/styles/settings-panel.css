@@ -50,3 +50,6 @@
 html.gl-repliee #gl-apparence { display: none; }
 #gl-reglages { right: 56px; }
 html.gl-repliee #gl-reglages { right: 11px; }
+/* macOS n'a pas le logo pour ouvrir ce panneau : le bouton reste visible dans la barre repliée, au-dessus de « Préférences » */
+html.gl-mac.gl-repliee #gl-apparence { display: grid; right: 16px; bottom: 54px; }
+html.gl-mac.gl-repliee:not(.gl-agrandie) .main-navBar-mainNav, html.gl-mac.gl-repliee #gl-copie { bottom: 96px; }

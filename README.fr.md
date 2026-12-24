@@ -86,7 +86,7 @@ Tu peux ensuite supprimer le dossier `Themes\Glassify`, dans le dossier affiché
 
 ## Réglages
 
-Le plus simple : clique sur le logo en verre, en haut à gauche de Spotify, ou sur le bouton à côté de « Préférences ». Les choix sont gardés d'une session à l'autre.
+Le plus simple : clique sur le logo en verre, en haut à gauche de Spotify, ou sur le bouton à curseurs près de « Préférences ». Sous macOS, ce coin est pris par les boutons de la fenêtre : il n'y a pas de logo, seulement le bouton à curseurs. Les choix sont gardés d'une session à l'autre.
 
 Pour changer les valeurs d'origine, modifie [`src/styles/settings.css`](src/styles/settings.css) et, pour les couleurs, [`src/styles/themes.css`](src/styles/themes.css). Les plus utiles :
 

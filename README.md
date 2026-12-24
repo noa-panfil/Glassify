@@ -86,7 +86,7 @@ You can then delete the `Themes\Glassify` folder, inside the folder shown by `sp
 
 ## Settings
 
-Click the glass logo in the top-left corner of Spotify, or the button next to "Settings" in the sidebar. Your choices are kept between sessions.
+Click the glass logo in the top-left corner of Spotify, or the sliders button near "Settings" in the sidebar. On macOS, that corner holds the window buttons: there is no logo, only the sliders button. Your choices are kept between sessions.
 
 To change the default values, edit [`src/styles/settings.css`](src/styles/settings.css) and, for colors, [`src/styles/themes.css`](src/styles/themes.css). Then run `npm run build` and the installer from the project folder: `install.ps1` or `sh install.sh`.
 

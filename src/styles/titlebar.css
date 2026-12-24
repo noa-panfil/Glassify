@@ -15,10 +15,9 @@ html.gl-avec-logo { --gl-descente: calc(var(--gl-logo-taille) + 2 * var(--gl-log
 #gl-titre > #gl-logo:hover { scale: 1.06; }
 #gl-titre > #gl-logo:active { scale: 0.95; }
 html[data-gl-vue] #gl-titre > #gl-logo { left: 22px; top: 7px; width: 30px; height: 30px; }   /* paroles et plein écran : le nom de la playlist est juste dessous */
-/* macOS : les boutons rouge, jaune et vert occupent le coin. Le logo se met à leur droite, petit, et la barre remonte. */
+/* macOS : ce coin appartient aux boutons rouge, jaune et vert. Pas de logo, et la barre garde sa hauteur. */
 html.gl-mac { --gl-descente: 0px !important; }
-html.gl-mac #gl-titre > button { left: 92px; }
-html.gl-mac #gl-titre > #gl-logo { left: 92px; top: 6px; width: 30px; height: 30px; }
+html.gl-mac #gl-titre > button { display: none; }
 #gl-logo svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 5px rgb(0 0 0 / 0.3)); }
 #gl-logo stop { stop-color: rgb(var(--gl-logo)); }
 #gl-logo-corps stop:nth-child(1) { stop-opacity: 0.34; }
