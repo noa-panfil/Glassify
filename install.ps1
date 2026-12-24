@@ -17,7 +17,10 @@ param([switch]$CopyOnly, [switch]$Check)
 
     function Invoke-Spicetify {
         & $spicetify @args
-        if ($LASTEXITCODE -ne 0) { throw "Failed: spicetify $args" }
+        if ($LASTEXITCODE -eq 0) { return }
+        $me = New-Object Security.Principal.WindowsPrincipal ([Security.Principal.WindowsIdentity]::GetCurrent())
+        if ($me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Spicetify refuses to run as administrator. Open a normal PowerShell window (not "Run as administrator"), then run this command again.' }
+        throw "Failed: spicetify $args"
     }
     function Get-SettingValue($File, $Pattern) {
         if (-not $File -or -not (Test-Path -LiteralPath $File)) { return $null }
@@ -82,7 +85,7 @@ param([switch]$CopyOnly, [switch]$Check)
         if (-not $spotify -or -not (Test-Path -LiteralPath $spotify)) { throw 'Spotify was not found. Install it from https://www.spotify.com/download/windows (the Microsoft Store version does not work), then run this command again.' }
         if (-not $prefs -or -not (Test-Path -LiteralPath $prefs)) { throw 'Open Spotify, log in, wait a minute, then run this command again.' }
         $current = Get-SettingValue $prefs '^app\.last-launched-version="(.+)"'
-        $changed = (Test-Path -LiteralPath (Join-Path $spotify 'Apps\xpui.spa')) -or -not $saved -or ($current -and $current -ne $saved)
+        $changed = (Test-Path -LiteralPath (Join-Path $spotify 'Apps\xpui.spa')) -or ($saved -and $current -and $current -ne $saved)
         Write-Host "Spotify $current, Spicetify backup: $(if ($saved) { $saved } else { 'none' })"
         if ($Check) { Write-Host $(if ($changed) { 'Spotify has changed: the backup would be redone, then Glassify applied.' } else { 'Spotify has not changed: Glassify would be applied.' }); return }
         # Une nouvelle version de Spotify demande souvent une nouvelle version de Spicetify

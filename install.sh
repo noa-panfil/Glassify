@@ -65,7 +65,7 @@ main() {
   saved=$(setting version)
   current=$(sed -n 's/^app\.last-launched-version="\(.*\)"/\1/p' "$prefs" | head -n 1)
   changed=
-  if [ -f "$spotify/Apps/xpui.spa" ] || [ -z "$saved" ] || { [ -n "$current" ] && [ "$current" != "$saved" ]; }; then changed=1; fi
+  if [ -f "$spotify/Apps/xpui.spa" ] || { [ -n "$saved" ] && [ -n "$current" ] && [ "$current" != "$saved" ]; }; then changed=1; fi
   if [ -n "$changed" ] && [ -z "$new" ]; then "$spicetify" update || say "Spicetify could not be updated. Continuing with the installed version."; fi
 
   # 3. Les fichiers du thème, tous téléchargés avant la copie

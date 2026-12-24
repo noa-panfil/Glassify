@@ -13,7 +13,7 @@ const root = path.join(__dirname, "..");
 const script = path.join(root, windows ? "install.ps1" : "install.sh");
 const expected = fs.readdirSync(path.join(root, "dist/Glassify")).sort();
 
-async function run({ saved = "1.0", current = "1.0", online = false, missing = "", spicetify = true, spotify = true } = {}) {
+async function run({ saved = "1.0", current = "1.0", online = false, spa = false, missing = "", spicetify = true, spotify = true } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "glassify-"));
   const at = (name) => path.join(dir, name);
   const server = http.createServer((request, response) => {
@@ -33,6 +33,7 @@ async function run({ saved = "1.0", current = "1.0", online = false, missing = "
     for (const folder of ["temp", "bin", "home", "Spotify/Apps"]) fs.mkdirSync(at(folder), { recursive: true });
     if (!spotify) fs.rmSync(at("Spotify"), { recursive: true });
     else fs.writeFileSync(at("Spotify/Spotify.exe"), "");
+    if (spotify && spa) fs.writeFileSync(at("Spotify/Apps/xpui.spa"), "");
     fs.writeFileSync(at("prefs"), `app.last-launched-version="${current}"\n`);
     fs.writeFileSync(at("config.ini"), `[Setting]\nspotify_path = ${spotify ? at("Spotify") : ""}\nprefs_path = ${at("prefs")}\n[Backup]\nversion = ${saved}\nwith = 2.0.0\n`);
     if (spicetify && windows) {
@@ -92,7 +93,9 @@ test("installation en une ligne : les fichiers sont téléchargés", async () =>
 });
 
 test("Spicetify jamais utilisé : la sauvegarde est faite", async () => {
-  assert.deepEqual((await run({ saved: "" })).calls, ["update", "backup apply"]);
+  assert.deepEqual((await run({ saved: "", spa: true })).calls, ["update", "backup apply"]);
+  // Déjà modifié, version inconnue : refaire la sauvegarde échouerait
+  assert.deepEqual((await run({ saved: "" })).calls, ["apply"]);
 });
 
 test("Spotify mis à jour : la même commande répare le thème", async () => {

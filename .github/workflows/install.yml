@@ -55,7 +55,17 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: |
-          .\install.ps1
+          # La machine est en administrateur, ce que Spicetify refuse : on relance avec les droits d'un utilisateur normal
+          $log = "$env:RUNNER_TEMP\install.log"
+          function Install-AsUser {
+            Remove-Item $log, "$log.code" -ErrorAction SilentlyContinue
+            Set-Content "$env:RUNNER_TEMP\run.cmd" "@cd /d $PWD`r`n@powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 > $log 2>&1`r`n@echo %errorlevel% > $log.code"
+            runas /trustlevel:0x20000 "$env:RUNNER_TEMP\run.cmd"
+            for ($i = 0; $i -lt 120 -and -not (Test-Path "$log.code"); $i++) { Start-Sleep 1 }
+            Get-Content $log | Select-String -NotMatch '\[\d+/\d+\]'
+            if ((Get-Content "$log.code").Trim() -ne '0') { throw 'Installation en echec.' }
+          }
+          Install-AsUser
           if (-not (Select-String -Quiet -SimpleMatch 'gl-titre' "$env:APPDATA\Spotify\Apps\xpui\user.css")) { throw 'Le theme est absent de Spotify.' }
           Write-Host '--- second passage'
-          .\install.ps1
+          Install-AsUser
