@@ -1,6 +1,6 @@
 # Glassify : un thème « liquid glass » pour Spotify
 
-[English](README.md) · **Français**
+[English](README.md) · **Français** · [Installer](#installation)
 
 Glassify est un thème [Spicetify](https://spicetify.app) gratuit et open source qui donne à l'application Spotify officielle un style « glassmorphism » : panneaux en verre dépoli, fonds floutés et couleurs tirées de la pochette du titre en cours. Il s'installe en une commande sous Windows, macOS et Linux.
 
@@ -14,13 +14,46 @@ Glassify ne change que l'apparence : la lecture, le compte et les fonctions rest
   <a href="docs/install/linux.fr.md"><img src="docs/icons/linux.svg" width="36" alt="Guide Linux"></a>
 </p>
 
-![Page d'un artiste avec le thème violet](docs/artiste.webp)
+![Glassify sur l'accueil de Spotify, aux couleurs de l'album en cours](docs/accueil.webp)
 
-Les noms, les pochettes et les paroles de ces images sont inventés.
+## En vidéo
 
-| Panneau de réglages, thème bleu nuit | Thème clair | Paroles en grand |
-| --- | --- | --- |
-| ![Panneau de réglages de Glassify](docs/reglages.webp) | ![Page d'un artiste avec le thème clair](docs/clair.webp) | ![Paroles à côté de la pochette, avec un texte d'exemple](docs/paroles.webp) |
+https://github.com/user-attachments/assets/691b107f-bce3-40f5-91c4-d428ff6771f1
+
+47 secondes. Le lecteur démarre sans le son : pense à l'activer. La vidéo et les images sont en anglais, mais l'interface suit la langue de ton Spotify.
+
+## Il prend la couleur de ta musique
+
+La pochette du titre en cours éclaire toute la fenêtre. Voici cinq artistes, avec le même thème :
+
+<p align="center">
+  <img src="docs/artiste-don-toliver.webp" width="49%" alt="Page de Don Toliver, violette et rouge">
+  <img src="docs/artiste-drake.webp" width="49%" alt="Page de Drake, brune et dorée">
+</p>
+<p align="center">
+  <img src="docs/artiste-kendrick-lamar.webp" width="32%" alt="Page de Kendrick Lamar, rouge et grise">
+  <img src="docs/artiste-bad-bunny.webp" width="32%" alt="Page de Bad Bunny, rouge, jaune et verte">
+  <img src="docs/artiste-eminem.webp" width="32%" alt="Page d'Eminem, bleu profond">
+</p>
+
+## Quatre thèmes
+
+Le violet est celui des images du dessus. Les trois autres sont le bleu nuit, le noir pur et le clair :
+
+<p align="center">
+  <img src="docs/theme-bleu-nuit.webp" width="32%" alt="Thème bleu nuit">
+  <img src="docs/theme-noir.webp" width="32%" alt="Thème noir pur">
+  <img src="docs/theme-clair.webp" width="32%" alt="Thème clair">
+</p>
+
+## Réglages et paroles
+
+Un panneau de réglages intégré à Spotify, et les paroles en grand à côté de la pochette :
+
+<p align="center">
+  <img src="docs/reglages.webp" width="49%" alt="Panneau de réglages de Glassify : thème, couleur, flou, opacité, arrondis">
+  <img src="docs/paroles.webp" width="49%" alt="Paroles en grand à côté de la pochette, avec une chanson inventée">
+</p>
 
 ## Installation
 
@@ -153,3 +186,5 @@ Les icônes des systèmes viennent de [Simple Icons](https://simpleicons.org) (C
 Glassify est distribué sous [licence MIT](LICENSE). Ce projet n'est pas affilié à Spotify AB, ni approuvé par Spotify.
 
 Spotify et son logo sont des marques de Spotify AB. Windows, macOS, Linux et leurs logos appartiennent à leurs propriétaires respectifs. Glassify ne contient aucune copie du logo : le thème affiche celui que l'application contient déjà. La licence MIT ne couvre pas ces marques.
+
+Les pochettes, les photos et les noms d'artistes des images et de la vidéo appartiennent à leurs propriétaires. Ils servent seulement à montrer le thème : ces artistes et leurs labels ne sont pas affiliés à Glassify. La chanson de l'image des paroles est inventée, et la musique de la vidéo est libre de droits ([Mixkit](https://mixkit.co)) : elle n'est pas des artistes montrés.

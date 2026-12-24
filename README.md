@@ -1,6 +1,6 @@
 # Glassify: a liquid glass theme for Spotify
 
-**English** · [Français](README.fr.md)
+**English** · [Français](README.fr.md) · [Install](#installation)
 
 Glassify is a free, open-source [Spicetify](https://spicetify.app) theme that gives the official Spotify desktop app a glassmorphism look: frosted-glass panels, blurred backgrounds and colors taken from the cover of the current track. It installs with one command on Windows, macOS and Linux.
 
@@ -14,13 +14,46 @@ Glassify only changes how Spotify looks: playback, your account and all features
   <a href="docs/install/linux.md"><img src="docs/icons/linux.svg" width="36" alt="Linux guide"></a>
 </p>
 
-![Artist page with the violet theme](docs/artiste.webp)
+![Glassify on Spotify's home page, colored by the album being played](docs/accueil.webp)
 
-The names, covers and lyrics in these images are made up.
+## See it in motion
 
-| Settings panel, midnight theme | Light theme | Large lyrics |
-| --- | --- | --- |
-| ![Glassify settings panel](docs/reglages.webp) | ![Artist page with the light theme](docs/clair.webp) | ![Lyrics next to the cover, with sample text](docs/paroles.webp) |
+https://github.com/user-attachments/assets/691b107f-bce3-40f5-91c4-d428ff6771f1
+
+47 seconds. The player starts muted: turn the sound on.
+
+## It takes the color of your music
+
+The cover of the current track lights up the whole window. Here are five artists, with the same theme:
+
+<p align="center">
+  <img src="docs/artiste-don-toliver.webp" width="49%" alt="Don Toliver's page, violet and red">
+  <img src="docs/artiste-drake.webp" width="49%" alt="Drake's page, brown and gold">
+</p>
+<p align="center">
+  <img src="docs/artiste-kendrick-lamar.webp" width="32%" alt="Kendrick Lamar's page, red and grey">
+  <img src="docs/artiste-bad-bunny.webp" width="32%" alt="Bad Bunny's page, red, yellow and green">
+  <img src="docs/artiste-eminem.webp" width="32%" alt="Eminem's page, deep blue">
+</p>
+
+## Four themes
+
+Violet is the one above. The other three are midnight, black and light:
+
+<p align="center">
+  <img src="docs/theme-bleu-nuit.webp" width="32%" alt="Midnight theme">
+  <img src="docs/theme-noir.webp" width="32%" alt="Black theme">
+  <img src="docs/theme-clair.webp" width="32%" alt="Light theme">
+</p>
+
+## Settings and lyrics
+
+A settings panel built into Spotify, and large lyrics next to the cover:
+
+<p align="center">
+  <img src="docs/reglages.webp" width="49%" alt="Glassify settings panel: theme, color, blur, opacity, corner radius">
+  <img src="docs/paroles.webp" width="49%" alt="Large lyrics next to the cover, with a made-up song">
+</p>
 
 ## Installation
 
@@ -121,3 +154,5 @@ The system icons come from [Simple Icons](https://simpleicons.org) (CC0), except
 Glassify is released under the [MIT license](LICENSE). This project is not affiliated with or endorsed by Spotify AB.
 
 Spotify and its logo are trademarks of Spotify AB. Windows, macOS and Linux and their logos belong to their respective owners. Glassify contains no copy of the logo: the theme displays the one already present in the app. The MIT license does not cover these trademarks.
+
+The covers, photos and artist names in the images and the video belong to their owners. They only show what the theme looks like: these artists and their labels are not affiliated with Glassify. The song in the lyrics image is made up, and the music in the video is royalty-free ([Mixkit](https://mixkit.co)), not by the artists shown.
