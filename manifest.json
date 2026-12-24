@@ -1,7 +1,7 @@
 {
   "name": "Glassify",
   "description": "A frosted-glass interface for Spotify, tinted by the cover of the current track. Four themes and a built-in settings panel.",
-  "preview": "docs/artiste.webp",
+  "preview": "docs/accueil.webp",
   "readme": "README.md",
   "usercss": "dist/Glassify/user.css",
   "schemes": "dist/Glassify/color.ini",
