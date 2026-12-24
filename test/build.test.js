@@ -63,13 +63,15 @@ test("le logo de Spotify n'est pas copié dans le thème", () => {
   }
 });
 
-test("les fichiers cités par manifest.json et les README existent", () => {
+test("les fichiers cités par manifest.json et la documentation existent", () => {
   const root = path.join(__dirname, "..");
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   const cited = [manifest.preview, manifest.readme, manifest.usercss, manifest.schemes, ...manifest.include.map((url) => url.split("/Glassify/").slice(1).join("/Glassify/"))];
-  for (const name of ["README.md", "README.fr.md"]) {
+  const guides = fs.readdirSync(path.join(root, "docs/install")).map((name) => `docs/install/${name}`);
+  for (const name of ["README.md", "README.fr.md", ...guides]) {
     const text = fs.readFileSync(path.join(root, name), "utf8");
-    cited.push(...[...text.matchAll(/\]\((?!https?:|#)([^)]+)\)/g)].map((m) => m[1]));
+    const links = [...text.matchAll(/\]\((?!https?:|#)([^)]+)\)|(?:src|href)="(?!https?:)([^"]+)"/g)].map((m) => m[1] || m[2]);
+    cited.push(...links.map((link) => path.join(path.dirname(name), link)));
   }
   for (const file of cited) assert.ok(fs.existsSync(path.join(root, file)), file);
 });

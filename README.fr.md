@@ -6,6 +6,14 @@ Un thème [Spicetify](https://spicetify.app) qui habille le client Spotify offic
 
 Glassify ne change que l'apparence : la lecture, le compte et les fonctions restent ceux de Spotify.
 
+<p align="center">
+  <a href="docs/install/windows.fr.md"><img src="docs/icons/windows.svg" width="36" alt="Guide Windows"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="docs/install/macos.fr.md"><img src="docs/icons/macos.svg" width="36" alt="Guide macOS"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="docs/install/linux.fr.md"><img src="docs/icons/linux.svg" width="36" alt="Guide Linux"></a>
+</p>
+
 ![Page d'un artiste avec le thème violet](docs/artiste.webp)
 
 Les noms, les pochettes et les paroles de ces images sont inventés.
@@ -13,6 +21,57 @@ Les noms, les pochettes et les paroles de ces images sont inventés.
 | Panneau de réglages, thème bleu nuit | Thème clair | Paroles en grand |
 | --- | --- | --- |
 | ![Panneau de réglages de Glassify](docs/reglages.webp) | ![Page d'un artiste avec le thème clair](docs/clair.webp) | ![Paroles à côté de la pochette, avec un texte d'exemple](docs/paroles.webp) |
+
+## Installation
+
+Installe [Spotify](https://www.spotify.com/download), connecte-toi et attends une minute. Lance ensuite la commande de ton système : elle installe [Spicetify](https://spicetify.app) si tu ne l'as pas, puis le thème, et redémarre Spotify.
+
+### <img src="docs/icons/windows.svg" width="20" alt=""> Windows
+
+Dans une fenêtre PowerShell normale, pas « en tant qu'administrateur » :
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.ps1 | iex
+```
+
+[Guide Windows](docs/install/windows.fr.md) : étapes, version du Microsoft Store, dépannage.
+
+### <img src="docs/icons/macos.svg" width="20" alt=""> macOS
+
+Dans le Terminal :
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.sh | sh
+```
+
+[Guide macOS](docs/install/macos.fr.md) : étapes, autorisation de macOS, dépannage.
+
+### <img src="docs/icons/linux.svg" width="20" alt=""> Linux
+
+Dans un terminal, sans `sudo` :
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.sh | sh
+```
+
+[Guide Linux](docs/install/linux.fr.md) : .deb, Flatpak, Arch, Snap, dépannage.
+
+### Mettre à jour, réparer, désinstaller
+
+Relance la même commande pour mettre Glassify à jour, ou pour le remettre en place après une mise à jour de Spotify. Pour revenir au Spotify d'origine, lance `spicetify restore`.
+
+### Compatibilité
+
+| | Système | Installation | Affichage |
+| --- | --- | --- | --- |
+| <img src="docs/icons/windows.svg" width="16" alt=""> | Windows 11 | ✅ Testée | ✅ Testé |
+| <img src="docs/icons/windows.svg" width="16" alt=""> | Windows 10 | Devrait marcher, pas testée | Pas encore vérifié |
+| <img src="docs/icons/macos.svg" width="16" alt=""> | macOS | ✅ Testée sur une machine neuve | Pas encore vérifié sur un vrai Mac |
+| <img src="docs/icons/linux.svg" width="16" alt=""> | Linux (.deb) | ✅ Testée sur une machine neuve | Pas encore vérifié sur un vrai PC |
+| <img src="docs/icons/linux.svg" width="16" alt=""> | Linux (Flatpak, Arch) | Prévue, pas testée | Pas encore vérifié |
+| | Microsoft Store, Snap | ❌ Impossible à modifier | |
+
+Développé avec Spotify 1.3.14 et Spicetify 2.46.7. Si quelque chose s'affiche mal, [ouvre un ticket](https://github.com/noa-panfil/Glassify/issues) avec ton système, ta version de Spotify et une capture.
 
 ## Ce qui change
 
@@ -30,59 +89,6 @@ Les noms, les pochettes et les paroles de ces images sont inventés.
 - **Pages retravaillées** : accueil, artiste, album, playlist, bibliothèque, recherche et paroles.
 
 L'interface ajoutée est en français ou en anglais, selon la langue de Spotify.
-
-## Installation
-
-1. Installe [Spotify](https://www.spotify.com/download), connecte-toi et attends une minute.
-2. Lance une seule commande. Elle installe [Spicetify](https://spicetify.app) si tu ne l'as pas, puis le thème, et redémarre Spotify.
-
-**Windows**, dans une fenêtre PowerShell normale (pas « en tant qu'administrateur ») :
-
-```powershell
-iwr -useb https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.ps1 | iex
-```
-
-**macOS et Linux**, dans un terminal :
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.sh | sh
-```
-
-**Relance la même commande** pour mettre Glassify à jour, ou pour le remettre en place après une mise à jour de Spotify.
-
-### Compatibilité
-
-| Système | Installation | Affichage |
-| --- | --- | --- |
-| Windows 11 | Testée | Testé |
-| Windows 10 | Devrait marcher, pas testée | Pas encore vérifié |
-| macOS | Testée sur une machine neuve | Pas encore vérifié sur un vrai Mac |
-| Linux (.deb) | Testée sur une machine neuve | Pas encore vérifié sur un vrai PC |
-| Linux (Flatpak, spotify-launcher) | Prévue, pas testée | Pas encore vérifié |
-| Microsoft Store, Snap | Impossible : ces versions ne peuvent pas être modifiées | |
-
-- Sous macOS, si le système bloque la modification, autorise ton terminal dans *Réglages Système > Confidentialité et sécurité > Gestion des apps*.
-- Sous Linux, ton mot de passe peut être demandé : Spicetify doit pouvoir écrire dans le dossier de Spotify.
-- Sous macOS et Linux, la fenêtre garde les boutons du système.
-
-Développé avec Spotify 1.3.14 et Spicetify 2.46.7. Si quelque chose s'affiche mal, [ouvre un ticket](https://github.com/noa-panfil/Glassify/issues) avec ton système, ta version de Spotify et une capture.
-
-## Désinstallation
-
-Pour revenir au Spotify d'origine :
-
-```powershell
-spicetify restore
-```
-
-Pour garder Spicetify avec un autre thème, remplace `NomDuTheme` par le sien :
-
-```powershell
-spicetify config current_theme NomDuTheme
-spicetify apply
-```
-
-Tu peux ensuite supprimer le dossier `Themes\Glassify`, dans le dossier affiché par `spicetify path userdata`.
 
 ## Réglages
 
@@ -142,6 +148,8 @@ npm test
 
 Le design reproduit celui de [rustify](https://github.com/Davidonchik/rustify), adapté ici au client officiel. Les icônes viennent de [rust-glass](https://github.com/MasterKPG/rust-glass). `rustify` est sous licence MIT, `rust-glass` sous licence MIT ou Apache 2.0 au choix : Glassify les utilise sous licence MIT, reproduite dans [`licenses/`](licenses).
 
+Les icônes des systèmes viennent de [Simple Icons](https://simpleicons.org) (CC0), sauf celle de Windows.
+
 Glassify est distribué sous [licence MIT](LICENSE). Ce projet n'est pas affilié à Spotify AB, ni approuvé par Spotify.
 
-Spotify et son logo sont des marques de Spotify AB. Glassify ne contient aucune copie du logo : le thème affiche celui que l'application contient déjà. La licence MIT ne couvre pas ces marques.
+Spotify et son logo sont des marques de Spotify AB. Windows, macOS, Linux et leurs logos appartiennent à leurs propriétaires respectifs. Glassify ne contient aucune copie du logo : le thème affiche celui que l'application contient déjà. La licence MIT ne couvre pas ces marques.
