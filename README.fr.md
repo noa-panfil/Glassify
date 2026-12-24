@@ -1,8 +1,8 @@
-# Glassify
+# Glassify : un thème « liquid glass » pour Spotify
 
 [English](README.md) · **Français**
 
-Un thème [Spicetify](https://spicetify.app) qui habille le client Spotify officiel d'une interface en verre dépoli, teintée par la pochette du titre en cours.
+Glassify est un thème [Spicetify](https://spicetify.app) gratuit et open source qui donne à l'application Spotify officielle un style « glassmorphism » : panneaux en verre dépoli, fonds floutés et couleurs tirées de la pochette du titre en cours. Il s'installe en une commande sous Windows, macOS et Linux.
 
 Glassify ne change que l'apparence : la lecture, le compte et les fonctions restent ceux de Spotify.
 
