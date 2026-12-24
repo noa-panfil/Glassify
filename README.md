@@ -33,33 +33,39 @@ The added interface is in English or French, depending on Spotify's language.
 
 ## Installation
 
-You need Windows, the classic version of Spotify (not the Microsoft Store one) and [Spicetify](https://spicetify.app/docs/getting-started). Node.js is only needed to modify the theme.
+1. Install [Spotify](https://www.spotify.com/download), log in and wait a minute.
+2. Run one command. It installs [Spicetify](https://spicetify.app) if you don't have it, then the theme, and restarts Spotify.
 
-In a PowerShell window **without** administrator rights:
+**Windows**, in a normal PowerShell window (not "as administrator"):
 
 ```powershell
 iwr -useb https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.ps1 | iex
 ```
 
-The script copies the theme, enables it and restarts Spotify.
+**macOS and Linux**, in a terminal:
 
-You can also download the project and run the same script from its folder:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+```sh
+curl -fsSL https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.sh | sh
 ```
 
-Developed and tested on a single PC, with Windows 11, Spotify 1.3.14 and Spicetify 2.46.7. If something looks wrong on yours, [open an issue](https://github.com/noa-panfil/Glassify/issues) with your Spotify version and a screenshot.
+**Run the same command again** to update Glassify, or to bring it back after a Spotify update.
 
-## Updating
+### Compatibility
 
-Run the installation command again to get the latest version. A Spotify update can remove or break the theme: in that case, download the project and run this from its folder to put everything back in place.
+| System | Installation | Display |
+| --- | --- | --- |
+| Windows 11 | Tested | Tested |
+| Windows 10 | Should work, not tested | Not checked yet |
+| macOS | Tested on a blank machine | Not checked on a real Mac yet |
+| Linux (.deb) | Tested on a blank machine | Not checked on a real PC yet |
+| Linux (Flatpak, spotify-launcher) | Supported, not tested | Not checked yet |
+| Microsoft Store, Snap | Not possible: these versions cannot be modified | |
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\update.ps1
-```
+- On macOS, if the system blocks the change, allow your terminal in *System Settings > Privacy & Security > App Management*.
+- On Linux, your password may be asked: Spicetify needs to write in Spotify's folder.
+- On macOS and Linux, the window keeps the system's own buttons.
 
-It fetches the latest version of Glassify, updates Spicetify and redoes its backup if Spotify has changed, then applies the theme. Add `-Check` to see what it would do without changing anything.
+Developed with Spotify 1.3.14 and Spicetify 2.46.7. If something looks wrong, [open an issue](https://github.com/noa-panfil/Glassify/issues) with your system, your Spotify version and a screenshot.
 
 ## Uninstalling
 
@@ -82,7 +88,7 @@ You can then delete the `Themes\Glassify` folder, inside the folder shown by `sp
 
 Click the glass logo in the top-left corner of Spotify, or the button next to "Settings" in the sidebar. Your choices are kept between sessions.
 
-To change the default values, edit [`src/styles/settings.css`](src/styles/settings.css) and, for colors, [`src/styles/themes.css`](src/styles/themes.css). Then run `npm run build` and `install.ps1` again.
+To change the default values, edit [`src/styles/settings.css`](src/styles/settings.css) and, for colors, [`src/styles/themes.css`](src/styles/themes.css). Then run `npm run build` and the installer from the project folder: `install.ps1` or `sh install.sh`.
 
 ## Development
 

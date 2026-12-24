@@ -33,33 +33,39 @@ L'interface ajoutée est en français ou en anglais, selon la langue de Spotify.
 
 ## Installation
 
-Il faut Windows, Spotify en version classique (pas celle du Microsoft Store) et [Spicetify](https://spicetify.app/docs/getting-started). Node.js n'est utile que pour modifier le thème.
+1. Installe [Spotify](https://www.spotify.com/download), connecte-toi et attends une minute.
+2. Lance une seule commande. Elle installe [Spicetify](https://spicetify.app) si tu ne l'as pas, puis le thème, et redémarre Spotify.
 
-Dans un PowerShell **sans** droits administrateur :
+**Windows**, dans une fenêtre PowerShell normale (pas « en tant qu'administrateur ») :
 
 ```powershell
 iwr -useb https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.ps1 | iex
 ```
 
-Le script copie le thème, l'active et redémarre Spotify.
+**macOS et Linux**, dans un terminal :
 
-Tu peux aussi télécharger le projet et lancer le même script depuis son dossier :
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+```sh
+curl -fsSL https://raw.githubusercontent.com/noa-panfil/Glassify/main/install.sh | sh
 ```
 
-Développé et testé sur un seul PC, avec Windows 11, Spotify 1.3.14 et Spicetify 2.46.7. Si quelque chose s'affiche mal chez toi, [ouvre un ticket](https://github.com/noa-panfil/Glassify/issues) avec ta version de Spotify et une capture.
+**Relance la même commande** pour mettre Glassify à jour, ou pour le remettre en place après une mise à jour de Spotify.
 
-## Mise à jour
+### Compatibilité
 
-Une mise à jour de Spotify peut retirer ou casser le thème. Relance la commande d'installation pour avoir la dernière version. Si Spotify lui-même a été mis à jour, télécharge le projet et lance cette commande depuis son dossier : elle remet tout en place.
+| Système | Installation | Affichage |
+| --- | --- | --- |
+| Windows 11 | Testée | Testé |
+| Windows 10 | Devrait marcher, pas testée | Pas encore vérifié |
+| macOS | Testée sur une machine neuve | Pas encore vérifié sur un vrai Mac |
+| Linux (.deb) | Testée sur une machine neuve | Pas encore vérifié sur un vrai PC |
+| Linux (Flatpak, spotify-launcher) | Prévue, pas testée | Pas encore vérifié |
+| Microsoft Store, Snap | Impossible : ces versions ne peuvent pas être modifiées | |
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\update.ps1
-```
+- Sous macOS, si le système bloque la modification, autorise ton terminal dans *Réglages Système > Confidentialité et sécurité > Gestion des apps*.
+- Sous Linux, ton mot de passe peut être demandé : Spicetify doit pouvoir écrire dans le dossier de Spotify.
+- Sous macOS et Linux, la fenêtre garde les boutons du système.
 
-Elle récupère la dernière version de Glassify, met à jour Spicetify et refait sa sauvegarde si Spotify a changé, puis applique le thème. Ajoute `-Check` pour savoir ce qui serait fait, sans rien modifier.
+Développé avec Spotify 1.3.14 et Spicetify 2.46.7. Si quelque chose s'affiche mal, [ouvre un ticket](https://github.com/noa-panfil/Glassify/issues) avec ton système, ta version de Spotify et une capture.
 
 ## Désinstallation
 
@@ -95,7 +101,7 @@ Pour changer les valeurs d'origine, modifie [`src/styles/settings.css`](src/styl
 | `--gl-lecteur-max` | Largeur maximale du lecteur | `100%` |
 | `--gl-voir-mini-lecteur` | Bouton du mini-lecteur (`none` pour le masquer) | `grid` |
 
-Après une modification, lance `npm run build`, puis de nouveau `install.ps1`.
+Après une modification, lance `npm run build`, puis l'installateur depuis le dossier du projet : `install.ps1` ou `sh install.sh`.
 
 ## Développement
 
@@ -122,7 +128,7 @@ npm test
 - Pas de `:has()` ni d'unités `cqw` : ils font recalculer toute la page au moindre survol. Utilise un marqueur de `markers.js` ou `var(--gl-page)`. Les tests le vérifient.
 - Pas de couleur en dur : utilise les variables de `themes.css`, sinon le thème clair ne suivra pas.
 - La construction multiplie les arrondis par `--gl-courbe` et les durées par `--gl-duree`, pour que le panneau de réglages agisse partout.
-- GitHub lance les tests à chaque push, sous Windows et Linux.
+- GitHub lance les tests à chaque push, sous Windows et Linux. Le contrôle « Installation », à lancer à la main, installe tout sur des machines Windows, macOS et Linux neuves.
 - Préfère les sélecteurs stables de Spotify (`id`, `data-testid`) et les noms de classes connus de Spicetify.
 
 ## Limites connues
